@@ -125,8 +125,9 @@ The Grammar tab currently holds exactly one topic, and both the engine and the v
 
 ### 2.5 Outcome (2026-12-10)
 - Code commit `c54f1e5` ("Stage 2: split Grammar into per-topic files"), pushed to `main`; live site verified at https://samor123.github.io/english-upgrade/ — the Grammar tab loads `js/data/grammar/topic-01.json` with HTTP 200 and the old `js/data/grammar.json` returns 404.
-- `topic-01.json` is byte-for-byte identical to the old `grammar.json` (SHA-256 `4A6007202C5FB5D0983248E6CCB70F30B17BC5C30F058C2AB7DA12BC54DB7392` before and after the move).
+- `topic-01.json` is byte-for-byte identical to the old `grammar.json` (SHA-256 `C685BC1D67AABE0CF295A951F22A24E2238F1E19C3903364470287F06DF0A6E0` before and after the move).
 - Note: at the start of this stage, Stage 1's intended PLAN.md commit was absent from the repository (the file was untracked locally). This stage's plan commit adds the current plan to the repo root and restores the "How to work" guarantee.
+- Correction (2026-12-10): the SHA-256 above was first recorded as `4A6007202C5FB5D0983248E6CCB70F30B17BC5C30F058C2AB7DA12BC54DB7392`, which is wrong; the file's actual SHA-256, verified live from the repository, is `C685BC1D67AABE0CF295A951F22A24E2238F1E19C3903364470287F06DF0A6E0`. The content was always byte-identical — only the recorded number was wrong.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
