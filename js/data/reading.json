@@ -1,0 +1,1534 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "meet",
+      "level": "B1",
+      "tag": "Everyday life",
+      "tagClass": "t1",
+      "title": "Meeting People & Small Talk",
+      "arTitle": "التعارف والمحادثة القصيرة",
+      "meta": "Reading · Present simple & continuous · 8 words",
+      "passageTitle": "The New Neighbour",
+      "passageSub": "A reading about the first conversation with someone new.",
+      "passage": [
+        "Last Saturday, I was carrying my shopping bags up the stairs when a woman smiled at me. “Hello! I’m Sarah. I’ve just moved in next door,” she said. I <span class='hl'>introduced</span> myself and we started talking.",
+        "Sarah works in a hospital and she has lived in three different cities. “People here are very <span class='hl'>friendly</span>,” she told me. “In my old <span class='hl'>neighbourhood</span>, nobody talked to each other.” We talked about our jobs, our families, and our <span class='hl'>hobbies</span>. Sarah loves gardening, and at the moment she is growing tomatoes on her small balcony.",
+        "Before she went inside, she <span class='hl'>invited</span> me for coffee the next day. “It’s always good to know your <span class='hl'>neighbours</span>,” she said. I agreed. A short, <span class='hl'>polite</span> conversation can be the start of a good friendship — you just have to say hello first."
+      ],
+      "checkQ": "What makes Sarah's new neighbourhood different from her old one?",
+      "checkA": "People talk to each other here. In her old neighbourhood, nobody talked to each other — that is why a simple “hello” matters so much in the text.",
+      "vocab": [
+        {
+          "w": "neighbour",
+          "pos": "noun",
+          "def": "A person who lives next to you or near you.",
+          "ar": "جار",
+          "ex": "Our new <b>neighbour</b> is very quiet."
+        },
+        {
+          "w": "introduce yourself",
+          "pos": "verb phrase",
+          "def": "To tell someone your name when you meet them for the first time.",
+          "ar": "يُعرّف بنفسه",
+          "ex": "Let me <b>introduce myself</b> — I'm Omar."
+        },
+        {
+          "w": "friendly",
+          "pos": "adjective",
+          "def": "Kind and pleasant to other people.",
+          "ar": "ودود",
+          "ex": "The shop assistant was <b>friendly</b> and helpful."
+        },
+        {
+          "w": "neighbourhood",
+          "pos": "noun",
+          "def": "The area around your home.",
+          "ar": "الحيّ / المنطقة السكنية",
+          "ex": "There is a lovely park in our <b>neighbourhood</b>."
+        },
+        {
+          "w": "hobby",
+          "pos": "noun",
+          "def": "Something you enjoy doing in your free time.",
+          "ar": "هواية",
+          "ex": "My favourite <b>hobby</b> is photography."
+        },
+        {
+          "w": "invite",
+          "pos": "verb",
+          "def": "To ask someone to come to a place or an event.",
+          "ar": "يدعو",
+          "ex": "They <b>invited</b> us to dinner on Friday."
+        },
+        {
+          "w": "polite",
+          "pos": "adjective",
+          "def": "Behaving in a kind way that shows respect for others.",
+          "ar": "مهذّب / لطيف",
+          "ex": "It is <b>polite</b> to say thank you."
+        },
+        {
+          "w": "at the moment",
+          "pos": "phrase",
+          "def": "Now, at this time (not usually).",
+          "ar": "في الوقت الحالي",
+          "ex": "She is busy <b>at the moment</b>."
+        }
+      ],
+      "grammarTitle": "Present simple vs. present continuous",
+      "grammarIntro": "The reading uses both tenses. The difference is simple: routines and facts take the present simple; things happening now take the present continuous.",
+      "grammar": [
+        {
+          "h": "Present simple — routines & facts",
+          "p": "Use it for habits, jobs and things that are generally true.",
+          "ex": [
+            "Sarah <b>works</b> in a hospital. <span>(her job — always true)</span>",
+            "People here <b>are</b> very friendly. <span>(a general fact)</span>"
+          ]
+        },
+        {
+          "h": "Present continuous — happening now",
+          "p": "Use am / is / are + verb-ing for actions in progress at this moment, or temporary situations.",
+          "ex": [
+            "At the moment she <b>is growing</b> tomatoes on her balcony. <span>(temporary, now)</span>",
+            "I <b>am carrying</b> my shopping bags. <span>(in progress)</span>"
+          ]
+        }
+      ],
+      "compare": {
+        "head": [
+          "Present simple",
+          "Present continuous"
+        ],
+        "rows": [
+          [
+            "every day, usually, always, often",
+            "now, at the moment, today, right now"
+          ],
+          [
+            "She works in a hospital.",
+            "She is working from home today."
+          ],
+          [
+            "He plays football on Fridays.",
+            "He is playing football now."
+          ]
+        ]
+      },
+      "phrases": [
+        {
+          "en": "Nice to meet you.",
+          "ar": "سررت بلقائك"
+        },
+        {
+          "en": "Where are you from?",
+          "ar": "من أين أنت؟"
+        },
+        {
+          "en": "What do you do for a living?",
+          "ar": "ما هي مهنتك؟"
+        },
+        {
+          "en": "How long have you lived here?",
+          "ar": "منذ متى تعيش هنا؟"
+        },
+        {
+          "en": "What do you like doing in your free time?",
+          "ar": "ماذا تحب أن تفعل في وقت فراغك؟"
+        },
+        {
+          "en": "It was lovely talking to you.",
+          "ar": "كان من اللطيف التحدث معك"
+        }
+      ],
+      "dialogueTitle": "Copy this dialogue — then say Sarah's part yourself",
+      "dialogue": [
+        {
+          "who": "Tom",
+          "cls": "av-a",
+          "init": "T",
+          "text": "Hi, I don't think we've met. I'm Tom — I live in number 12."
+        },
+        {
+          "who": "Sarah",
+          "cls": "av-b",
+          "init": "S",
+          "text": "Nice to meet you, Tom. I'm Sarah. I've just moved in."
+        },
+        {
+          "who": "Tom",
+          "cls": "av-a",
+          "init": "T",
+          "text": "Welcome to the street! What do you do?"
+        },
+        {
+          "who": "Sarah",
+          "cls": "av-b",
+          "init": "S",
+          "text": "I work in a hospital. And you?"
+        },
+        {
+          "who": "Tom",
+          "cls": "av-a",
+          "init": "T",
+          "text": "I'm a teacher. If you need anything, just knock on my door."
+        },
+        {
+          "who": "Sarah",
+          "cls": "av-b",
+          "init": "S",
+          "text": "That's very kind of you. Thank you!"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Sarah ___ in a hospital.",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "works",
+            "is work",
+            "working",
+            "work yesterday"
+          ],
+          "a": 0,
+          "why": "A job is a fact → present simple: she works."
+        },
+        {
+          "q": "At the moment, she ___ tomatoes on her balcony.",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "grows",
+            "is growing",
+            "grow",
+            "grew every day"
+          ],
+          "a": 1,
+          "why": "“At the moment” = happening now → present continuous: is growing."
+        },
+        {
+          "q": "Which sentence is the best way to start small talk with a new neighbour?",
+          "qar": "أي جملة هي الأفضل لبدء محادثة؟",
+          "opts": [
+            "Give me your phone number.",
+            "Hi! I'm Alex, I've just moved in next door.",
+            "Why did you move here?",
+            "You look tired today."
+          ],
+          "a": 1,
+          "why": "Introducing yourself politely is the natural, friendly opener."
+        },
+        {
+          "q": "“I've just moved in” means…",
+          "qar": "ماذا تعني هذه العبارة؟",
+          "opts": [
+            "I moved a long time ago",
+            "I moved very recently",
+            "I am moving tomorrow",
+            "I never move"
+          ],
+          "a": 1,
+          "why": "“Just” with the present perfect means a very recent action."
+        }
+      ],
+      "speakPrompt": "Introduce yourself to an imaginary new neighbour: your name, your job, one hobby, and one question for them."
+    },
+    {
+      "id": "travel",
+      "level": "B1",
+      "tag": "Travel",
+      "tagClass": "t2",
+      "title": "Travel: Trains, Hotels & Asking the Way",
+      "arTitle": "السفر: القطارات والفنادق والسؤال عن الطريق",
+      "meta": "Reading · Past simple & present perfect · 8 words",
+      "passageTitle": "A Weekend in Edinburgh",
+      "passageSub": "A reading about a short trip — tickets, a hotel, and one small problem.",
+      "passage": [
+        "Last month, my friend and I took the train to Edinburgh for the weekend. We had booked our tickets online, so at the station we just found the right <span class='hl'>platform</span> and waited. The <span class='hl'>journey</span> took about four hours, and the views from the window were beautiful.",
+        "At the hotel, the woman at reception was very helpful. “Your room is on the third floor,” she said. “Breakfast is served from seven to ten.” We left our <span class='hl'>luggage</span> in the room and went out to explore the city straight away.",
+        "We had one small problem: we got lost near the castle. Luckily, a <span class='hl'>polite</span> man showed us the way on his map. “Have you visited the castle yet?” he asked. We hadn't — so we went there first. It was the best part of the whole trip. Have you ever travelled somewhere new for just one weekend? It is a wonderful way to rest without spending too much money."
+      ],
+      "checkQ": "Why was getting lost actually a good thing on this trip?",
+      "checkA": "Because the man who helped them asked about the castle — and visiting it became the best part of the trip.",
+      "vocab": [
+        {
+          "w": "journey",
+          "pos": "noun",
+          "def": "The act of travelling from one place to another, especially a long distance.",
+          "ar": "رحلة (الذهاب نفسه)",
+          "ex": "The <b>journey</b> took four hours."
+        },
+        {
+          "w": "platform",
+          "pos": "noun",
+          "def": "The part of a station where you get on a train.",
+          "ar": "رصيف المحطة",
+          "ex": "The train leaves from <b>platform</b> 6."
+        },
+        {
+          "w": "luggage",
+          "pos": "noun (uncountable)",
+          "def": "The bags and suitcases you take when you travel.",
+          "ar": "الأمتعة / الحقائب",
+          "ex": "Please take your <b>luggage</b> to your room."
+        },
+        {
+          "w": "book",
+          "pos": "verb",
+          "def": "To arrange to have something at a future time — a ticket, a room, a table.",
+          "ar": "يحجز",
+          "ex": "We <b>booked</b> a double room for two nights."
+        },
+        {
+          "w": "reception",
+          "pos": "noun",
+          "def": "The desk at a hotel where guests arrive and ask for help.",
+          "ar": "مكتب الاستقبال",
+          "ex": "Ask at <b>reception</b> if you need a taxi."
+        },
+        {
+          "w": "get lost",
+          "pos": "verb phrase",
+          "def": "To not know where you are or which way to go.",
+          "ar": "يضلّ الطريق / يتوه",
+          "ex": "We <b>got lost</b> in the old town."
+        },
+        {
+          "w": "straight away",
+          "pos": "phrase",
+          "def": "Immediately, without waiting.",
+          "ar": "فورًا / مباشرة",
+          "ex": "We went out <b>straight away</b>."
+        },
+        {
+          "w": "yet",
+          "pos": "adverb",
+          "def": "Used in questions and negatives about something expected before now.",
+          "ar": "بعدُ (حتى الآن)",
+          "ex": "Have you eaten <b>yet</b>?"
+        }
+      ],
+      "grammarTitle": "Past simple vs. present perfect",
+      "grammarIntro": "English separates finished time from unfinished time. Last month, yesterday, in 2022 = finished → past simple. Ever, yet, just, already = connected to now → present perfect (have / has + past participle).",
+      "grammar": [
+        {
+          "h": "Past simple — finished time",
+          "p": "Use it when the time is finished and often stated.",
+          "ex": [
+            "We <b>took</b> the train <b>last month</b>.",
+            "We <b>got lost</b> near the castle."
+          ]
+        },
+        {
+          "h": "Present perfect — experience & recent news",
+          "p": "Use it for life experience (ever / never) and recent actions with a result now (just / yet / already).",
+          "ex": [
+            "<b>Have</b> you <b>visited</b> the castle <b>yet</b>?",
+            "I'<b>ve just moved</b> in. <span>(recent — Lesson 1!)</span>"
+          ]
+        }
+      ],
+      "compare": {
+        "head": [
+          "Past simple",
+          "Present perfect"
+        ],
+        "rows": [
+          [
+            "last week · yesterday · in 2019",
+            "ever · never · just · yet · already"
+          ],
+          [
+            "I lost my passport yesterday.",
+            "I have lost my passport! (so I can't travel now)"
+          ],
+          [
+            "Did you see the film? (finished occasion)",
+            "Have you seen this film? (in your life, up to now)"
+          ]
+        ]
+      },
+      "phrases": [
+        {
+          "en": "Excuse me, how do I get to the station?",
+          "ar": "عفوًا، كيف أصل إلى المحطة؟"
+        },
+        {
+          "en": "A single ticket to Manchester, please.",
+          "ar": "تذكرة ذهاب فقط إلى مانشستر، من فضلك"
+        },
+        {
+          "en": "What time does the train leave?",
+          "ar": "في أي وقت يغادر القطار؟"
+        },
+        {
+          "en": "I have a reservation under the name Albert.",
+          "ar": "لديّ حجز باسم ألبرت"
+        },
+        {
+          "en": "Could I have a room with a view, please?",
+          "ar": "هل يمكنني الحصول على غرفة بإطلالة؟"
+        },
+        {
+          "en": "Is breakfast included?",
+          "ar": "هل الفطور مشمول؟"
+        }
+      ],
+      "dialogueTitle": "At the hotel reception — listen, then play the guest",
+      "dialogue": [
+        {
+          "who": "Guest",
+          "cls": "av-a",
+          "init": "G",
+          "text": "Good evening. I have a reservation under the name Albert."
+        },
+        {
+          "who": "Receptionist",
+          "cls": "av-b",
+          "init": "R",
+          "text": "Good evening! Yes — a double room for two nights. Could I see your passport, please?"
+        },
+        {
+          "who": "Guest",
+          "cls": "av-a",
+          "init": "G",
+          "text": "Of course. Is breakfast included?"
+        },
+        {
+          "who": "Receptionist",
+          "cls": "av-b",
+          "init": "R",
+          "text": "Yes, breakfast is served from seven to ten. Your room is on the third floor."
+        },
+        {
+          "who": "Guest",
+          "cls": "av-a",
+          "init": "G",
+          "text": "Thank you. And what time do we have to check out?"
+        },
+        {
+          "who": "Receptionist",
+          "cls": "av-b",
+          "init": "R",
+          "text": "Check-out is at eleven. Enjoy your stay!"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "We ___ the train last month.",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "have taken",
+            "took",
+            "take yesterday",
+            "are take"
+          ],
+          "a": 1,
+          "why": "“Last month” is finished time → past simple: took."
+        },
+        {
+          "q": "___ you ever ___ to Scotland?",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "Did / went yesterday",
+            "Have / been",
+            "Do / been last year",
+            "Has / go"
+          ],
+          "a": 1,
+          "why": "Life experience with “ever” → present perfect: Have you ever been…?"
+        },
+        {
+          "q": "At the station, you wait for your train on the ___.",
+          "qar": "أكمل بالكلمة الصحيحة",
+          "opts": [
+            "reception",
+            "luggage",
+            "platform",
+            "journey"
+          ],
+          "a": 2,
+          "why": "The platform is where you get on the train."
+        },
+        {
+          "q": "Which sentence is correct at a hotel?",
+          "qar": "أي جملة صحيحة في الفندق؟",
+          "opts": [
+            "I have a reservation under the name Albert.",
+            "I am reservation Albert name.",
+            "Give room me now.",
+            "Where breakfast is time?"
+          ],
+          "a": 0,
+          "why": "“I have a reservation under the name…” is the natural, polite formula."
+        }
+      ],
+      "speakPrompt": "You are at a station. Ask for a ticket, the platform, and the departure time — out loud, in full sentences."
+    },
+    {
+      "id": "daily",
+      "level": "B1",
+      "tag": "Daily life & work",
+      "tagClass": "t3",
+      "title": "Shopping, Routines & a Busy Day at Work",
+      "arTitle": "التسوّق والروتين اليومي ويوم عمل مزدحم",
+      "meta": "Reading · Can / must / should · 8 words",
+      "passageTitle": "Maya's Busy Tuesday",
+      "passageSub": "A reading about routines, errands, and one very full day.",
+      "passage": [
+        "Maya usually wakes up at half past six, but on Tuesdays she has to get up earlier because her first <span class='hl'>meeting</span> starts at eight. She works in a busy office with twelve <span class='hl'>colleagues</span>. “You should always check your emails before the meeting,” her manager says, “and you must finish the report by Friday — that's the <span class='hl'>deadline</span>.”",
+        "After work, Maya goes shopping. She needs some bread, cheese and fruit for dinner. At the shop, she looks at the <span class='hl'>prices</span> carefully because everything is getting more expensive. “Can I pay by card?” she asks. “Of course,” says the shop assistant, and gives her the <span class='hl'>receipt</span>.",
+        "In the evening, Maya is tired, but she feels happy. She has done everything on her list. “Tomorrow I can rest a little,” she thinks. A busy day is fine — as long as you can finish it with a smile."
+      ],
+      "checkQ": "Name two rules Maya's manager gives her.",
+      "checkA": "Check your emails before the meeting (should), and finish the report by Friday — the deadline (must).",
+      "vocab": [
+        {
+          "w": "meeting",
+          "pos": "noun",
+          "def": "A time when people come together to discuss work.",
+          "ar": "اجتماع",
+          "ex": "We have a <b>meeting</b> at ten o'clock."
+        },
+        {
+          "w": "colleague",
+          "pos": "noun",
+          "def": "A person you work with.",
+          "ar": "زميل في العمل",
+          "ex": "My <b>colleagues</b> are very helpful."
+        },
+        {
+          "w": "deadline",
+          "pos": "noun",
+          "def": "The latest time by which something must be finished.",
+          "ar": "الموعد النهائي",
+          "ex": "The <b>deadline</b> is Friday afternoon."
+        },
+        {
+          "w": "price",
+          "pos": "noun",
+          "def": "The amount of money you pay for something.",
+          "ar": "السعر",
+          "ex": "What is the <b>price</b> of this jacket?"
+        },
+        {
+          "w": "pay by card",
+          "pos": "verb phrase",
+          "def": "To pay using a bank card instead of cash.",
+          "ar": "يدفع بالبطاقة",
+          "ex": "Can I <b>pay by card</b>?"
+        },
+        {
+          "w": "receipt",
+          "pos": "noun",
+          "def": "The piece of paper (or email) that proves you paid.",
+          "ar": "إيصال / فاتورة الدفع",
+          "ex": "Keep your <b>receipt</b> in case you return it."
+        },
+        {
+          "w": "usually",
+          "pos": "adverb",
+          "def": "Most of the time; normally.",
+          "ar": "عادةً",
+          "ex": "I <b>usually</b> walk to work."
+        },
+        {
+          "w": "as long as",
+          "pos": "phrase",
+          "def": "Only if; on the condition that.",
+          "ar": "طالما / ما دام",
+          "ex": "You can go out <b>as long as</b> you finish your work."
+        }
+      ],
+      "grammarTitle": "Can, must & should — ability, obligation, advice",
+      "grammarIntro": "These three small words do three different jobs. Mixing them up changes the meaning completely — so learn them as a set.",
+      "grammar": [
+        {
+          "h": "can / can't — ability & permission",
+          "p": "What is possible, or what you are able to do.",
+          "ex": [
+            "Tomorrow I <b>can</b> rest a little. <span>(it is possible)</span>",
+            "<b>Can</b> I pay by card? <span>(asking permission, politely)</span>"
+          ]
+        },
+        {
+          "h": "must / mustn't — strong obligation",
+          "p": "A rule or something very necessary. Mustn't = it is forbidden.",
+          "ex": [
+            "You <b>must</b> finish the report by Friday.",
+            "You <b>mustn't</b> be late for the meeting."
+          ]
+        },
+        {
+          "h": "should / shouldn't — advice",
+          "p": "A good idea, but not a rule. Softer than must.",
+          "ex": [
+            "You <b>should</b> always check your emails first.",
+            "You <b>shouldn't</b> work all evening."
+          ]
+        }
+      ],
+      "compare": {
+        "head": [
+          "Word",
+          "Meaning",
+          "Example"
+        ],
+        "rows": [
+          [
+            "can",
+            "able to / allowed to",
+            "I can speak two languages."
+          ],
+          [
+            "must",
+            "necessary — a rule",
+            "You must wear a seatbelt."
+          ],
+          [
+            "should",
+            "a good idea — advice",
+            "You should drink more water."
+          ]
+        ]
+      },
+      "phrases": [
+        {
+          "en": "How much is this, please?",
+          "ar": "كم سعر هذا، من فضلك؟"
+        },
+        {
+          "en": "I'm just looking, thank you.",
+          "ar": "أنا أتفرّج فقط، شكرًا"
+        },
+        {
+          "en": "Do you have this in a smaller size?",
+          "ar": "هل يوجد هذا بمقاس أصغر؟"
+        },
+        {
+          "en": "Can we move the meeting to Thursday?",
+          "ar": "هل يمكننا تأجيل الاجتماع إلى الخميس؟"
+        },
+        {
+          "en": "I'm afraid I can't make it on Friday.",
+          "ar": "أخشى أنني لا أستطيع الحضور يوم الجمعة"
+        },
+        {
+          "en": "Let me check my schedule and get back to you.",
+          "ar": "دعني أراجع جدولي وأعود إليك"
+        }
+      ],
+      "dialogueTitle": "In a clothes shop — listen, then play the customer",
+      "dialogue": [
+        {
+          "who": "Assistant",
+          "cls": "av-b",
+          "init": "A",
+          "text": "Good morning! Can I help you?"
+        },
+        {
+          "who": "Customer",
+          "cls": "av-a",
+          "init": "C",
+          "text": "Yes, please. How much is this blue shirt?"
+        },
+        {
+          "who": "Assistant",
+          "cls": "av-b",
+          "init": "A",
+          "text": "It's twenty-five pounds. Would you like to try it on?"
+        },
+        {
+          "who": "Customer",
+          "cls": "av-a",
+          "init": "C",
+          "text": "Yes, please. Do you have it in a smaller size?"
+        },
+        {
+          "who": "Assistant",
+          "cls": "av-b",
+          "init": "A",
+          "text": "Of course. The changing rooms are over there."
+        },
+        {
+          "who": "Customer",
+          "cls": "av-a",
+          "init": "C",
+          "text": "It fits perfectly. Can I pay by card?"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "You ___ finish the report by Friday. It's the deadline!",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "should (only advice)",
+            "must",
+            "can yesterday",
+            "might to"
+          ],
+          "a": 1,
+          "why": "A deadline is a strong obligation → must."
+        },
+        {
+          "q": "You look tired. You ___ go to bed earlier.",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "mustn't",
+            "should",
+            "can't",
+            "are must"
+          ],
+          "a": 1,
+          "why": "Friendly advice, not a rule → should."
+        },
+        {
+          "q": "“Can I pay by card?” is asking about…",
+          "qar": "هذه الجملة تسأل عن…",
+          "opts": [
+            "the price",
+            "permission / possibility",
+            "the deadline",
+            "the receipt size"
+          ],
+          "a": 1,
+          "why": "“Can I…?” asks if something is possible or allowed."
+        },
+        {
+          "q": "Which word means the paper that proves you paid?",
+          "qar": "أي كلمة تعني الورقة التي تثبت أنك دفعت؟",
+          "opts": [
+            "price",
+            "receipt",
+            "deadline",
+            "schedule"
+          ],
+          "a": 1,
+          "why": "The receipt is your proof of payment — keep it for returns."
+        }
+      ],
+      "speakPrompt": "Describe your yesterday in five sentences: when you got up, one thing you had to do, one thing you bought, and how the day ended."
+    },
+    {
+      "id": "interview",
+      "level": "B2",
+      "tag": "Work & careers",
+      "tagClass": "t1",
+      "title": "Work & Job Interviews",
+      "arTitle": "العمل والمقابلات الوظيفية",
+      "meta": "Reading · Conditionals · 8 words & phrases",
+      "passageTitle": "The Interview",
+      "passageSub": "A reading about preparing for — and surviving — a job interview.",
+      "passage": [
+        "When Daniel saw the advertisement for the marketing job, he knew it was exactly what he had been looking for. The company was well known, the salary was <span class='hl'>competitive</span>, and the role would give him the chance to lead a small team. He spent the whole weekend preparing: he researched the company, practised his answers out loud, and chose his smartest suit. “If I <span class='hl'>make a good impression</span>,” he told himself, “I might finally get the job I really want.”",
+        "The interview itself was tougher than he had expected. The panel asked him about his experience, his <span class='hl'>strengths and weaknesses</span>, and how he would <span class='hl'>deal with</span> a difficult deadline. “If we offered you the job tomorrow, when could you start?” the manager asked. Daniel took a deep breath and answered calmly. He gave examples from his <span class='hl'>previous</span> job, where he had increased sales by twenty per cent in one year.",
+        "A week later, the phone rang. He had got the job. Looking back, Daniel believes the preparation <span class='hl'>made all the difference</span>. “If I hadn't prepared so carefully, I would probably have <span class='hl'>panicked</span>,” he says. His advice to anyone <span class='hl'>applying for</span> a job is simple: find out about the company, expect difficult questions, and above all, be yourself."
+      ],
+      "checkQ": "Why does Daniel believe he got the job?",
+      "checkA": "Because of his careful preparation — researching the company and practising his answers. As he says himself, if he hadn't prepared so carefully, he would probably have panicked.",
+      "vocab": [
+        {
+          "w": "competitive",
+          "pos": "adjective",
+          "def": "As good as, or better than, others of the same kind — a competitive salary matches what other companies pay.",
+          "ar": "تنافسي",
+          "ex": "They offered him a <b>competitive</b> salary and a company car."
+        },
+        {
+          "w": "make a good impression",
+          "pos": "collocation",
+          "def": "To make people think well of you when they first meet you.",
+          "ar": "يترك انطباعًا جيدًا",
+          "ex": "Arrive early and smile if you want to <b>make a good impression</b>."
+        },
+        {
+          "w": "strengths and weaknesses",
+          "pos": "phrase",
+          "def": "The things you are good at, and the things you find difficult.",
+          "ar": "نقاط القوة والضعف",
+          "ex": "In an interview, talk about your <b>strengths and weaknesses</b> honestly."
+        },
+        {
+          "w": "deal with",
+          "pos": "phrasal verb",
+          "def": "To manage or solve a problem or a difficult situation.",
+          "ar": "يتعامل مع / يعالج",
+          "ex": "She knows how to <b>deal with</b> difficult customers."
+        },
+        {
+          "w": "previous",
+          "pos": "adjective",
+          "def": "Happening or existing before the present one.",
+          "ar": "سابق",
+          "ex": "In my <b>previous</b> job, I worked in a bank."
+        },
+        {
+          "w": "make all the difference",
+          "pos": "idiom",
+          "def": "To have a very important, positive effect on a situation.",
+          "ar": "يُحدث كل الفرق",
+          "ex": "A good night's sleep can <b>make all the difference</b>."
+        },
+        {
+          "w": "panic",
+          "pos": "verb",
+          "def": "To suddenly feel so worried that you cannot think clearly.",
+          "ar": "يرتبك بشدة / يُصاب بالذعر",
+          "ex": "Don't <b>panic</b> if you don't know an answer — take a breath."
+        },
+        {
+          "w": "apply for",
+          "pos": "phrasal verb",
+          "def": "To ask formally for a job, a course, or something official.",
+          "ar": "يتقدّم بطلب للحصول على",
+          "ex": "She has <b>applied for</b> three jobs this week."
+        }
+      ],
+      "grammarTitle": "Conditionals — real and imaginary situations",
+      "grammarIntro": "Conditionals talk about results that depend on conditions. The tense pattern tells you whether the situation is a real possibility, an imaginary present, or an imaginary past.",
+      "grammar": [
+        {
+          "h": "First conditional — real possibility",
+          "p": "If + present simple, will / might + verb. Use it for things that may really happen in the future.",
+          "ex": [
+            "If I <b>make</b> a good impression, I <b>might get</b> the job. <span>(might = less certain than will)</span>",
+            "If you <b>prepare</b> well, you <b>will feel</b> calmer."
+          ]
+        },
+        {
+          "h": "Second conditional — imaginary present or future",
+          "p": "If + past simple, would + verb. Use it for situations that are not true now, or are unlikely. With 'be', use 'were' — especially in 'If I were you'.",
+          "ex": [
+            "If we <b>offered</b> you the job tomorrow, when <b>could</b> you start? <span>(from the interview)</span>",
+            "If I <b>were</b> you, I <b>would research</b> the company first."
+          ]
+        },
+        {
+          "h": "Third conditional — imaginary past",
+          "p": "If + had + past participle, would have + past participle. Use it to imagine a different past — often with regret or relief.",
+          "ex": [
+            "If I <b>hadn't prepared</b> so carefully, I <b>would have panicked</b>. <span>(Daniel — but he did prepare)</span>",
+            "If she <b>had left</b> earlier, she <b>would have caught</b> the train."
+          ]
+        }
+      ],
+      "compare": {
+        "head": [
+          "Conditional",
+          "Use",
+          "Example"
+        ],
+        "rows": [
+          [
+            "First",
+            "A real possibility in the future",
+            "If I prepare well, I will feel calm."
+          ],
+          [
+            "Second",
+            "An imaginary or unlikely situation",
+            "If I had more experience, I would apply."
+          ],
+          [
+            "Third",
+            "An imaginary, different past",
+            "If I had prepared, I wouldn't have panicked."
+          ]
+        ]
+      },
+      "phrases": [
+        {
+          "en": "I'm particularly interested in this role because…",
+          "ar": "أنا مهتم بهذا المنصب بشكل خاص لأن..."
+        },
+        {
+          "en": "In my previous role, I was responsible for…",
+          "ar": "في عملي السابق، كنت مسؤولًا عن..."
+        },
+        {
+          "en": "One of my main strengths is…",
+          "ar": "من أبرز نقاط قوتي..."
+        },
+        {
+          "en": "Could you tell me more about the team?",
+          "ar": "هل يمكنك إخباري المزيد عن الفريق؟"
+        },
+        {
+          "en": "I'm a fast learner, and I work well under pressure.",
+          "ar": "أتعلّم بسرعة، وأعمل جيدًا تحت الضغط"
+        },
+        {
+          "en": "Thank you for your time. I look forward to hearing from you.",
+          "ar": "شكرًا لوقتكم. أتطلّع إلى ردّكم"
+        }
+      ],
+      "dialogueTitle": "A job interview — listen, then play Daniel",
+      "dialogue": [
+        {
+          "who": "Interviewer",
+          "cls": "av-b",
+          "init": "I",
+          "text": "Good morning, Daniel. Please, take a seat. So — why do you want to work for us?"
+        },
+        {
+          "who": "Daniel",
+          "cls": "av-a",
+          "init": "D",
+          "text": "Good morning. I'm particularly interested in this role because your company is growing fast, and I'd love to be part of that."
+        },
+        {
+          "who": "Interviewer",
+          "cls": "av-b",
+          "init": "I",
+          "text": "Tell me about your experience in marketing."
+        },
+        {
+          "who": "Daniel",
+          "cls": "av-a",
+          "init": "D",
+          "text": "In my previous role, I was responsible for social media. In one year, we increased our followers by forty per cent."
+        },
+        {
+          "who": "Interviewer",
+          "cls": "av-b",
+          "init": "I",
+          "text": "Impressive. And how do you deal with a tight deadline?"
+        },
+        {
+          "who": "Daniel",
+          "cls": "av-a",
+          "init": "D",
+          "text": "I plan carefully and stay calm. If a problem comes up, I deal with it straight away rather than panicking."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "If I ___ more experience, I would apply for that job.",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "have",
+            "had",
+            "will have",
+            "am having"
+          ],
+          "a": 1,
+          "why": "Second conditional (imaginary): If + past simple, would + verb → had."
+        },
+        {
+          "q": "If it rains tomorrow, we ___ the meeting online instead.",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "would hold",
+            "will hold",
+            "would have held",
+            "held yesterday"
+          ],
+          "a": 1,
+          "why": "A real future possibility → first conditional: will hold."
+        },
+        {
+          "q": "The interviewer asks about your good qualities. The best answer is…",
+          "qar": "ما هي الإجابة الأفضل؟",
+          "opts": [
+            "I never make mistakes.",
+            "One of my main strengths is problem-solving.",
+            "My weakness is that I hate working.",
+            "Give me the job and you'll see."
+          ],
+          "a": 1,
+          "why": "Naming a real strength, calmly and specifically, is the professional answer."
+        },
+        {
+          "q": "“To deal with a problem” means…",
+          "qar": "ماذا تعني هذه العبارة؟",
+          "opts": [
+            "to run away from it",
+            "to manage or solve it",
+            "to make it bigger",
+            "to ignore it completely"
+          ],
+          "a": 1,
+          "why": "Deal with = handle, manage, solve."
+        }
+      ],
+      "speakPrompt": "Answer like a candidate: “Tell me about yourself.” Speak for one minute — your experience, two strengths, and why you want the job. Then answer: “If we offered you the job, when could you start?”"
+    },
+    {
+      "id": "health",
+      "level": "B2",
+      "tag": "Health & lifestyle",
+      "tagClass": "t2",
+      "title": "Health, Habits & Giving Advice",
+      "arTitle": "الصحة والعادات وتقديم النصيحة",
+      "meta": "Reading · The passive voice · 8 words & phrases",
+      "passageTitle": "Small Habits, Big Changes",
+      "passageSub": "A reading about how small daily habits change your health — and how to advise others.",
+      "passage": [
+        "When Sara turned forty, she was told by her doctor that her <span class='hl'>blood pressure</span> was too high. She wasn't surprised: for years, she had <span class='hl'>survived on</span> coffee, fast food and four hours of sleep a night. “You don't need to change your whole life in a week,” the doctor said. “Small habits are built one at a time — and it is the small ones that are kept.”",
+        "So Sara started small: she decided to <span class='hl'>cut down on</span> coffee, and a ten-minute walk was added to her morning. Vegetables were included in every lunch, and her phone was <span class='hl'>switched off</span> an hour before bed. Within three months, her blood pressure had dropped, and she had far more energy. Research shows that people are more <span class='hl'>likely to</span> <span class='hl'>stick to</span> a new habit when it is attached to something they already do — a walk after breakfast, for example.",
+        "Now friends ask Sara for advice all the time. Her answer is always the same: “Don't try to do everything <span class='hl'>at once</span>. If I were you, I'd choose one tiny change and repeat it until it feels <span class='hl'>automatic</span>. Habits are formed by repetition, not by motivation.”"
+      ],
+      "checkQ": "According to the reading, what makes a new habit easier to keep?",
+      "checkA": "Attaching it to something you already do — a walk after breakfast, for example — and starting with one tiny change, repeated until it feels automatic.",
+      "vocab": [
+        {
+          "w": "blood pressure",
+          "pos": "noun",
+          "def": "The force with which your blood moves around your body.",
+          "ar": "ضغط الدم",
+          "ex": "High <b>blood pressure</b> can be dangerous if it is ignored."
+        },
+        {
+          "w": "survive on",
+          "pos": "phrasal verb",
+          "def": "To manage to live with only a small amount of something.",
+          "ar": "يعيش على (القليل من)",
+          "ex": "At university, he <b>survived on</b> bread and tea."
+        },
+        {
+          "w": "cut down on",
+          "pos": "phrasal verb",
+          "def": "To reduce the amount of something you eat, drink or do.",
+          "ar": "يقلّل من",
+          "ex": "You should <b>cut down on</b> sugar and salt."
+        },
+        {
+          "w": "switch off",
+          "pos": "phrasal verb",
+          "def": "To stop a machine or device working by pressing a button.",
+          "ar": "يُطفئ / يُغلق",
+          "ex": "Please <b>switch off</b> your phone at night."
+        },
+        {
+          "w": "be likely to",
+          "pos": "phrase",
+          "def": "To probably do something, or probably happen.",
+          "ar": "من المرجّح أن",
+          "ex": "You are more <b>likely to</b> succeed if you start small."
+        },
+        {
+          "w": "stick to",
+          "pos": "phrasal verb",
+          "def": "To continue doing something and not give up, even when it is difficult.",
+          "ar": "يلتزم بـ / يواظب على",
+          "ex": "It's hard to <b>stick to</b> a new diet in December."
+        },
+        {
+          "w": "at once",
+          "pos": "phrase",
+          "def": "All at the same time; immediately.",
+          "ar": "دفعة واحدة / فورًا",
+          "ex": "Don't try to change everything <b>at once</b>."
+        },
+        {
+          "w": "automatic",
+          "pos": "adjective",
+          "def": "Done without thinking, because you have done it many times before.",
+          "ar": "تلقائي",
+          "ex": "After a month, the morning walk felt <b>automatic</b>."
+        }
+      ],
+      "grammarTitle": "The passive voice — when the action matters more than the doer",
+      "grammarIntro": "In the passive, the person or thing receiving the action becomes the subject: be + past participle. The passive is everywhere in health and science writing, because what happens matters more than who does it.",
+      "grammar": [
+        {
+          "h": "Forming the passive",
+          "p": "The tense sits on 'be', not on the main verb — the past participle never changes.",
+          "ex": [
+            "A ten-minute walk <b>was added</b> to her morning. <span>(past)</span>",
+            "Vegetables <b>are included</b> in every lunch. <span>(present)</span>",
+            "Small habits <b>are built</b> one at a time."
+          ]
+        },
+        {
+          "h": "When to use it",
+          "p": "Use the passive when the doer is unknown, obvious, or simply not important.",
+          "ex": [
+            "She <b>was told</b> her blood pressure was too high. <span>(by her doctor — obvious, so 'by' is optional)</span>",
+            "Habits <b>are formed</b> by repetition, not by motivation."
+          ]
+        },
+        {
+          "h": "The passive softens advice and rules",
+          "p": "Describing what is done sounds gentler than ordering someone directly — useful when you give advice.",
+          "ex": [
+            "Smoking <b>is not allowed</b> in the hospital. <span>(softer than: You must not smoke)</span>",
+            "Your blood pressure should <b>be checked</b> every year."
+          ]
+        }
+      ],
+      "compare": {
+        "head": [
+          "Active",
+          "Passive"
+        ],
+        "rows": [
+          [
+            "The doctor told Sara the news.",
+            "Sara was told the news (by the doctor)."
+          ],
+          [
+            "Someone switched off her phone.",
+            "Her phone was switched off."
+          ],
+          [
+            "People form habits by repetition.",
+            "Habits are formed by repetition."
+          ]
+        ]
+      },
+      "phrases": [
+        {
+          "en": "If I were you, I'd get more sleep.",
+          "ar": "لو كنت مكانك، لنمت أكثر"
+        },
+        {
+          "en": "You'd feel better if you walked every day.",
+          "ar": "ستشعر بتحسّن لو مشيت كل يوم"
+        },
+        {
+          "en": "Why don't you try going to bed earlier?",
+          "ar": "لماذا لا تحاول النوم مبكرًا؟"
+        },
+        {
+          "en": "It's worth cutting down on sugar.",
+          "ar": "يستحق الأمر تقليل السكّر"
+        },
+        {
+          "en": "You should have your blood pressure checked.",
+          "ar": "ينبغي أن يُفحص ضغط دمك"
+        },
+        {
+          "en": "Take it one step at a time.",
+          "ar": "خُذ الأمر خطوة بخطوة"
+        }
+      ],
+      "dialogueTitle": "Giving advice to a friend — listen, then play Sara",
+      "dialogue": [
+        {
+          "who": "Mark",
+          "cls": "av-a",
+          "init": "M",
+          "text": "Sara, you look great! But honestly, I'm exhausted all the time. What should I do?"
+        },
+        {
+          "who": "Sara",
+          "cls": "av-b",
+          "init": "S",
+          "text": "How much sleep are you getting?"
+        },
+        {
+          "who": "Mark",
+          "cls": "av-a",
+          "init": "M",
+          "text": "About five hours. I work late, then I'm on my phone until midnight."
+        },
+        {
+          "who": "Sara",
+          "cls": "av-b",
+          "init": "S",
+          "text": "If I were you, I'd switch the phone off an hour before bed. That's what I did."
+        },
+        {
+          "who": "Mark",
+          "cls": "av-a",
+          "init": "M",
+          "text": "And what about exercise? I have no time at all."
+        },
+        {
+          "who": "Sara",
+          "cls": "av-b",
+          "init": "S",
+          "text": "Start with a ten-minute walk after lunch. Small habits are kept — the big plans are usually forgotten!"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Her phone ___ an hour before bed.",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "switched off",
+            "was switched off",
+            "is switch off",
+            "switch off by her yesterday"
+          ],
+          "a": 1,
+          "why": "The phone receives the action → passive: was switched off (past simple)."
+        },
+        {
+          "q": "Which sentence gives advice most politely?",
+          "qar": "أي جملة تقدّم النصيحة بألطف طريقة؟",
+          "opts": [
+            "Stop drinking coffee. Now.",
+            "You must to stop coffee.",
+            "If I were you, I'd cut down on coffee.",
+            "Coffee is bad and you are silly."
+          ],
+          "a": 2,
+          "why": "“If I were you, I'd…” is the classic soft, friendly way to advise someone."
+        },
+        {
+          "q": "People are more likely to ___ a habit when it is attached to a routine.",
+          "qar": "أكمل بالعبارة الصحيحة",
+          "opts": [
+            "stick to",
+            "switch off",
+            "cut down",
+            "survive on"
+          ],
+          "a": 0,
+          "why": "Stick to = keep doing something without giving up."
+        },
+        {
+          "q": "“Habits are formed by repetition.” This sentence is…",
+          "qar": "هذه الجملة...",
+          "opts": [
+            "active, because habits do something",
+            "passive — the action matters more than the doer",
+            "a question about the future",
+            "in the present continuous"
+          ],
+          "a": 1,
+          "why": "are formed = be + past participle → passive voice."
+        }
+      ],
+      "speakPrompt": "A friend tells you: “I'm always tired and I can't sleep well.” Give them three pieces of advice out loud — use “If I were you, I'd…”, “Why don't you…?” and one passive sentence."
+    },
+    {
+      "id": "tech",
+      "level": "B2",
+      "tag": "Technology & opinions",
+      "tagClass": "t3",
+      "title": "Technology, Social Media & Expressing Opinions",
+      "arTitle": "التكنولوجيا ووسائل التواصل والتعبير عن الرأي",
+      "meta": "Reading · Reported speech & opinions · 8 words & phrases",
+      "passageTitle": "Life on the Screen",
+      "passageSub": "A reading about our phones, our attention, and what people really think.",
+      "passage": [
+        "The average person checks their phone more than a hundred times a day — or so a recent report claimed. Whether the number is exact or not, few of us would deny that screens have <span class='hl'>taken over</span> our free time. Notifications interrupt our work, our meals and even our conversations, and many people <span class='hl'>admit</span> that they <span class='hl'>scroll</span> through social media when they should be sleeping.",
+        "Not everyone agrees that this is a disaster. Supporters of technology <span class='hl'>point out</span> that social media allows families to <span class='hl'>stay in touch</span> across continents, and that small businesses can now <span class='hl'>reach</span> customers they could never have reached before. Critics, <span class='hl'>on the other hand</span>, <span class='hl'>argue</span> that constant connection is making us anxious and lonely. “We are connected to everyone,” one writer said, “and present with no one.”",
+        "Perhaps the truth lies somewhere in the middle. Technology itself is neither good nor bad — what matters is how it is used. When the writer was asked whether she had deleted her accounts, she replied that she hadn't; she had simply turned off her notifications. “I use my phone,” she explained. “It doesn't use me.”"
+      ],
+      "checkQ": "What is the writer's own solution to the problem of notifications?",
+      "checkA": "She hasn't deleted her accounts — she has simply turned off her notifications, so that she uses her phone instead of it using her.",
+      "vocab": [
+        {
+          "w": "take over",
+          "pos": "phrasal verb",
+          "def": "To take control of something.",
+          "ar": "يسيطر على",
+          "ex": "Screens have <b>taken over</b> our evenings."
+        },
+        {
+          "w": "scroll",
+          "pos": "verb",
+          "def": "To move text or images up or down on a screen.",
+          "ar": "يمرّر / يتصفّح بالتمرير",
+          "ex": "She <b>scrolled</b> through hundreds of photos before bed."
+        },
+        {
+          "w": "admit",
+          "pos": "verb",
+          "def": "To agree that something is true, especially something you would prefer to hide.",
+          "ar": "يعترف بـ",
+          "ex": "He <b>admitted</b> that he had made a mistake."
+        },
+        {
+          "w": "stay in touch",
+          "pos": "phrase",
+          "def": "To keep communicating with someone, even when you live far apart.",
+          "ar": "يبقى على تواصل",
+          "ex": "We <b>stay in touch</b> by video call every week."
+        },
+        {
+          "w": "reach",
+          "pos": "verb",
+          "def": "To succeed in contacting or communicating with a person or audience.",
+          "ar": "يصل إلى (جمهور / عملاء)",
+          "ex": "The advert <b>reached</b> two million people."
+        },
+        {
+          "w": "point out",
+          "pos": "phrasal verb",
+          "def": "To draw attention to a fact; to mention something important.",
+          "ar": "يُشير إلى / يُلفت النظر إلى",
+          "ex": "He <b>pointed out</b> that prices had risen."
+        },
+        {
+          "w": "argue",
+          "pos": "verb",
+          "def": "To give reasons for your opinion; to believe and state that something is true.",
+          "ar": "يرى / يحتجّ بأن",
+          "ex": "Critics <b>argue</b> that we are more anxious now."
+        },
+        {
+          "w": "on the other hand",
+          "pos": "phrase",
+          "def": "Used to introduce an opposite opinion or fact.",
+          "ar": "من ناحية أخرى",
+          "ex": "Phones connect us; <b>on the other hand</b>, they distract us."
+        }
+      ],
+      "grammarTitle": "Reported speech — and saying what you think",
+      "grammarIntro": "When we repeat what someone said, tenses usually move one step back. And when we give our own view, English offers phrases that sound firm without sounding rude.",
+      "grammar": [
+        {
+          "h": "Reported statements",
+          "p": "Use say (that)… — the present becomes past, will becomes would, can becomes could.",
+          "ex": [
+            "Direct: “I use my phone.” → She said (that) she <b>used</b> her phone.",
+            "Direct: “We are connected to everyone.” → The writer said we <b>were</b> connected to everyone."
+          ]
+        },
+        {
+          "h": "Reported questions",
+          "p": "Use ask + if / whether for yes–no questions, and keep statement word order — no inversion, no question mark.",
+          "ex": [
+            "Direct: “Have you deleted your accounts?” → She was asked <b>whether</b> she <b>had deleted</b> her accounts.",
+            "Direct: “Why are you tired?” → He asked why I <b>was</b> tired."
+          ]
+        },
+        {
+          "h": "Expressing opinions politely",
+          "p": "In my view…, It seems to me that…, As far as I'm concerned… — these introduce a personal view without claiming it is a fact.",
+          "ex": [
+            "<b>In my view</b>, the truth lies somewhere in the middle.",
+            "<b>As far as I'm concerned</b>, notifications should be off by default."
+          ]
+        }
+      ],
+      "compare": {
+        "head": [
+          "Direct speech",
+          "Reported speech"
+        ],
+        "rows": [
+          [
+            "“I am tired,” he said.",
+            "He said (that) he was tired."
+          ],
+          [
+            "“We will reply tomorrow,” they said.",
+            "They said they would reply the next day."
+          ],
+          [
+            "“Have you finished?” she asked.",
+            "She asked whether I had finished."
+          ]
+        ]
+      },
+      "phrases": [
+        {
+          "en": "In my view, phones should be banned at the dinner table.",
+          "ar": "في رأيي، ينبغي منع الهواتف على مائدة الطعام"
+        },
+        {
+          "en": "I see your point, but I don't completely agree.",
+          "ar": "أفهم وجهة نظرك، لكنني لا أوافق تمامًا"
+        },
+        {
+          "en": "As far as I'm concerned, social media is mostly positive.",
+          "ar": "بالنسبة لي، وسائل التواصل إيجابية في الغالب"
+        },
+        {
+          "en": "On the one hand…, on the other hand…",
+          "ar": "من ناحية... ومن ناحية أخرى..."
+        },
+        {
+          "en": "It seems to me that we check our phones too often.",
+          "ar": "يبدو لي أننا نتفقّد هواتفنا كثيرًا"
+        },
+        {
+          "en": "That's true up to a point, but what about privacy?",
+          "ar": "هذا صحيح إلى حدّ ما، لكن ماذا عن الخصوصية؟"
+        }
+      ],
+      "dialogueTitle": "A friendly disagreement — listen, then play Omar",
+      "dialogue": [
+        {
+          "who": "Layla",
+          "cls": "av-a",
+          "init": "L",
+          "text": "Did you see that report? It said people check their phones a hundred times a day!"
+        },
+        {
+          "who": "Omar",
+          "cls": "av-b",
+          "init": "O",
+          "text": "Honestly, that doesn't surprise me. In my view, notifications are designed to interrupt us."
+        },
+        {
+          "who": "Layla",
+          "cls": "av-a",
+          "init": "L",
+          "text": "I see your point, but social media helps my small business reach new customers."
+        },
+        {
+          "who": "Omar",
+          "cls": "av-b",
+          "init": "O",
+          "text": "That's true up to a point. But don't you think we're present with no one, as that writer said?"
+        },
+        {
+          "who": "Layla",
+          "cls": "av-a",
+          "init": "L",
+          "text": "She also said she hadn't deleted her accounts — she'd just turned off her notifications."
+        },
+        {
+          "who": "Omar",
+          "cls": "av-b",
+          "init": "O",
+          "text": "Fair enough. Maybe the answer isn't less technology — it's better habits."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "“I am busy,” she said. → She said that she ___ busy.",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "is",
+            "was",
+            "will be",
+            "am"
+          ],
+          "a": 1,
+          "why": "Reported speech moves one step back: am → was."
+        },
+        {
+          "q": "“Have you finished?” he asked. → He asked ___ I had finished.",
+          "qar": "اختر الإجابة الصحيحة",
+          "opts": [
+            "that",
+            "what",
+            "whether",
+            "did"
+          ],
+          "a": 2,
+          "why": "Yes–no questions are reported with if / whether — with statement word order."
+        },
+        {
+          "q": "Which sentence expresses an opinion, not a fact?",
+          "qar": "أي جملة تعبّر عن رأي وليس حقيقة؟",
+          "opts": [
+            "The report was published in June.",
+            "It seems to me that we use phones too much.",
+            "She turned off her notifications.",
+            "People check their phones every day."
+          ],
+          "a": 1,
+          "why": "“It seems to me that…” clearly marks a personal view."
+        },
+        {
+          "q": "“Critics argue that…” means the critics…",
+          "qar": "ماذا تعني هذه العبارة؟",
+          "opts": [
+            "shout at each other angrily",
+            "give reasons for their opinion",
+            "stop talking to each other",
+            "agree with everyone"
+          ],
+          "a": 1,
+          "why": "In discussion, argue = present reasons for a belief — not quarrel."
+        }
+      ],
+      "speakPrompt": "Give your opinion for one minute: “Social media does more harm than good.” Use “In my view…”, “On the one hand… on the other hand…”, and finish with your own conclusion."
+    }
+  ],
+  "speakingToolkit": [
+    {
+      "title": "Start any conversation",
+      "description": "The first ten seconds are the hardest. These two lines open almost any friendly chat.",
+      "prompt": "“Hi, I'm Albert. Nice to meet you. Where are you from?”",
+      "speech": "Hi, I'm Albert. Nice to meet you. Where are you from?"
+    },
+    {
+      "title": "Keep it going",
+      "description": "Good speakers ask follow-up questions. After any answer, add one of these.",
+      "prompt": "“Really? How long have you done that?” · “That sounds interesting — tell me more.”",
+      "speech": "That sounds interesting. Tell me more."
+    },
+    {
+      "title": "Buy yourself time",
+      "description": "Native speakers pause too — they just fill the pause politely instead of going silent.",
+      "prompt": "“Let me think…” · “That's a good question.” · “Well, in my opinion…”",
+      "speech": "That's a good question. Well, in my opinion, travelling by train is better."
+    },
+    {
+      "title": "Finish politely",
+      "description": "Ending well is a skill. Close the conversation warmly, never suddenly.",
+      "prompt": "“It was lovely talking to you. I hope to see you again soon.”",
+      "speech": "It was lovely talking to you. I hope to see you again soon."
+    },
+    {
+      "title": "Give your opinion",
+      "description": "At B2, opinions need structure: a view, a reason, and a balance. These openers do all three.",
+      "prompt": "“In my view, … because …” · “On the other hand, …”",
+      "speech": "In my view, working from home is better, because it saves time. On the other hand, offices are better for teamwork."
+    },
+    {
+      "title": "Disagree politely",
+      "description": "Strong speakers challenge ideas, not people. Soften the disagreement before you state your own view.",
+      "prompt": "“I see your point, but…” · “That's true up to a point, however…”",
+      "speech": "I see your point, but I don't completely agree. That is true up to a point, however, cost matters too."
+    },
+    {
+      "title": "Give advice like a friend",
+      "description": "Orders create resistance; suggestions create change. These frames make advice welcome.",
+      "prompt": "“If I were you, I'd…” · “Why don't you try…?” · “It's worth…”",
+      "speech": "If I were you, I would switch off your phone an hour before bed. Why don't you try it for a week?"
+    },
+    {
+      "title": "Report what others said",
+      "description": "Discussions are full of other people's words. Report them accurately — one tense back.",
+      "prompt": "“She said that she had tried it.” · “He pointed out that…”",
+      "speech": "She said that she had tried it for a month. He pointed out that most people give up too early."
+    }
+  ],
+  "challenges": [
+    {
+      "title": "Your 7-day speaking challenge — B1",
+      "intro": "Ten minutes a day is enough. Small, daily, out loud — that is what moves you from B1 reading to B1 speaking.",
+      "days": [
+        {
+          "label": "Days 1–2:",
+          "text": "Read Lesson 1 aloud twice. Record yourself on your phone and listen back."
+        },
+        {
+          "label": "Days 3–4:",
+          "text": "Learn the dialogue by heart. Say your part without looking."
+        },
+        {
+          "label": "Day 5:",
+          "text": "Describe your own day in English for two minutes — use the phrases from Lesson 3."
+        },
+        {
+          "label": "Days 6–7:",
+          "text": "Do all three quizzes. Aim for 10 out of 12, then repeat the ones you missed."
+        }
+      ]
+    },
+    {
+      "title": "Your 7-day speaking challenge — B2",
+      "intro": "Ten minutes a day is enough. At B2 the goal shifts: not just speaking, but arguing a case, advising a friend, and holding your own in a discussion.",
+      "days": [
+        {
+          "label": "Days 1–2:",
+          "text": "Read Lesson 1 aloud twice. Then do the interview speaking task without preparing your answers first."
+        },
+        {
+          "label": "Days 3–4:",
+          "text": "Learn the advice dialogue by heart. Say Sara's part without looking — then give the same advice in your own words."
+        },
+        {
+          "label": "Day 5:",
+          "text": "Speak for two minutes on “Social media does more harm than good” — use the opinion phrases from Lesson 3."
+        },
+        {
+          "label": "Days 6–7:",
+          "text": "Do all three quizzes. Aim for 10 out of 12, then repeat the ones you missed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "writing-03",
+  "tab": "writing",
+  "number": 3,
+  "title": "Connecting Ideas",
+  "heading": "Lesson 3 — Connecting Ideas",
+  "subtitle": "Joining words that link your ideas — adding, contrasting, giving reasons and results, and showing time. Master Lessons 1 and 2 first, then work through these six steps in order.",
+  "overview": "\n        <div class=\"panel-head\"><div><h2>Connecting Ideas — the whole map</h2><p class=\"sub\">Short, separate sentences are correct — but they can sound like a list of stops and starts. <b>Connectors</b> are small joining words that link two ideas into one smooth sentence, and they tell the reader <b>how</b> the ideas are linked: adding, contrasting, giving a reason, giving a result, or showing time. Here are all <b>nine connectors</b> in this lesson, each with one clear job and one clear example. The six steps below teach them all, from the easiest to the hardest — and every step ends with a <b>⚖️ Don't confuse it</b> box.</p></div><button class=\"listen-btn\" type=\"button\" data-speak=\"I was tired, so I went to bed. We stayed at home because it was raining. He is poor, but he is happy.\">🔊 Hear 3 model sentences</button></div>\n        <table class=\"compare\"><thead><tr><th>Connector</th><th>Its one job</th><th>Example</th></tr></thead><tbody>\n          <tr><td><b>and</b></td><td>adds another, similar idea</td><td>She cooked dinner and washed the dishes.</td></tr>\n          <tr><td><b>but</b></td><td>shows a different or opposite idea</td><td>He is rich, but he is not happy.</td></tr>\n          <tr><td><b>because</b></td><td>gives a reason — it answers “Why?”</td><td>We stayed at home because it was raining.</td></tr>\n          <tr><td><b>so</b></td><td>gives a result — what happened next, caused by the first idea</td><td>I was hungry, so I made a sandwich.</td></tr>\n          <tr><td><b>then</b></td><td>shows what happened next in time</td><td>We had breakfast, and then we went out.</td></tr>\n          <tr><td><b>when</b></td><td>shows the time something happened</td><td>I smiled when I saw the photo.</td></tr>\n          <tr><td><b>while</b></td><td>shows two things happening at the same time</td><td>She read a book while I cooked.</td></tr>\n          <tr><td><b>however</b></td><td>shows a contrast, more formally — it starts a new sentence</td><td>It was raining. However, we went out.</td></tr>\n          <tr><td><b>although</b></td><td>shows a contrast inside one sentence, more formally</td><td>Although it was raining, we went out.</td></tr>\n        </tbody></table>\n        <p class=\"key-idea\" style=\"margin-top:12px\">The one key idea: <b>a connector does two jobs at once — it joins two ideas, and it tells the reader how they are linked.</b> Choose the connector by the link, not by habit.</p>\n      ",
+  "steps": [
+    {
+      "badge": "Step 1 · Easiest · Adding",
+      "badgeClass": "",
+      "title": "1. And — adding a similar idea",
+      "html": "\n        <span class=\"step-badge\">Step 1 · Easiest · Adding</span>\n        <h2 style=\"font-size:1.25rem\">1. And — adding a similar idea</h2>\n        <p>Use <b>and</b> to add a second idea that goes in the <b>same direction</b> as the first — more of the same kind of thing. One clear rule: <b>and adds one more idea like the first one.</b></p>\n        <div class=\"formula\">Idea 1 + and + Idea 2 <span>— two ideas in the same direction</span></div>\n        <div class=\"grammar-rule\"><h3>From two sentences to one</h3>\n          <div class=\"exline\">I like tea. I like coffee. → I like tea <b>and</b> coffee. <button class=\"icon-btn\" type=\"button\" data-speak=\"I like tea and coffee.\">🔊</button></div>\n          <div class=\"exline\">She cooked dinner. She washed the dishes. → She cooked dinner <b>and</b> washed the dishes.</div>\n          <div class=\"exline\">We visited London. We visited Oxford. → We visited London <b>and</b> Oxford.</div>\n        </div>\n        <div class=\"grammar-rule\"><h3>And can join two full sentences too</h3>\n          <div class=\"exline\">The sun was shining, <b>and</b> the birds were singing.</div>\n          <div class=\"exline\">He read the letter <b>and</b> smiled. · My brother plays football <b>and</b> tennis.</div>\n        </div>\n        <div class=\"mistake\"><b>✗ Common mistake:</b> joining everything with <b>and</b> in one endless sentence — “I woke up and I ate breakfast and I went to school and I played football and I went home.” &nbsp;<b>✓</b> Two or three ideas are enough for one sentence. Then start a new sentence — or use <b>then</b> for the next step in time (Step 5).</div>\n        <div class=\"contrast\"><h4>⚖️ Don't confuse it — And vs. but</h4>\n          <div class=\"vs-grid\">\n            <div class=\"vs-item win\"><b class=\"label\">✓ And — two similar ideas</b><div class=\"sent\">I like swimming and running.</div><div class=\"why\">Both ideas point the <b>same way</b> — two sports I like. <b>And</b> simply adds the second one.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ But — but there is no contrast</b><div class=\"sent\">✗ I like swimming, but I like running.</div><div class=\"why\">The sentence is complete and grammatical — the ✗ marks a <b>wrong choice</b>. <b>But</b> promises the reader an opposite idea — but liking running is not the opposite of liking swimming. The reader waits for a surprise that never comes.</div></div>\n            <div class=\"vs-item win\"><b class=\"label\">✓ But — a real contrast</b><div class=\"sent\">I like swimming, but I hate running.</div><div class=\"why\">Now the ideas really do pull in <b>opposite directions</b> (like / hate), so <b>but</b> is the right join — <b>and</b> would hide the contrast.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ And — the wrong choice here (not wrong grammar)</b><div class=\"sent\">✗ I like swimming, and I hate running.</div><div class=\"why\">The grammar works — this ✗ means <b>wrong choice</b>, not “ungrammatical”. The meaning is muddled: <b>and</b> makes “hate running” sound like one more thing you like, so it hides the contrast.</div></div>\n          </div>\n          <p class=\"rule\"><b>Quick choice rule:</b> Do the two ideas point the <b>same way</b>? → <b>and</b>. Do they pull in <b>opposite directions</b>? → <b>but</b>.</p>\n        </div>\n      "
+    },
+    {
+      "badge": "Step 2 · Easy · Contrast",
+      "badgeClass": "",
+      "title": "2. But — a different or opposite idea",
+      "html": "\n        <span class=\"step-badge\">Step 2 · Easy · Contrast</span>\n        <h2 style=\"font-size:1.25rem\">2. But — a different or opposite idea</h2>\n        <p>Use <b>but</b> when the second idea is <b>different from, or opposite to</b>, what the reader expects after the first idea. One clear rule: <b>but turns the direction around.</b></p>\n        <div class=\"formula\">Idea 1 + , but + Idea 2 <span>— the different or surprising one</span></div>\n        <div class=\"grammar-rule\"><h3>See the turn</h3>\n          <div class=\"exline\">He is rich, <b>but</b> he is not happy. <button class=\"icon-btn\" type=\"button\" data-speak=\"He is rich, but he is not happy.\">🔊</button></div>\n          <div class=\"exline\">I wanted to play football, <b>but</b> it was raining.</div>\n          <div class=\"exline\">The test was hard, <b>but</b> I passed it. · The house is small <b>but</b> comfortable.</div>\n        </div>\n        <div class=\"mistake\"><b>✗ Common mistake:</b> using <b>but</b> to give a reason — “I stayed at home, but it was raining.” Rain is not the opposite of staying at home — it is the <b>reason</b> for it. &nbsp;<b>✓</b> “I stayed at home <b>because</b> it was raining.” (Step 3)</div>\n        <div class=\"contrast\"><h4>⚖️ Don't confuse it — But (contrast) vs. because (reason)</h4>\n          <div class=\"vs-grid\">\n            <div class=\"vs-item win\"><b class=\"label\">✓ But — the opposite of what you expect</b><div class=\"sent\">She was ill, but she went to work.</div><div class=\"why\">You expect an ill person to stay at home. She did the <b>opposite</b> — that surprise is exactly what <b>but</b> is for.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ Because — the reason, wrongly used</b><div class=\"sent\">✗ She went to work because she was ill.</div><div class=\"why\">Being ill did not <b>cause</b> her to go to work — it nearly stopped her. A reason must really explain the other idea.</div></div>\n            <div class=\"vs-item win\"><b class=\"label\">✓ Because — a true reason</b><div class=\"sent\">She stayed at home because she was ill.</div><div class=\"why\">Now the second idea answers <b>“Why?”</b> — why did she stay at home? Because she was ill. That is a reason, so <b>because</b> is right.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ But — no contrast here</b><div class=\"sent\">✗ She stayed at home, but she was ill.</div><div class=\"why\">Staying at home and being ill go in the <b>same direction</b> — there is no turn, so <b>but</b> feels wrong.</div></div>\n          </div>\n          <p class=\"rule\"><b>Quick choice rule:</b> Does the second idea <b>surprise</b> you after the first? → <b>but</b>. Does it answer <b>“Why?”</b> → <b>because</b>.</p>\n        </div>\n      "
+    },
+    {
+      "badge": "Step 3 · Medium · Reason",
+      "badgeClass": "mid",
+      "title": "3. Because — giving a reason",
+      "html": "\n        <span class=\"step-badge mid\">Step 3 · Medium · Reason</span>\n        <h2 style=\"font-size:1.25rem\">3. Because — giving a reason</h2>\n        <p>Use <b>because</b> to give the <b>reason</b> for something. One clear rule: <b>because answers the question “Why?”</b> The reason usually comes second — but it can also come first.</p>\n        <div class=\"formula\">Main idea + because + reason <span>· or ·</span> Because + reason, + main idea</div>\n        <div class=\"grammar-rule\"><h3>The reason comes second — the usual way</h3>\n          <div class=\"exline\">We stayed at home <b>because</b> it was raining. <button class=\"icon-btn\" type=\"button\" data-speak=\"We stayed at home because it was raining.\">🔊</button></div>\n          <div class=\"exline\">She is happy <b>because</b> she passed her test.</div>\n          <div class=\"exline\">He ate two sandwiches <b>because</b> he was very hungry.</div>\n        </div>\n        <div class=\"grammar-rule\"><h3>The reason can come first</h3>\n          <div class=\"exline\"><b>Because</b> the bus was late, we missed the film.</div>\n          <div class=\"exline\"><b>Because</b> I was tired, I went to bed early.</div>\n        </div>\n        <div class=\"mistake\"><b>✗ Common mistake:</b> writing a <b>because</b> piece on its own, as if it were a complete sentence — “Because I was tired.” On its own it is not finished: the reader is still waiting for the main idea. &nbsp;<b>✓</b> Always join it to a main idea: “I went home <b>because</b> I was tired.”</div>\n        <div class=\"contrast\"><h4>⚖️ Don't confuse it — Because (reason) vs. so (result)</h4>\n          <div class=\"vs-grid\">\n            <div class=\"vs-item win\"><b class=\"label\">✓ Because — the reason</b><div class=\"sent\">I went to bed because I was tired.</div><div class=\"why\"><b>Why</b> did I go to bed? Because I was tired. The idea after <b>because</b> is the <b>reason</b> — it came first in real life.</div></div>\n            <div class=\"vs-item win\"><b class=\"label\">✓ So — the result</b><div class=\"sent\">I was tired, so I went to bed.</div><div class=\"why\">The same two ideas, joined the other way round. The idea after <b>so</b> is the <b>result</b> — what happened because of the first idea.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ The ideas swapped round</b><div class=\"sent\">✗ I was tired because I went to bed.</div><div class=\"why\">This says going to bed <b>made</b> me tired — the reason and the result are the wrong way round, and the meaning is nonsense.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ Both connectors together</b><div class=\"sent\">✗ Because I was tired, so I went to bed.</div><div class=\"why\">One join needs only <b>one</b> connector. <b>Because</b> and <b>so</b> together is a very common mistake — choose one and remove the other.</div></div>\n          </div>\n          <p class=\"rule\"><b>Quick choice rule:</b> The second idea answers <b>“Why?”</b> → <b>because</b>. The second idea is <b>what happened as a result</b> → <b>so</b>. Never use both in the same join.</p>\n        </div>\n      "
+    },
+    {
+      "badge": "Step 4 · Medium · Result",
+      "badgeClass": "mid",
+      "title": "4. So — giving a result",
+      "html": "\n        <span class=\"step-badge mid\">Step 4 · Medium · Result</span>\n        <h2 style=\"font-size:1.25rem\">4. So — giving a result</h2>\n        <p>Use <b>so</b> to give the <b>result</b> of the first idea — what happened because of it. One clear rule: <b>the cause comes before so, and the result comes after it.</b> Unlike <b>because</b>, the result part can never come first.</p>\n        <div class=\"formula\">Cause + , so + Result <span>— always in this order</span></div>\n        <div class=\"grammar-rule\"><h3>Cause first, result second</h3>\n          <div class=\"exline\">I was hungry, <b>so</b> I made a sandwich. <button class=\"icon-btn\" type=\"button\" data-speak=\"I was hungry, so I made a sandwich.\">🔊</button></div>\n          <div class=\"exline\">It was raining, <b>so</b> we took a taxi.</div>\n          <div class=\"exline\">She studied hard, <b>so</b> she passed the test. · The shop was closed, <b>so</b> we went home.</div>\n        </div>\n        <div class=\"mistake\"><b>✗ Common mistake:</b> putting the result before the cause — “I made a sandwich, so I was hungry.” Hunger came <b>first</b> and caused the sandwich, not the other way round. &nbsp;<b>✓</b> “I was hungry, <b>so</b> I made a sandwich.” Before you use <b>so</b>, check: did the first idea really <b>cause</b> the second?</div>\n        <div class=\"contrast\"><h4>⚖️ Don't confuse it — So (result) vs. then (next in time)</h4>\n          <div class=\"vs-grid\">\n            <div class=\"vs-item win\"><b class=\"label\">✓ So — the first idea caused the second</b><div class=\"sent\">I was bored, so I phoned my friend.</div><div class=\"why\">Being bored <b>caused</b> the phone call. The second idea is the <b>result</b> of the first — that is <b>so</b>.</div></div>\n            <div class=\"vs-item win\"><b class=\"label\">✓ Then — the second idea simply came next</b><div class=\"sent\">I finished my homework, and then I phoned my friend.</div><div class=\"why\">Finishing homework did not <b>cause</b> the call — the call just happened <b>afterwards</b>, next in time. That is <b>then</b> (Step 5).</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ So — but nothing caused anything</b><div class=\"sent\">✗ I finished my homework, so I phoned my friend.</div><div class=\"why\"><b>So</b> tells the reader “this is why it happened” — but homework is not the <b>reason</b> for the call. The reader is misled.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ Then — but there is a real result</b><div class=\"sent\">✗ It snowed heavily, then school was closed.</div><div class=\"why\">The snow did not just come before the closing — it <b>caused</b> it. Say: “It snowed heavily, <b>so</b> school was closed.”</div></div>\n          </div>\n          <p class=\"rule\"><b>Quick choice rule:</b> Did the first idea <b>cause</b> the second? → <b>so</b>. Did the second idea just happen <b>after</b> the first? → <b>then</b>.</p>\n        </div>\n      "
+    },
+    {
+      "badge": "Step 5 · Medium–Hard · Time",
+      "badgeClass": "mid",
+      "title": "5. Then, when and while — time",
+      "html": "\n        <span class=\"step-badge mid\">Step 5 · Medium–Hard · Time</span>\n        <h2 style=\"font-size:1.25rem\">5. Then, when and while — time</h2>\n        <p>Three connectors talk about <b>time</b>. One clear rule for each: <b>then</b> = next · <b>when</b> = at that time · <b>while</b> = at the same time.</p>\n        <div class=\"formula\">then <span>= next</span> · when <span>= at that time</span> · while <span>= at the same time</span></div>\n        <div class=\"grammar-rule\"><h3>Then — what happened next</h3><p>Use <b>then</b> for the next step in a sequence — one thing finishes, then the next thing starts. <b>Then</b> can join the ideas, or start a new sentence.</p>\n          <div class=\"exline\">We had breakfast, and <b>then</b> we went to school. <button class=\"icon-btn\" type=\"button\" data-speak=\"We had breakfast, and then we went to school.\">🔊</button></div>\n          <div class=\"exline\">First I washed the dishes, and <b>then</b> I watched television. · We finished lunch. <b>Then</b> we went for a walk.</div>\n        </div>\n        <div class=\"grammar-rule\"><h3>When — at that time</h3><p>Use <b>when</b> to say <b>at what time</b> something happened. The <b>when</b> part can come first or second.</p>\n          <div class=\"exline\"><b>When</b> I arrived home, my mother was cooking. · I smiled <b>when</b> I saw the photo.</div>\n          <div class=\"exline\"><b>When</b> the teacher came in, everyone stood up.</div>\n        </div>\n        <div class=\"grammar-rule\"><h3>While — two things at the same time</h3><p>Use <b>while</b> when two actions happen <b>at the same time</b>. The action after <b>while</b> is usually a longer, continuing one — often with <b>was / were + verb-ing</b>.</p>\n          <div class=\"exline\"><b>While</b> I was cooking, he was washing the dishes. <button class=\"icon-btn\" type=\"button\" data-speak=\"While I was cooking, he was washing the dishes.\">🔊</button></div>\n          <div class=\"exline\">She listened to music <b>while</b> she worked. · <b>While</b> we were travelling, we met many kind people.</div>\n        </div>\n        <div class=\"mistake\"><b>✗ Common mistake:</b> using <b>while</b> for a short, sudden action — “While I sneezed, she laughed.” A sneeze is over in a second; it is not a long action happening at the same time. &nbsp;<b>✓</b> “<b>When</b> I sneezed, she laughed.” Save <b>while</b> for longer actions.</div>\n        <div class=\"contrast\"><h4>⚖️ Don't confuse it — When vs. while</h4>\n          <div class=\"vs-grid\">\n            <div class=\"vs-item win\"><b class=\"label\">✓ When — a short, sudden action</b><div class=\"sent\">When the phone rang, I answered it.</div><div class=\"why\"><b>When</b> points to the <b>moment</b> the phone started to ring: at that time, I answered it. The answering happens at that starting moment — it is not a second, longer action running alongside the ringing.</div></div>\n            <div class=\"vs-item win\"><b class=\"label\">✓ While — two longer actions together</b><div class=\"sent\">While I was cooking, she was reading.</div><div class=\"why\">Cooking and reading both <b>continue for a while</b>, side by side, at the same time — that is exactly what <b>while</b> means.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ While — not for a starting moment</b><div class=\"sent\">✗ While the phone rang, I answered it.</div><div class=\"why\">A phone can ring for a while — but <b>while</b> needs that ringing in progress as the background (“while the phone <b>was ringing</b>”), and here the answering happens at the <b>moment</b> the ringing starts, not during it. For that moment, use <b>when</b>.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ Then — but they happened together</b><div class=\"sent\">✗ I was cooking. Then she was reading.</div><div class=\"why\"><b>Then</b> means one action <b>after</b> the other. But these two happened <b>at the same time</b> — for that, you need <b>while</b>.</div></div>\n          </div>\n          <p class=\"rule\"><b>Quick choice rule:</b> One action <b>after</b> another → <b>then</b>. A <b>short moment</b> → <b>when</b>. Two <b>longer actions at the same time</b> → <b>while</b>.</p>\n        </div>\n      "
+    },
+    {
+      "badge": "Step 6 · Hardest · Formal Contrast",
+      "badgeClass": "hard",
+      "title": "6. However and although — a more formal contrast",
+      "html": "\n        <span class=\"step-badge hard\">Step 6 · Hardest · Formal Contrast</span>\n        <h2 style=\"font-size:1.25rem\">6. However and although — a more formal contrast</h2>\n        <p><b>However</b> and <b>although</b> do the same job as <b>but</b> — they show a contrast — but they sound <b>more formal</b>, so you will meet them in books, news and careful writing. One clear rule: they work in <b>different ways</b> — <b>although</b> joins inside one sentence, and <b>however</b> starts a new sentence.</p>\n        <div class=\"formula\">Although + idea, + main idea <span>— one sentence</span> · Idea. However, + idea <span>— two sentences</span></div>\n        <div class=\"grammar-rule\"><h3>Although — the contrast inside one sentence</h3><p>The <b>although</b> part can come first or second. It is never a complete sentence on its own — it must join the main idea.</p>\n          <div class=\"exline\"><b>Although</b> it was raining, we went out. <button class=\"icon-btn\" type=\"button\" data-speak=\"Although it was raining, we went out.\">🔊</button></div>\n          <div class=\"exline\">He went to work <b>although</b> he was ill. · <b>Although</b> the test was hard, she passed it.</div>\n        </div>\n        <div class=\"grammar-rule\"><h3>However — the contrast starts a new sentence</h3><p><b>However</b> cannot join two ideas with a comma inside one sentence, the way <b>but</b> does. It stands at the start of a <b>new sentence</b> and looks back at the one before it — or, as you saw with the semicolon in Lesson 2, it can follow a semicolon instead of a full stop: “It was raining; however, we went out.”</p>\n          <div class=\"exline\">It was raining. <b>However,</b> we went out. <button class=\"icon-btn\" type=\"button\" data-speak=\"It was raining. However, we went out.\">🔊</button></div>\n          <div class=\"exline\">The hotel was expensive. <b>However,</b> it was very comfortable. · He was ill. <b>However,</b> he went to work.</div>\n        </div>\n        <div class=\"mistake\"><b>✗ Common mistake:</b> using <b>although</b> and <b>but</b> together in the same join — “Although it was raining, but we went out.” Two contrast words for one join is too many. &nbsp;<b>✓</b> Choose <b>one</b>: “<b>Although</b> it was raining, we went out.” or “It was raining, <b>but</b> we went out.”</div>\n        <div class=\"contrast\"><h4>⚖️ Don't confuse it — Although vs. however</h4>\n          <div class=\"vs-grid\">\n            <div class=\"vs-item win\"><b class=\"label\">✓ Although — inside one sentence</b><div class=\"sent\">Although it was cold, we went out.</div><div class=\"why\"><b>Although</b> joins the contrast idea to the main idea in <b>one sentence</b>. It can also come second: “We went out although it was cold.”</div></div>\n            <div class=\"vs-item win\"><b class=\"label\">✓ However — a new sentence</b><div class=\"sent\">It was cold. However, we went out.</div><div class=\"why\">The same meaning, the formal way: the first sentence ends, and <b>however</b> begins a <b>new sentence</b> that contrasts with it.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ However — used like although</b><div class=\"sent\">✗ However it was cold, we went out.</div><div class=\"why\"><b>However</b> cannot join two ideas with a comma inside one sentence like this. It needs a full stop before it and a new sentence after it — or a semicolon before it.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ Although — with but as well</b><div class=\"sent\">✗ Although it was cold, but we went out.</div><div class=\"why\">One contrast, one connector. <b>Although</b> already does the whole job — adding <b>but</b> breaks the sentence.</div></div>\n          </div>\n          <p class=\"rule\"><b>Quick choice rule:</b> Joining a contrast <b>inside one sentence</b> → <b>although</b>. Starting a <b>new sentence</b> that contrasts with the last one → <b>However,</b></p>\n        </div>\n      "
+    }
+  ],
+  "summary": "<b>✓ You now have all nine connectors:</b> <b>and</b> adds a similar idea → <b>but</b> shows a contrast → <b>because</b> gives a reason → <b>so</b> gives a result → <b>then, when</b> and <b>while</b> show time → and <b>however</b> and <b>although</b> give a formal contrast. Choose the connector by the link between the ideas, and your sentences will flow.",
+  "task": {
+    "title": "Your writing task — six sentences, six different connectors",
+    "html": "\n        <h2 style=\"font-size:1.25rem\">Your writing task — six sentences, six different connectors</h2>\n        <p style=\"color:var(--muted)\">Write <b>six separate sentences</b> — about your day, your family, or a small trip. In each sentence, join two ideas with a <b>different connector</b> from this lesson, and write each sentence on a new line. These are separate sentences, not a paragraph — building paragraphs is Lesson 4.</p>\n        <div class=\"grammar-rule\"><h3>A plan to follow</h3>\n          <div class=\"timeline\">\n            <div><b>Sentence 1 — and:</b> join two similar ideas. “I got up early and made breakfast for my family.”</div>\n            <div><b>Sentence 2 — but:</b> join two opposite ideas. “It was cold, but the sun was shining.”</div>\n            <div><b>Sentence 3 — because:</b> give a reason. “I stayed at home because I was tired.”</div>\n            <div><b>Sentence 4 — so:</b> give a result. “I was hungry, so I cooked some eggs.”</div>\n            <div><b>Sentence 5 — then, when or while:</b> show time. “While I was cooking, my brother set the table.”</div>\n            <div><b>Sentence 6 — however:</b> start a new sentence with a formal contrast. “I was tired. However, I finished all my work.”</div>\n          </div>\n        </div>\n        <div class=\"check\"><b>Check each sentence before you finish — one check for each step:</b>\n          <div class=\"timeline\" style=\"margin-top:10px\">\n            <div><b>Step 1:</b> My <b>and</b> sentence joins two ideas that point in the <b>same direction</b>.</div>\n            <div><b>Step 2:</b> My <b>but</b> sentence joins two ideas that are <b>different or opposite</b> — the second one is a surprise after the first.</div>\n            <div><b>Step 3:</b> My <b>because</b> sentence answers <b>“Why?”</b> — the idea after <b>because</b> is the real reason, and it is joined to a main idea.</div>\n            <div><b>Step 4:</b> My <b>so</b> sentence gives a <b>result</b> — the cause comes before <b>so</b> and the result after it, and I have not used <b>because</b> in the same join.</div>\n            <div><b>Step 5:</b> My time sentence is clear — <b>then</b> for next, <b>when</b> for a short moment, or <b>while</b> for two longer actions at the same time.</div>\n            <div><b>Step 6:</b> My <b>however</b> sentence is a <b>new sentence</b> — it starts after a <b>full stop</b>, with a comma after <b>However</b>, and it contrasts with the sentence before it.</div>\n            <div>I have written <b>six separate sentences</b>, each on a new line, each with a <b>different connector</b>.</div>\n          </div>\n        </div>\n      "
+  },
+  "quiz": {
+    "title": "Test yourself — Connecting Ideas",
+    "subtitle": "Ten questions, from Step 1 to Step 6. Answers and reasons appear immediately.",
+    "note": "Choose the correct answer.",
+    "questions": [
+      {
+        "q": "Which sentence joins two similar ideas correctly?",
+        "opts": [
+          "I like tea, but I like coffee.",
+          "I like tea and coffee.",
+          "I like tea because coffee.",
+          "I like tea, so coffee."
+        ],
+        "a": 1,
+        "why": "Step 1: Tea and coffee are two similar ideas pointing the same way, so “and” adds the second one: “I like tea and coffee.”"
+      },
+      {
+        "q": "Choose the correct sentence.",
+        "opts": [
+          "She was tired, but she finished her work.",
+          "She was tired because she finished her work.",
+          "She was tired, so she finished her work.",
+          "She was tired and she finished her work because."
+        ],
+        "a": 0,
+        "why": "Step 2: Finishing her work is the opposite of what you expect from a tired person — that contrast is exactly what “but” is for."
+      },
+      {
+        "q": "“I stayed at home ___ I was ill.” Which connector is correct?",
+        "opts": [
+          "so",
+          "but",
+          "because",
+          "then"
+        ],
+        "a": 2,
+        "why": "Step 3: Being ill answers the question “Why did you stay at home?” — a reason needs “because”."
+      },
+      {
+        "q": "“It was very cold, ___ we wore warm coats.” Which connector is correct?",
+        "opts": [
+          "because",
+          "although",
+          "while",
+          "so"
+        ],
+        "a": 3,
+        "why": "Step 4: Wearing warm coats is the result of the cold — the cause comes before “so” and the result after it."
+      },
+      {
+        "q": "Which sentence is correct?",
+        "opts": [
+          "Because I was hungry, so I ate a sandwich.",
+          "I was hungry because I ate a sandwich.",
+          "I ate a sandwich because I was hungry.",
+          "I ate a sandwich, so I was hungry because."
+        ],
+        "a": 2,
+        "why": "Steps 3–4: “Because” gives the reason (I was hungry), and you never use “because” and “so” together in one join."
+      },
+      {
+        "q": "“We finished dinner. ___ we washed the dishes.” Which connector is correct?",
+        "opts": [
+          "although",
+          "then",
+          "because",
+          "however"
+        ],
+        "a": 1,
+        "why": "Step 5: Washing the dishes did not result from dinner — it simply happened next in time, so “then” is correct."
+      },
+      {
+        "q": "“She was reading ___ I was cooking dinner.” Which connector is correct?",
+        "opts": [
+          "while",
+          "then",
+          "because",
+          "so"
+        ],
+        "a": 0,
+        "why": "Step 5: Reading and cooking are two longer actions happening at the same time — that is “while”."
+      },
+      {
+        "q": "“___ the phone rang, he answered it at once.” Which connector is correct?",
+        "opts": [
+          "While",
+          "Although",
+          "When",
+          "However"
+        ],
+        "a": 2,
+        "why": "Step 5: A phone starting to ring is a short, sudden moment — “when” points to that moment. “While” needs a longer, continuing action."
+      },
+      {
+        "q": "Which sentence is correct?",
+        "opts": [
+          "Although it was late, but we continued working.",
+          "However it was late, we continued working.",
+          "Although it was late, we continued working.",
+          "Although it was late. We continued working however."
+        ],
+        "a": 2,
+        "why": "Step 6: “Although” joins the contrast inside one sentence, and it never works together with “but”. “However” must start a new sentence."
+      },
+      {
+        "q": "“It was raining. ___, we decided to go out.” Which connector is correct?",
+        "opts": [
+          "Although",
+          "Because",
+          "While",
+          "However"
+        ],
+        "a": 3,
+        "why": "Step 6: The new sentence contrasts with the one before it, formally — “However” starts a new sentence; “although” can only join inside one sentence."
+      }
+    ]
+  }
+}

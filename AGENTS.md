@@ -1,0 +1,211 @@
+# AGENTS.md — English Upgrade
+
+Standing contract for the OpenCode agent working on this project. Read this file together with PLAN.md before starting any work.
+
+## 1. Task authority
+- PLAN.md is the task authority. Execute only the stage it points to, then update the plan and stop.
+- Albert's trigger phrase is: "نفّذ الخطة PLAN.md وحدّثها بعد الانتهاء."
+- If the next-stage pointer in PLAN.md is missing or unclear, STOP and report instead of guessing.
+- Never start a stage Albert did not ask for. One stage per run.
+
+## 2. Scope — local files only
+- Work only in this folder and its `english-upgrade` subfolder. Do not touch any other folder, repository, or project.
+- There is no Google Drive on this machine. Albert transfers files manually. The remote for this project is GitHub (the `english-upgrade` repository); never push to any other repository.
+- Do not modify the downloaded source files (index.html and any accompanying files in this folder). They are the reference. Build in the `english-upgrade` subfolder.
+
+## 3. Project rules
+- Static project only: plain HTML/CSS/JS. No framework, no build step, no server, no database, no Workers/R2 — unless Albert explicitly orders it.
+- Content is data, not code: lesson content lives in JSON data files; the engine (app.js) is generic and contains no lesson content.
+- No content change without an explicit order from Albert: no rewording, no deletion, no addition. A one-character difference from the source is a failure.
+- British English throughout. Writing and Grammar are 100% English with no Arabic at all. Reading keeps Arabic support.
+- Load on demand: the shell, CSS and engine load first; a lesson's JSON loads only when chosen.
+- No dependencies of any kind. The validation script uses the Python 3 standard library only.
+
+## 4. Quality rules
+- Knowledge is a trust (amanah): leave nothing, however small. Fix every defect and every polish note before delivery.
+- No invented numbers, dates, names, or quotes. Every count must be verified from the source file.
+- Verification before handover: run scripts/validate.py (it must pass), check the page locally lesson by lesson, then verify the live site after pushing. Publish only after verification with zero errors and zero warnings in the project's own code. Third-party warnings, if any, must be recorded and reported, never suppressed.
+- If a required tool, download, or check is unavailable, STOP and report rather than working around it with an unapproved substitute.
+
+## 5. Git and publishing
+- Work on the main branch. Commit with a clear message. Push to the `english-upgrade` repository only.
+- After pushing, verify the live GitHub Pages link with the same checks used locally.
+- Never force-push. Never rewrite history.
+
+## 6. Decisions that need Albert
+- Repository name, hosting, design, new dependencies, any content change, and any change to the plan itself. Report and wait.
+
+## 7. Handover
+- End every run with an exact handover list naming every file and whether it is new or a replacement, plus the commit SHA and the live link.
+- Report in Arabic.
+
+## 8. Project structure
+
+Note: this repository is the `english-upgrade` subfolder named in section 2, so
+every path below is relative to the repository root. PLAN.md lives in Albert's
+workspace one level above this repository, together with the downloaded source
+file; it is the task authority, not part of the published site.
+
+```
+english-upgrade/
+  index.html                 Shell only: tabs, pickers, heroes, empty containers
+  css/styles.css             All styling, moved verbatim from the original page
+  js/app.js                  One generic engine: rendering, quizzes, speech
+  js/data/index.json         Index of lessons/topics, roadmap, stats helpers
+  js/data/reading.json       6 Reading lessons + speaking toolkit + challenges
+  js/data/grammar.json       The Grammar topic (Have been / Has been)
+  js/data/writing/           One file per Writing lesson (lesson-01 … lesson-12)
+  scripts/validate.py        Schema, counts and Arabic checks (stdlib only)
+  AGENTS.md                  This contract
+  README.md                  Project description and local run instructions
+  .gitignore                 OS/editor and Python cache noise
+```
+
+- `index.html` holds only static chrome: page title, tab labels, hero text and
+  stats, section headings, empty pickers and empty lesson containers. It holds
+  no lesson content.
+- `js/app.js` holds no lesson content and no per-lesson code. It renders every
+  tab from the JSON files and wires the quiz and listen behaviour.
+- The Reading tab loads `reading.json` once and shows one lesson at a time.
+  Writing loads `writing/lesson-XX.json` only when that lesson is selected.
+  Grammar loads `grammar.json` when the Grammar tab is opened.
+- A new Writing lesson = one JSON file plus one entry in
+  `js/data/index.json`. A new Reading lesson = one lesson object in
+  `reading.json` plus one index entry. A new Grammar topic = one topic in
+  `grammar.json` plus one index entry. The engine never changes.
+
+## 9. Data schema (version 1)
+
+Every data file is UTF-8 JSON with `"schemaVersion": 1`. Field names are
+case-sensitive.
+
+### 9.1 Quiz question — shared by all three tabs
+
+```json
+{
+  "q": "Sarah ___ in a hospital.",
+  "qar": "اختر الإجابة الصحيحة",
+  "opts": ["works", "is work", "working", "work yesterday"],
+  "a": 0,
+  "why": "A job is a fact → present simple: she works."
+}
+```
+
+Required fields:
+- `q` (string): the question text, without its number.
+- `opts` (array of strings, at least two, no duplicates): the options.
+- `a` (integer): the **zero-based index of the single correct option** in
+  `opts`. Example: `"a": 0` marks the first option correct.
+- `why` (string): the explanation shown after answering.
+
+Optional field:
+- `qar` (string): the Arabic instruction under the question. It is required for
+  every Reading question and forbidden in Writing and Grammar (which are 100%
+  English).
+
+A quiz object is:
+```json
+{
+  "title": "Test yourself — Clear Sentences",
+  "subtitle": "Ten questions, from Step 1 to Step 4. Answers and reasons appear immediately.",
+  "note": "Choose the correct answer.",
+  "questions": [ /* question objects */ ]
+}
+```
+`note` is the small instruction used by Writing and Grammar questions that do
+not carry their own `qar`.
+
+### 9.2 Reading lesson (`reading.json`)
+
+`reading.json` has three blocks: `lessons` (6 objects), `speakingToolkit`
+(8 objects) and `challenges` (2 objects).
+
+A Reading lesson object has:
+- `id`, `level` (`B1`/`B2`), `tag`, `tagClass` (`t1`/`t2`/`t3`), `title`
+- `arTitle` (Arabic), `meta`
+- `passageTitle`, `passageSub`, `passage` (array of HTML paragraphs)
+- `checkQ`, `checkA`
+- `vocab` (array of 8): `{ "w", "pos", "def", "ar", "ex" }` — `ar` is Arabic,
+  `ex` is the example with the target word in `<b>`
+- `grammarTitle`, `grammarIntro`, `grammar` (array): `{ "h", "p", "ex" }`
+- `compare`: `{ "head": [ ... ], "rows": [ [ ... ], ... ] }`
+- `phrases` (array of 6): `{ "en", "ar" }`
+- `dialogueTitle`, `dialogue` (array): `{ "who", "cls", "init", "text" }` —
+  `cls` is `av-a` or `av-b`
+- `quiz` (array of 4 question objects)
+- `speakPrompt`
+
+`speakingToolkit` items: `{ "title", "description", "prompt", "speech" }`.
+`challenges` items: `{ "title", "intro", "days": [ { "label", "text" } ] }`.
+
+### 9.3 Writing lesson (`writing/lesson-XX.json`)
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "writing-01",
+  "tab": "writing",
+  "number": 1,
+  "title": "Clear Sentences",
+  "heading": "Lesson 1 — Clear Sentences",
+  "subtitle": "The foundation of all good writing. …",
+  "overview": "<div class=\"panel-head\">…</div>",
+  "steps": [
+    {
+      "badge": "Step 1 · Easiest · Subject + Verb",
+      "badgeClass": "",
+      "title": "1. A sentence needs a subject and a verb",
+      "html": "<span class=\"step-badge\">…</span>…"
+    }
+  ],
+  "summary": "<b>✓ You now know every mark:…</b>",
+  "task": { "title": "Your writing task — …", "html": "<h2>…</h2>…" },
+  "quiz": { "title": "…", "subtitle": "…", "note": "Choose the correct answer.", "questions": [ … ] }
+}
+```
+
+- `overview`, `steps[].html`, `summary` and `task.html` are the exact inner
+  HTML of the original panels (the engine adds the `<section class="panel">`
+  wrapper). `steps[].badge`, `badgeClass` and `title` mirror the badge and
+  heading inside `html`; `html` is authoritative for rendering.
+- `summary` is `null` only for Lesson 1, whose correct-box sits inside Step 4.
+- Each lesson has 4 steps (Lesson 1) or 6 steps (Lessons 2–12): 70 in total.
+- Each step must contain a step badge, a grammar rule, a mistake alert, a
+  “Don't confuse it” box and an example block.
+- Each quiz has exactly 10 questions: 120 in total.
+
+### 9.4 Grammar topic (`grammar.json`)
+
+Same shape as a Writing lesson (`number`: 1, `tab`: `"grammar"`), with:
+- `heading`, `title`, `subtitle`, `meta`, `overview`
+- `steps` (8): the same `badge` / `badgeClass` / `title` / `html` shape
+- `summary` (the quick-summary panel)
+- `quiz` (10 questions)
+
+The Grammar example-unit total is 153, counted as: every `.exline` sentence
+(sentences separated by `·` count separately) + every `.vs-item .sent` +
+the 10 summary sentences + the 5 overview table examples. `validate.py`
+enforces this count.
+
+### 9.5 Index (`index.json`)
+
+- `tabs`: `{ "reading": { "footer" }, "writing": { "footer" }, "grammar": { "footer" } }`
+- `reading`: `{ "file", "lessons": [ { "id", "order", "level", "tag", "tagClass", "title", "arTitle", "meta", "file" } ] }`
+- `writing`: `{ "phases": [ { "label", "title", "lessons": [numbers] } ], "lessons": [ { "number", "id", "file", "roadmapTag", "roadmapTagClass", "pickerTag", "pickerTagClass", "ready", "roadmapTitle", "roadmapDescription", "roadmapMeta", "pickerTitle", "pickerDescription", "pickerMeta" } ] }`
+- `grammar`: `{ "file", "lessons": [ { "number", "id", "tag", "tagClass", "title", "description", "meta", "ready", "file" } ] }`
+
+The picker and roadmap read only from the index, so adding a lesson needs one
+index entry and never an engine change.
+
+## 10. Validation
+
+Run before every publish:
+
+```
+python scripts/validate.py
+```
+
+It must print `PASS` and exit with code 0. It checks required fields, the
+Reading/Grammar/Writing counts, every quiz's single correct answer, the
+Grammar 153 example units, and that Writing and Grammar contain no Arabic
+character. Publishing is forbidden if it fails.

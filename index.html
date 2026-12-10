@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>English Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- SECTION TABS -->
+  <div class="level-switch" role="group" aria-label="Choose a section">
+    <button type="button" id="lvlReading" aria-pressed="true"><b>Reading</b><span>B1 &amp; B2 lessons</span></button>
+    <button type="button" id="lvlWriting" aria-pressed="false"><b>Writing</b><span>Step by step</span></button>
+    <button type="button" id="lvlGrammar" aria-pressed="false"><b>Grammar</b><span>Your topics</span></button>
+  </div>
+
+  <div id="mainLevelView">
+
+  <!-- HERO -->
+  <section class="hero" id="hero" data-level="R">
+    <p class="kicker" id="heroKicker">Reading · Levels B1 &amp; B2</p>
+    <h1>English you can actually speak.</h1>
+    <p class="lead">Not word lists on their own. Every lesson gives you a real reading text, the grammar behind it, phrases people really say, a dialogue to copy — and practice that checks you.</p>
+    <p class="ar-lead" lang="ar" dir="rtl">ليست مفردات منفصلة — كل درس نصّ قراءة حقيقي، وقاعدة نحوية، وعبارات محادثة، وحوار للتقليد، وتمارين بتصحيح فوري.</p>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat"><b>6</b><span>full lessons</span></div>
+      <div class="stat"><b>48</b><span>words in context</span></div>
+      <div class="stat"><b>36</b><span>speaking phrases</span></div>
+      <div class="stat"><b>24</b><span>checked questions</span></div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <div class="how" aria-label="How each lesson works">
+    <div><b><i>1</i> Read</b><p>A short, real-life text at B1 or B2 level. Key words are highlighted.</p></div>
+    <div><b><i>2</i> Understand</b><p>Vocabulary explained inside the story — not in a separate list.</p></div>
+    <div><b><i>3</i> Grammar</b><p>One clear rule per lesson, with examples from the text itself.</p></div>
+    <div><b><i>4</i> Speak &amp; practise</b><p>Listen, repeat the dialogue aloud, then test yourself.</p></div>
+  </div>
+
+  <!-- LESSON PICKER -->
+  <h2 class="section-title">Choose your lesson</h2>
+  <p class="section-sub" lang="ar" dir="rtl">اختر درسًا — كل درس مستقل، ويمكنك التنقّل بينها بحرّية.</p>
+  <div class="lessons" id="lessonPicker" role="group" aria-label="Lessons"></div>
+
+  <!-- LESSON CONTENT (rendered by JS) -->
+  <div id="lessonRoot"></div>
+
+  <!-- SPEAKING TOOLKIT -->
+  <h2 class="section-title">Speaking toolkit</h2>
+  <p class="section-sub">Four things to say out loud today. Press listen, then repeat each line three times — shadowing a native rhythm is how speaking improves. <span lang="ar" dir="rtl">استمع ثم كرّر كل جملة ثلاث مرات بصوت مرتفع.</span></p>
+  <div class="speak-grid" id="speakGrid"></div>
+
+  <!-- CHALLENGES (rendered by JS) -->
+  <div id="challenges"></div>
+
+  </div><!-- /mainLevelView -->
+
+  <!-- GRAMMAR VIEW -->
+  <div id="grammarView" class="hidden">
+    <section class="hero" data-level="G" style="background:linear-gradient(135deg,#134e4a 0%,#0e7490 55%,#4f46e5 100%)">
+      <p class="kicker">Grammar · Your Topics Only</p>
+      <h1>Grammar, explained properly.</h1>
+      <p class="lead">Only the topics you ask for — each one covered completely, from the easiest use to the hardest, with plenty of examples you can copy and say aloud.</p>
+      <p class="ar-lead">Ask for a topic, and it appears here — complete, step by step, with lots of examples.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>1</b><span>topic so far</span></div>
+        <div class="stat"><b>8</b><span>steps, easy → hard</span></div>
+        <div class="stat"><b>70+</b><span>examples</span></div>
+        <div class="stat"><b>10</b><span>practice questions</span></div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Choose your lesson</h2>
+    <p class="section-sub">One lesson at a time, exactly like Reading and Writing — pick a lesson and it appears below, from its very beginning. More topics will appear here only when you ask for them.</p>
+    <div class="lessons" id="grammarPicker" role="group" aria-label="Grammar lessons"></div>
+
+    <div id="grammarRoot"></div>
+  </div>
+
+  <!-- WRITING VIEW -->
+  <div id="writingView" class="hidden">
+    <section class="hero hero-compact" data-level="W" style="background:linear-gradient(135deg,#4a044e 0%,#7c3aed 55%,#0e7490 100%)">
+      <p class="kicker">Writing · From Basics to Professional</p>
+      <h1>Writing, step by step.</h1>
+      <p class="lead">Twelve lessons in three phases — from one clear sentence to professional writing.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>12</b><span>lessons</span></div>
+        <div class="stat"><b>12</b><span>built so far</span></div>
+        <div class="stat"><b>70</b><span>steps in Lessons 1–12</span></div>
+        <div class="stat"><b>120</b><span>questions</span></div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Your writing roadmap</h2>
+    <p class="section-sub">Twelve lessons, in order, in three phases — each one builds on the lesson before it. Work through them in this order: foundations first, professional writing last.</p>
+    <div id="writingRoadmap"></div>
+
+    <h2 class="section-title">Choose your lesson</h2>
+    <p class="section-sub">One lesson at a time, exactly like Reading — pick a lesson and it appears below, from its very beginning. The roadmap cards above do the same thing.</p>
+    <div class="lessons" id="writingPicker" role="group" aria-label="Writing lessons"></div>
+
+    <div id="writingRoot"></div>
+  </div>
+
+  <footer id="pageFooter">English Reading · B1 &amp; B2 lessons: meeting people, travel, daily life &amp; work, job interviews, health &amp; habits, and technology &amp; opinions. British English spelling throughout.</footer>
+</main>
+</body>
+</html>

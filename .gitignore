@@ -1,0 +1,8 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python cache from scripts/validate.py
+__pycache__/
+*.py[cod]

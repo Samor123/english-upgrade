@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "writing-01",
+  "tab": "writing",
+  "number": 1,
+  "title": "Clear Sentences",
+  "heading": "Lesson 1 — Clear Sentences",
+  "subtitle": "The foundation of all good writing. Master these four steps before moving on to Lesson 2.",
+  "overview": "\n        <div class=\"panel-head\"><div><h2>Clear Sentences — the whole map</h2><p class=\"sub\">Start at Step 1 and go in order. Each step builds on the one before it — and every step ends with a <b>⚖️ Don't confuse it</b> box: the correct version next to the closest mistake, so you can see the difference side by side.</p></div><button class=\"listen-btn\" type=\"button\" data-speak=\"She reads a book every evening. The dog chased the cat. My friend lives in London.\">🔊 Hear 3 model sentences</button></div>\n        <table class=\"compare\"><thead><tr><th>Building block</th><th>What it does</th><th>Example</th></tr></thead><tbody>\n          <tr><td><b>Subject + verb</b></td><td>the smallest complete sentence</td><td>Birds fly.</td></tr>\n          <tr><td><b>Subject + verb + object</b></td><td>makes one complete idea</td><td>She reads a book.</td></tr>\n          <tr><td><b>English word order</b></td><td>keeps the meaning clear</td><td>I bought a newspaper at the station this morning.</td></tr>\n          <tr><td><b>Capital letter + full stop</b></td><td>shows where a sentence starts and ends</td><td>My friend lives in London.</td></tr>\n        </tbody></table>\n        <p class=\"note-ar\" style=\"margin-top:12px\">The one key idea: <b>a clear sentence has a subject and a verb, in the right order, starting with a capital letter and ending with a full stop.</b> Everything in the next eleven lessons stands on this.</p>\n      ",
+  "steps": [
+    {
+      "badge": "Step 1 · Easiest · Subject + Verb",
+      "badgeClass": "",
+      "title": "1. A sentence needs a subject and a verb",
+      "html": "\n        <span class=\"step-badge\">Step 1 · Easiest · Subject + Verb</span>\n        <h2 style=\"font-size:1.25rem\">1. A sentence needs a subject and a verb</h2>\n        <p>A sentence is <b>one complete idea</b>. The smallest complete sentence has just two parts: a <b>subject</b> — who or what the sentence is about — and a <b>verb</b> — what the subject does, or what happens.</p>\n        <div class=\"formula\">Subject + Verb <span>— the smallest complete sentence</span></div>\n        <div class=\"grammar-rule\"><h3>See the two parts</h3>\n          <div class=\"exline\"><b>Dogs</b> <span>(subject)</span> <b>bark</b> <span>(verb)</span>. <button class=\"icon-btn\" type=\"button\" data-speak=\"Dogs bark.\">🔊</button></div>\n          <div class=\"exline\"><b>She</b> <span>(subject)</span> <b>smiled</b> <span>(verb)</span>. · <b>The baby</b> is <b>sleeping</b>.</div>\n          <div class=\"exline\"><b>It</b> <span>(subject)</span> <b>rained</b> <span>(verb)</span> all day. <span>(English always needs a subject — even for the weather, we use “it”)</span></div>\n          <div class=\"exline\"><b>My neighbours</b> <b>have moved</b> away. · <b>The shop</b> <b>opens</b> at nine.</div>\n        </div>\n        <div class=\"grammar-rule\"><h3>Finding the subject and the verb</h3><p>Ask <b>“Who or what?”</b> to find the subject, then <b>“What do they do?”</b> to find the verb.</p>\n          <div class=\"exline\">The train arrived late. <span>→ Who? <b>The train</b>. Did what? <b>arrived</b>.</span></div>\n          <div class=\"exline\">My sister works in a hospital. <span>→ Who? <b>My sister</b>. Does what? <b>works</b>.</span></div>\n          <div class=\"exline\">The children are playing outside. <span>→ Who? <b>The children</b>. Doing what? <b>are playing</b>.</span></div>\n        </div>\n        <div class=\"mistake\"><b>✗ Never</b> write a piece of a sentence as if it were complete: “Went home early” has no subject, and “The tall man in the shop” has no verb. &nbsp;<b>✓ Always</b> check for both parts.</div>\n        <div class=\"contrast\"><h4>⚖️ Don't confuse it — A complete sentence vs. a fragment</h4>\n          <div class=\"vs-grid\">\n            <div class=\"vs-item win\"><b class=\"label\">✓ Complete — subject + verb</b><div class=\"sent\">She went home early.</div><div class=\"why\">Who? <b>She</b>. Did what? <b>went</b>. The idea is complete — the reader needs nothing more.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ Fragment — no subject</b><div class=\"sent\">✗ Went home early.</div><div class=\"why\">The reader asks: <b>who</b> went home? The subject is missing, so this is only a piece of a sentence.</div></div>\n            <div class=\"vs-item win\"><b class=\"label\">✓ Complete — subject + verb</b><div class=\"sent\">The tall man in the shop smiled.</div><div class=\"why\">The subject is long (<b>the tall man in the shop</b>), but the verb <b>smiled</b> completes the idea.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ Fragment — no verb</b><div class=\"sent\">✗ The tall man in the shop.</div><div class=\"why\">We know <b>who</b>, but nothing happens. No verb means no sentence.</div></div>\n          </div>\n          <p class=\"rule\"><b>Quick choice rule:</b> Ask <b>Who?</b> and <b>Does / did what?</b> If you cannot answer both from the sentence, it is a fragment — add the missing part.</p>\n        </div>\n      "
+    },
+    {
+      "badge": "Step 2 · Easy · Adding the Object",
+      "badgeClass": "",
+      "title": "2. Subject + verb + object",
+      "html": "\n        <span class=\"step-badge\">Step 2 · Easy · Adding the Object</span>\n        <h2 style=\"font-size:1.25rem\">2. Subject + verb + object</h2>\n        <p>Many verbs need a third part to finish the idea: the <b>object</b> — the person or thing that receives the action. The object comes <b>immediately after the verb</b>.</p>\n        <div class=\"formula\">Subject + Verb + Object <span>— in that order, every time</span></div>\n        <div class=\"grammar-rule\"><h3>See the three parts</h3>\n          <div class=\"exline\"><b>The dog</b> <span>(subject)</span> <b>chased</b> <span>(verb)</span> <b>the cat</b> <span>(object)</span>. <button class=\"icon-btn\" type=\"button\" data-speak=\"The dog chased the cat.\">🔊</button></div>\n          <div class=\"exline\"><b>She</b> <b>reads</b> <b>a book</b> every evening. · <b>They</b> <b>built</b> <b>a new school</b> in our town.</div>\n          <div class=\"exline\"><b>My brother</b> <b>plays</b> <b>football</b> on Saturdays. · <b>I</b> <b>bought</b> <b>a newspaper</b> this morning.</div>\n          <div class=\"exline\"><b>He</b> <b>gave</b> <b>me</b> <b>a present</b>. <span>(two objects — both still after the verb)</span></div>\n        </div>\n        <div class=\"grammar-rule\"><h3>Verbs that usually need an object</h3><p>With verbs like <b>buy, build, read, make, enjoy, watch</b> and <b>write</b>, the reader naturally asks “…what?” — your sentence must answer.</p>\n          <div class=\"exline\">She is writing <b>a letter</b>. · We enjoyed <b>the film</b>. · He made <b>a cake</b> for his daughter.</div>\n          <div class=\"exline\">They are watching <b>the match</b>. · I need <b>some help</b>. · She speaks <b>English</b> very well.</div>\n        </div>\n        <div class=\"mistake\"><b>✗ Never</b> leave the verb without its object: 'I bought this morning.' &nbsp;<b>✓ Always</b> ask '…what?' or '…whom?' after the verb — if there is no answer, add the object.</div>\n        <div class=\"contrast\"><h4>⚖️ Don't confuse it — Complete with an object vs. object missing</h4>\n          <div class=\"vs-grid\">\n            <div class=\"vs-item win\"><b class=\"label\">✓ Object present</b><div class=\"sent\">I bought a newspaper this morning.</div><div class=\"why\">Bought <b>what?</b> — a newspaper. The verb's idea is finished.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ Object missing</b><div class=\"sent\">✗ I bought this morning.</div><div class=\"why\">The reader is left asking “bought <b>what</b>?” The time phrase cannot do the object's job.</div></div>\n            <div class=\"vs-item win\"><b class=\"label\">✓ Object present</b><div class=\"sent\">They built a new school in our town.</div><div class=\"why\">Built <b>what?</b> — a new school. Then the place can follow.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ Object missing</b><div class=\"sent\">✗ They built in our town.</div><div class=\"why\">We know <b>where</b>, but not <b>what</b> they built. The main information is missing.</div></div>\n          </div>\n          <p class=\"rule\"><b>Quick choice rule:</b> After the verb, ask <b>“…what?”</b> or <b>“…whom?”</b> If the sentence does not answer, add the object before anything else.</p>\n        </div>\n      "
+    },
+    {
+      "badge": "Step 3 · Medium · English Word Order",
+      "badgeClass": "mid",
+      "title": "3. English word order — the order is fixed",
+      "html": "\n        <span class=\"step-badge mid\">Step 3 · Medium · English Word Order</span>\n        <h2 style=\"font-size:1.25rem\">3. English word order — the order is fixed</h2>\n        <p>In some languages, words can move around freely. In English, <b>position is meaning</b>: the subject comes first, the verb second, the object third — and extra information (how, where, when) goes <b>after the object, at the end</b>.</p>\n        <div class=\"formula\">Subject + Verb + Object + How / Where / When</div>\n        <div class=\"grammar-rule\"><h3>Extra information goes at the end</h3>\n          <div class=\"exline\">I bought <b>a newspaper</b> <span>(object)</span> <b>at the station</b> <span>(where)</span> <b>this morning</b> <span>(when)</span>. <button class=\"icon-btn\" type=\"button\" data-speak=\"I bought a newspaper at the station this morning.\">🔊</button></div>\n          <div class=\"exline\">We watched <b>a film</b> at home last night. · She speaks <b>English</b> very well.</div>\n          <div class=\"exline\">He plays <b>football</b> in the park on Saturdays. · They finished <b>the work</b> quickly.</div>\n        </div>\n        <div class=\"grammar-rule\"><h3>One exception — time can also start the sentence</h3><p>A time phrase may come first for emphasis, but the subject and verb stay together right after it.</p>\n          <div class=\"exline\"><b>Yesterday</b> I went to the market. · <b>Last night</b> we watched a film.</div>\n          <div class=\"exline\">✗ Yesterday went I to the market. <span>(the verb never jumps in front of the subject in a normal statement)</span></div>\n        </div>\n        <div class=\"mistake\"><b>✗ Never</b> split the verb from its object: “I bought at the station a newspaper.” &nbsp;<b>✓ Always</b> keep verb + object together, then add where and when.</div>\n        <div class=\"contrast\"><h4>⚖️ Don't confuse it — Correct order vs. moved order</h4>\n          <div class=\"vs-grid\">\n            <div class=\"vs-item win\"><b class=\"label\">✓ Correct order</b><div class=\"sent\">She speaks English very well.</div><div class=\"why\"><b>She</b> (who) → <b>speaks</b> (does what) → <b>English</b> (what) → <b>very well</b> (how). Clear on first reading.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ Object moved to the front</b><div class=\"sent\">✗ English she speaks very well.</div><div class=\"why\">Putting the object first breaks the English pattern. The reader must stop and rebuild your sentence.</div></div>\n            <div class=\"vs-item win\"><b class=\"label\">✓ Order shows who did it</b><div class=\"sent\">The cat chased the dog.</div><div class=\"why\">The noun before the verb is the doer: the <b>cat</b> did the chasing.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">Same words, opposite meaning</b><div class=\"sent\">The dog chased the cat.</div><div class=\"why\">Exactly the same words — only the <b>order</b> tells you who chased whom.</div></div>\n          </div>\n          <p class=\"rule\"><b>Quick choice rule:</b> Build in this order — <b>Who? → Does what? → What? → How / where / when?</b> Never put anything between the verb and its object.</p>\n        </div>\n      "
+    },
+    {
+      "badge": "Step 4 · Mechanical · Starting and Ending",
+      "badgeClass": "mid",
+      "title": "4. Capital letters and full stops",
+      "html": "\n        <span class=\"step-badge mid\">Step 4 · Mechanical · Starting and Ending</span>\n        <h2 style=\"font-size:1.25rem\">4. Capital letters and full stops</h2>\n        <p>A capital letter says <b>“a new sentence starts here”</b>, and a full stop says <b>“this idea is finished.”</b> Together they cut your writing into clear, readable pieces. This step is <b>not harder</b> than Step 3 — capitals and full stops are a <b>mechanical convention</b>, not a grammar rule. The four steps are cumulative: each one adds a layer to the last.</p>\n        <div class=\"formula\">Capital letter … idea … full stop. <span>Then start again.</span></div>\n        <div class=\"grammar-rule\"><h3>Always use a capital letter for…</h3>\n          <div class=\"timeline\">\n            <div><b>The first word of a sentence:</b> <b>T</b>he shop was closed. <b>W</b>e went home.</div>\n            <div><b>The word “I”:</b> My friend and <b>I</b> went out. <span>(never “i”)</span></div>\n            <div><b>Names of people and places:</b> <b>A</b>nna lives in <b>M</b>anchester. Her house is on <b>R</b>iver Street.</div>\n            <div><b>Days, months and languages:</b> We met on <b>M</b>onday in <b>A</b>pril. She speaks <b>E</b>nglish and <b>F</b>rench.</div>\n          </div>\n          <div class=\"exline\"><b>S</b>am visited <b>L</b>ondon on <b>T</b>uesday. <b>H</b>e bought a new coat. <button class=\"icon-btn\" type=\"button\" data-speak=\"Sam visited London on Tuesday. He bought a new coat.\">🔊</button></div>\n          <div class=\"exline\">My sister studies <b>G</b>erman. Her classes start in <b>S</b>eptember.</div>\n        </div>\n        <div class=\"grammar-rule\"><h3>What does NOT take a capital letter</h3>\n          <div class=\"exline\">I work in a <b>s</b>chool in a small <b>t</b>own. <span>(ordinary nouns — school, town, coat, book — stay small)</span></div>\n          <div class=\"exline\">Spring is my favourite season. <span>(seasons stay small: spring, summer, autumn, winter)</span></div>\n          <div class=\"exline\">Two complete ideas need two full stops: The train was late<b>.</b> We arrived at nine<b>.</b></div>\n        </div>\n        <div class=\"mistake\"><b>✗</b> “i saw tom on monday he was happy” &nbsp;<b>✓</b> “<b>I</b> saw <b>T</b>om on <b>M</b>onday<b>. H</b>e was happy<b>.</b>” — every sentence needs both a capital start and a full stop.</div>\n        <div class=\"contrast\"><h4>⚖️ Don't confuse it — Two sentences vs. ideas crashed together</h4>\n          <div class=\"vs-grid\">\n            <div class=\"vs-item win\"><b class=\"label\">✓ Two sentences — two full stops</b><div class=\"sent\">Anna went to Manchester. She bought a new coat.</div><div class=\"why\">Two separate ideas, each with its own capital letter and full stop. Easy to read.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">✗ No stops — ideas crash together</b><div class=\"sent\">✗ anna went to manchester she bought a new coat</div><div class=\"why\">No capitals, no full stop — the reader cannot see where one idea ends and the next begins.</div></div>\n            <div class=\"vs-item win\"><b class=\"label\">✓ Names always capital</b><div class=\"sent\">We visited Paris in April.</div><div class=\"why\"><b>Paris</b> (a place) and <b>April</b> (a month) name one specific thing, so they take capitals.</div></div>\n            <div class=\"vs-item\"><b class=\"label\">General words stay small</b><div class=\"sent\">We visited a city in spring.</div><div class=\"why\"><b>City</b> and <b>spring</b> here are general words, not names — no capital letter.</div></div>\n          </div>\n          <p class=\"rule\"><b>Quick choice rule:</b> New sentence → capital. A <b>name</b> (person, place, day, month, language, “I”) → capital. Everything else → small letter. One complete idea → one full stop.</p>\n        </div>\n        <div class=\"correct-box\"><b>✓ You now have the whole foundation:</b> a subject and a verb → add the object → keep the English order → start with a capital and end with a full stop. In Lesson 2 you will add the rest of the punctuation: commas, apostrophes and question marks.</div>\n      "
+    }
+  ],
+  "summary": null,
+  "task": {
+    "title": "Your writing task — five clear sentences about your day",
+    "html": "\n        <h2 style=\"font-size:1.25rem\">Your writing task — five clear sentences about your day</h2>\n        <p style=\"color:var(--muted)\">Write <b>five clear sentences</b> about your day — today, or a recent day you remember well. Write each sentence on a new line, and use only the rules from this lesson.</p>\n        <div class=\"grammar-rule\"><h3>A plan to follow</h3>\n          <div class=\"timeline\">\n            <div><b>Sentence 1:</b> say how your day started. “I woke up at seven in the morning.”</div>\n            <div><b>Sentences 2–4:</b> say what you did, in the order it happened. “I made breakfast for my family.” “I went to work by bus.”</div>\n            <div><b>Final sentence:</b> say how the day ended. “I felt tired at the end of the day.”</div>\n          </div>\n        </div>\n        <div class=\"check\"><b>Check each sentence before you finish:</b>\n          <div class=\"timeline\" style=\"margin-top:10px\">\n            <div>It has a <b>subject</b> and a <b>verb</b>.</div>\n            <div>If the verb needs an <b>object</b>, the object is there — right after the verb.</div>\n            <div>The order is <b>subject + verb + object</b>, with where and when at the end.</div>\n            <div>It starts with a <b>capital letter</b> and ends with a <b>full stop</b>.</div>\n            <div>Names, days and “I” have capital letters.</div>\n          </div>\n        </div>\n      "
+  },
+  "quiz": {
+    "title": "Test yourself — Clear Sentences",
+    "subtitle": "Ten questions, from Step 1 to Step 4. Answers and reasons appear immediately.",
+    "note": "Choose the correct answer.",
+    "questions": [
+      {
+        "q": "In “The dog chased the cat”, what is the subject?",
+        "opts": [
+          "chased",
+          "the cat",
+          "The dog",
+          "the"
+        ],
+        "a": 2,
+        "why": "Step 1: The subject answers “Who?” — The dog. “Chased” is the verb and “the cat” is the object."
+      },
+      {
+        "q": "Which one is a complete sentence?",
+        "opts": [
+          "Went home early.",
+          "After the long day.",
+          "The tall man in the shop.",
+          "She went home early."
+        ],
+        "a": 3,
+        "why": "Step 1: Only “She went home early” has both a subject (She) and a verb (went). The others are fragments."
+      },
+      {
+        "q": "In “She reads a book every evening”, what is the object?",
+        "opts": [
+          "She",
+          "reads",
+          "a book",
+          "every evening"
+        ],
+        "a": 2,
+        "why": "Step 2: Reads what? — a book. “Every evening” is extra time information and comes last."
+      },
+      {
+        "q": "Which sentence has the correct English word order?",
+        "opts": [
+          "English she speaks very well.",
+          "She speaks English very well.",
+          "She English speaks very well.",
+          "Speaks she English very well."
+        ],
+        "a": 1,
+        "why": "Step 3: Subject + verb + object + how: She → speaks → English → very well."
+      },
+      {
+        "q": "“I bought ___ this morning.” Which ending completes the sentence correctly?",
+        "opts": [
+          "at the station",
+          "a newspaper",
+          "very quickly",
+          "this morning already"
+        ],
+        "a": 1,
+        "why": "Step 2: “Bought” needs an object — bought what? A newspaper. Place and time come after the object."
+      },
+      {
+        "q": "What is missing from this sentence? “___ is raining today.”",
+        "opts": [
+          "The verb",
+          "The subject — “It”",
+          "The object",
+          "A full stop"
+        ],
+        "a": 1,
+        "why": "Step 1: English always needs a subject, even for the weather: “It is raining today.”"
+      },
+      {
+        "q": "Which sentence is correctly capitalised?",
+        "opts": [
+          "i saw tom on Monday.",
+          "I saw Tom on monday.",
+          "I saw Tom on Monday.",
+          "I Saw tom on Monday."
+        ],
+        "a": 2,
+        "why": "Step 4: “I”, names (Tom) and days (Monday) take capital letters; ordinary verbs (saw) stay small."
+      },
+      {
+        "q": "Which sentence uses full stops correctly?",
+        "opts": [
+          "Anna went to Manchester she bought a new coat",
+          "Anna went to Manchester. She bought a new coat.",
+          "Anna went to Manchester, she bought a new coat.",
+          "anna went to manchester. she bought a new coat"
+        ],
+        "a": 1,
+        "why": "Step 4: Two complete ideas need two full stops, and each new sentence starts with a capital letter."
+      },
+      {
+        "q": "Which sentence keeps the verb and its object together?",
+        "opts": [
+          "I bought at the station a newspaper.",
+          "A newspaper I bought at the station.",
+          "I bought a newspaper at the station.",
+          "At the station bought I a newspaper."
+        ],
+        "a": 2,
+        "why": "Step 3: Verb + object stay together (bought a newspaper); the place (at the station) comes after."
+      },
+      {
+        "q": "Which sentence has the correct order, with time at the end?",
+        "opts": [
+          "Yesterday went I to the market.",
+          "I to the market went yesterday.",
+          "I went to the market yesterday.",
+          "To the market I yesterday went."
+        ],
+        "a": 2,
+        "why": "Step 3: Subject + verb + place, with the time word last — never with the verb before the subject."
+      }
+    ]
+  }
+}
