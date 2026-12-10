@@ -1,0 +1,132 @@
+# English Upgrade — Project Plan (PLAN.md)
+
+## How to work
+- This plan is the task authority. Read it in full before starting, together with AGENTS.md in this folder.
+- Albert's only step is pasting: "نفّذ الخطة PLAN.md وحدّثها بعد الانتهاء."
+- Execute ONLY the next stage listed in "Current status", then update this plan (mark the stage done, record the date, commit SHA and live link), then STOP. Do not start the next stage.
+- The plan itself is pushed to the repository: after updating this plan at the end of a stage, copy the updated PLAN.md into the repo root (`english-upgrade/PLAN.md`), commit it on its own (message like "Update PLAN.md: mark Stage N done"), and push it to `main` on GitHub — so the repository always holds the current plan. The folder-root PLAN.md is the working copy you read and edit; the repo-root copy is a record — never edit the repo-root copy directly, always edit the folder-root copy and copy it over. The plan records the stage's code commit SHA and the live link; the report lists both SHAs (code commit and plan commit). Verify the push by checking that PLAN.md is listed in the repo (https://github.com/Samor123/english-upgrade/blob/main/PLAN.md). PLAN.md contains no secrets and must never contain any; it is public-readable in the public repo.
+- Work only on local files in this folder and its `english-upgrade` subfolder. Do not touch any other folder, repository, or project.
+- Code, UI and technical documentation in English. Communication with Albert and the final report in Arabic.
+
+## Current status
+- Status: Stage 1 done (2026-12-10). Public repo `Samor123/english-upgrade`, live at https://samor123.github.io/english-upgrade/, commit `ccbd2fe8` ("Stage 1: migrate single-file page to a static data-driven project"). Structure and live Reading tab verified.
+- Stage 2 done (2026-12-10): Grammar is now one file per topic (`js/data/grammar/topic-01.json`), the engine fetches each index entry's own file, and the validator checks every topic against per-topic verified counts. Code commit `c54f1e5`; live at https://samor123.github.io/english-upgrade/.
+- Plan amended 2026-12-10: PLAN.md is now pushed to the repo with every stage (see "How to work") — the repo always holds the current plan.
+- Next: none — Stage 3 is not yet defined; await Albert's next stage.
+
+## Goal
+Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
+
+## Source
+- This folder contains the downloaded page files (index.html and any accompanying files). If the download is a zip file, extract it first. Read index.html in full before any splitting. If index.html is missing from this folder, STOP and report that plainly instead of guessing.
+- Do NOT modify the downloaded files in any way; they are the only source of truth for the content. Ignore space.json and any other metadata files in the download; only index.html is the content source.
+- Build the project in a subfolder named `english-upgrade` inside this folder.
+
+## Stage 1 — Migration
+Split the page into a static project (migration only — no rewriting, no redesign).
+
+### 1.1 Project structure
+```
+english-upgrade/
+  index.html
+  css/styles.css
+  js/app.js
+  js/data/index.json
+  js/data/reading.json
+  js/data/grammar.json
+  js/data/writing/lesson-01.json
+  ... lesson-02.json through lesson-12.json
+  scripts/validate.py
+  AGENTS.md
+  README.md
+  .gitignore
+```
+- index.html: shell only — the tabs (Reading, then Writing, then Grammar), the pickers, empty containers, and links to css/styles.css and js/app.js. Static chrome text (page title, tab labels, hero intro and stats) stays in index.html. No lesson content inside index.html.
+- css/styles.css: all styling, moved verbatim from the original page.
+- js/app.js: one generic engine — tab switching, the "Choose your lesson" picker (one lesson at a time), rendering from the data files, the quiz engine (instant correction with explanation), and the listen buttons (device speech synthesis, preferring an en-GB voice). No code specific to a single lesson. Roadmap cards select and display their lesson; choosing a lesson scrolls precisely to its start.
+- js/data/index.json: index of all lessons and topics (for the pickers, the roadmap, and the stats).
+- Data files: each lesson's content as JSON. One file per lesson.
+
+### 1.2 Content — move verbatim from index.html, without changing a single character
+- Reading tab: 6 lessons (B1 first: meeting people and small talk; travel, trains and hotels; shopping, routines and a busy day at work; then B2: work and job interviews; health, habits and giving advice; technology, social media and expressing opinions). Each lesson: a reading passage, 8 words with Arabic meanings, examples and pronunciation, one grammar point, 6 conversation phrases, a dialogue + speaking task, a 4-question quiz. Plus the speaking tools (8 cards) and the two 7-day speaking challenges (B1 and B2).
+- Grammar tab: one topic, "Have been / Has been" — 8 steps, 153 example units, mistake alerts, "Don't confuse it" boxes, a speaking task, a 10-question quiz. 100% English, no Arabic at all.
+- Writing tab: 12 lessons. Lesson 1: 4 steps. Lessons 2–12: 6 steps each. Total 70 steps. Each step: a rule, an example, a mistake alert, and a "Don't confuse it" box. Each lesson: a writing task + self-check + a 10-question quiz. Total 120 questions. 100% English, no Arabic at all.
+- British English throughout. Tab order: Reading, then Writing, then Grammar. Ready lessons carry the quill badge. Stats: Writing — 12 lessons, 12 built, 70 steps, 120 questions. Reading — 6 lessons, 48 words, 36 phrases, 24 questions.
+- Before encoding the totals in validate.py, count them from the original index.html yourself and confirm they match: Writing 70 steps and 120 questions; Reading 48 words, 36 phrases, 24 questions; Grammar 153 example units (count every example sentence/block in the steps, the contrast boxes, the summary sentences, and the overview examples). If your count differs from any of these numbers, STOP and report the discrepancy. Do not force the content to fit the numbers, and do not force the numbers to fit a wrong count.
+
+### 1.3 Strict rules
+- Do not change a single word of the content: no rewording, no deletion, no addition. Any difference of one character from the original is a failure.
+- No framework, no build step, no server, no database, no Workers/R2.
+- The engine is generic: adding a lesson in the future = one JSON file + one line in the index, without touching the engine or other lessons.
+- Load on demand: on first open, the browser loads only the shell, the CSS, and the engine; a lesson's JSON file is fetched only when that lesson is chosen.
+
+### 1.4 Data schema and validation script (scripts/validate.py — Python 3, standard library only, no dependencies)
+- Design one JSON schema for all lesson data and document it in AGENTS.md (field names, required fields, and how a quiz question marks its single correct answer).
+- validate.py checks every data file against that schema: required fields present; every Writing quiz has exactly 10 questions and every Reading quiz exactly 4; every question has exactly one correct answer; no Arabic character anywhere in the Writing and Grammar data; and the totals match: Writing 70 steps and 120 questions, Reading 48 words, 36 phrases and 24 questions, Grammar 153 example units.
+- Run the script before every publish; publishing is forbidden if validation fails.
+
+### 1.5 AGENTS.md — the modification contract
+- AGENTS.md is provided in this folder. Copy it into the project root and follow it. It summarises: the project structure; the data schema (or where it is documented); the rule "content is data, not code"; the rule "no content change without an explicit order"; the verification steps (run validate.py + open the page locally and check the lessons); the rule "publish only after verification with zero errors and zero warnings"; and the publish method (git push to main, then verify the live link). If the migration reveals a gap in it, complete it and note the change in the report.
+
+### 1.6 README.md
+- In English: a short description of the project, its structure, and how to run it locally.
+
+### 1.7 GitHub
+- Create a public repository named `english-upgrade` (for example: `gh repo create english-upgrade --public`) and push the project to it. If `gh` is not authenticated, STOP and report it plainly instead of asking for credentials. Run git init and gh commands from inside the `english-upgrade` folder.
+- Enable GitHub Pages from the main branch (root), for example with the GitHub API (POST /repos/{owner}/{repo}/pages, source branch main, path /), and verify the live link (https://<username>.github.io/english-upgrade/). If enabling Pages fails, report it plainly and do NOT claim the site is live; it can be enabled from the browser in under a minute.
+
+### 1.8 Verification before delivery — mandatory
+- Run scripts/validate.py (for example: `python scripts/validate.py`) and confirm it passes.
+- Serve the project locally with a simple local server (for example: `python -m http.server`) and check, with real HTTP requests (curl or equivalent), that: index.html returns 200 and contains the three tab labels and the CSS/JS links; every data file listed in index.json returns 200 and parses as valid JSON.
+- Verify lesson by lesson that every lesson renders in full, every quiz works with its correct answers, the listen buttons are wired (each listen button renders with its text and app.js calls speechSynthesis with an en-GB preference — the sound itself cannot be heard in this environment, so verify the wiring in code, not the sound), and the badges and stats match the original.
+- Verify verbatim text: use grep/PowerShell to confirm that at least 20 distinctive sentences from the original index.html — covering all three tabs — appear verbatim in the data files, and list those sentences in the report.
+- Push to GitHub and repeat the same checks against the live Pages URL. The live URL may take a few minutes to appear; retry for up to about 10 minutes and report the actual HTTP status you observed.
+- If you find a single error, do not deliver; fix it first, then repeat the full verification.
+
+### 1.9 Report
+- Report in Arabic: what was done, the commit SHA, the live link, an exact handover list naming every file and whether it is new or a replacement, and any notes.
+- Then update this plan: mark Stage 1 done with the date, commit SHA and live link, and STOP.
+
+## Stage 2 — Grammar per-topic files (done 2026-12-10)
+
+### Why
+The Grammar tab currently holds exactly one topic, and both the engine and the validator assume that. `js/data/grammar.json` IS the single topic (Have been / Has been, number 1), `app.js` `selectGrammarLesson` fetches the tab-level `index.grammar.file` and renders it as the lesson, `scripts/validate.py` fails unless there is exactly one grammar entry and its number is 1, and the repo's AGENTS.md §8 claims "A new Grammar topic = one topic in grammar.json plus one index entry. The engine never changes" — which is not true for the current engine: a second topic added to `grammar.json` would appear in the picker but render the first topic's content. This stage makes Grammar work exactly like Writing: one file per topic, the engine fetching the entry's file, the validator checking every topic.
+
+### 2.1 What changes (and what does not)
+- Move `js/data/grammar.json` VERBATIM to `js/data/grammar/topic-01.json`. Same JSON content, byte for byte — only the path changes. Then delete `js/data/grammar.json` (no stale duplicate).
+- `js/data/index.json`: set `grammar.lessons[0].file` to `js/data/grammar/topic-01.json`. Remove the tab-level `grammar.file` field (nothing reads it after this stage: the engine will use the entry's file, and the validator already uses the entry's file).
+- `js/app.js`: change `selectGrammarLesson` to mirror `selectWritingLesson` exactly — look the entry up by number (add a `grammarEntry(n)` helper like `writingEntry`), keep a per-number cache (change `state.grammar` from a single object to a per-number cache like `state.writing`), keep the token guard, fetch with `getJSON(entry.file)`, keep the same error path and scroll behaviour. Do not change `renderGrammarLesson`, `renderGrammarPicker`, or `markGrammarSelection`. Do not touch the Reading or Writing code.
+- `scripts/validate.py`: generalise the grammar checks from one topic to every topic in the index:
+  - Require at least one grammar entry (remove the "expected exactly one grammar topic" check).
+  - Loop over ALL grammar entries. For each: load `entry.file`; check `schemaVersion` is 1, `tab` is `"grammar"`, `number` equals the entry's number, `heading` starts with `"Lesson {number} — "`, `title`/`subtitle`/`meta`/`overview`/`summary` are non-empty, the steps carry the required markers and at least one mistake alert (as now), the quiz has exactly 10 questions with one correct answer each and no Arabic `qar`, and the topic data contains no Arabic character.
+  - Replace the single fixed grammar counts with a per-topic expected-counts table (for example `GRAMMAR_TOPICS = {1: {"steps": 8, "examples": 153, "questions": 10}}`). Topic 1's values are the verified counts from the original — count them again from the moved file and confirm they match; if they differ, STOP and report. When a new topic is added later, its counts are added to this table, counted from that topic's source, never invented.
+  - Check every index entry against its loaded topic file (`id`, `number`, `file`), not only the first.
+  - Update the report line to list every topic with its steps, example units and questions.
+- Repo `AGENTS.md`: correct §8 (structure: `js/data/grammar/` holds one file per topic, `topic-01.json`; a new Grammar topic = one JSON file plus one index entry), §9.4 (Grammar topic schema: per-topic file; the 153 example units are topic 1's count), and §9.5 (index grammar has no tab-level `file`; each entry carries its own `file`). Note in the report that the old "engine never changes" claim for Grammar was wrong and is now corrected. Also correct §8's note that PLAN.md is not part of the published site — PLAN.md is now also pushed to the repo root with every stage (see PLAN.md "How to work"), so update that note to say the repo holds a copy of the current plan.
+- Copy the updated `AGENTS.md` from the repo root to the folder root, replacing the provided copy, so the folder and the repo stay in sync. List it in the handover as a replacement.
+
+### 2.2 Strict rules
+- Content verbatim: the Have been / Has been topic must not change by a single character — no rewording, no deletion, no addition. The move is a file-path change only.
+- British English throughout. Grammar stays 100% English with no Arabic at all.
+- No framework, no build step, no server, no database. Python 3 standard library only for the validator.
+- The Reading and Writing tabs must not change: no file touched, no count changed.
+
+### 2.3 Verification before delivery — mandatory
+- Run `python scripts/validate.py` and confirm it prints PASS with exit code 0.
+- Serve the project locally and check with real HTTP requests that: `js/data/grammar/topic-01.json` returns 200 and parses as valid JSON; the old path `js/data/grammar.json` returns 404; every data file listed in `index.json` returns 200 and parses.
+- Open the Grammar tab locally and verify topic 1 renders identically to before: heading "Lesson 1 — Have been / Has been", 8 steps, the same 10 quiz questions with the same correct answers — spot-check at least Q6 ("The bridge ___ repaired and is open now." → "has been") and the contrast question ("I ___ happy yesterday, but today I am tired." → "was"). Confirm the picker shows Topic 1 and selecting it loads the topic from `topic-01.json`.
+- Regression check: the Reading tab still renders its 6 lessons and the Writing tab still renders Lesson 1; `validate.py` passing covers the counts.
+- Push to main (never force-push, never rewrite history) and repeat the same checks against the live Pages URL (https://samor123.github.io/english-upgrade/). Retry for up to about 10 minutes if the live URL is slow to update, and report the actual HTTP status observed.
+- If you find a single error, do not deliver; fix it first, then repeat the full verification.
+
+### 2.4 Report
+- Report in Arabic: what was done, the commit SHA, the live link, an exact handover list naming every file and whether it is new or a replacement, and any notes (including the corrected AGENTS.md claim).
+- Then update this plan: mark Stage 2 done with the date, code commit SHA and live link; copy the updated plan into the repo root, commit it on its own ("Update PLAN.md: mark Stage 2 done"), push it to `main`, and verify PLAN.md is listed in the repo (see "How to work"). Report both SHAs (code commit and plan commit). Then STOP.
+
+### 2.5 Outcome (2026-12-10)
+- Code commit `c54f1e5` ("Stage 2: split Grammar into per-topic files"), pushed to `main`; live site verified at https://samor123.github.io/english-upgrade/ — the Grammar tab loads `js/data/grammar/topic-01.json` with HTTP 200 and the old `js/data/grammar.json` returns 404.
+- `topic-01.json` is byte-for-byte identical to the old `grammar.json` (SHA-256 `4A6007202C5FB5D0983248E6CCB70F30B17BC5C30F058C2AB7DA12BC54DB7392` before and after the move).
+- Note: at the start of this stage, Stage 1's intended PLAN.md commit was absent from the repository (the file was untracked locally). This stage's plan commit adds the current plan to the repo root and restores the "How to work" guarantee.
+
+## Future stages
+- Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
