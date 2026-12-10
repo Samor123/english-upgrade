@@ -11,7 +11,7 @@
     index: null,
     tab: null,
     reading: null,
-    grammar: null,
+    grammar: {},
     writing: {},
     readingLesson: 0,
     writingLesson: 1,
@@ -364,6 +364,11 @@
   }
 
   /* ============ GRAMMAR ============ */
+  function grammarEntry(n) {
+    if (!state.index) return null;
+    return state.index.grammar.lessons.filter(function (e) { return e.number === n; })[0] || null;
+  }
+
   function renderGrammarPicker() {
     var picker = el("grammarPicker");
     if (!picker || !state.index) return;
@@ -387,19 +392,23 @@
   }
 
   async function selectGrammarLesson(n, scroll) {
-    if (!state.grammar || state.grammar.number !== n) {
-      var token = ++state.grammarToken;
+    var entry = grammarEntry(n);
+    if (!entry) return;
+    var token = ++state.grammarToken;
+    var lesson = state.grammar[n];
+    if (!lesson) {
       try {
-        state.grammar = await getJSON(state.index.grammar.file);
+        lesson = await getJSON(entry.file);
       } catch (err) {
         showError(err, "grammar");
         return;
       }
-      if (token !== state.grammarToken) return;
+      state.grammar[n] = lesson;
     }
+    if (token !== state.grammarToken) return;
     state.grammarLesson = n;
     markGrammarSelection(n);
-    renderGrammarLesson(state.grammar);
+    renderGrammarLesson(lesson);
     if (scroll && state.tab === "grammar") scrollToId("grammar-lesson-" + n);
   }
 

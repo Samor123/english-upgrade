@@ -311,7 +311,6 @@
     ]
   },
   "grammar": {
-    "file": "js/data/grammar.json",
     "lessons": [
       {
         "number": 1,
@@ -322,7 +321,7 @@
         "description": "From “I have been to London” to “It has been raining since morning” — every meaning, every pattern, in order.",
         "meta": "8 steps · Easy → Advanced · Listen to every example",
         "ready": true,
-        "file": "js/data/grammar.json"
+        "file": "js/data/grammar/topic-01.json"
       }
     ]
   }

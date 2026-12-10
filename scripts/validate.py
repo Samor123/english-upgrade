@@ -33,12 +33,17 @@ EXPECTED = {
     "writing_lessons": 12,
     "writing_steps": 70,
     "writing_questions": 120,
-    "grammar_steps": 8,
-    "grammar_examples": 153,
-    "grammar_questions": 10,
+}
+
+# Verified counts per Grammar topic: steps, example units and quiz questions.
+# Each new topic is counted from its own source and added here; the validator
+# fails when a topic in the index has no entry, so a count is never invented.
+GRAMMAR_TOPICS = {
+    1: {"steps": 8, "examples": 153, "questions": 10},
 }
 
 errors: list[str] = []
+grammar_topic_stats: list[tuple[int, int, int, int]] = []
 
 
 def fail(message: str, context: str = "") -> None:
@@ -549,89 +554,122 @@ def main() -> int:
     # Grammar
     # ------------------------------------------------------------------
     grammar_cfg = require(index, "grammar", dict, "index") or {}
+    if "file" in grammar_cfg:
+        fail("the grammar index has no tab-level 'file'; each entry carries its own 'file'", "index grammar")
     grammar_entries = require(grammar_cfg, "lessons", list, "index grammar") or []
-    if len(grammar_entries) != 1:
-        fail("expected exactly one grammar topic", "index grammar")
-    g_entry = grammar_entries[0] if grammar_entries and isinstance(grammar_entries[0], dict) else {}
-    for key in ("number", "id", "tag", "tagClass", "title", "description", "meta", "ready", "file"):
-        if key not in g_entry:
-            fail(f"required field '{key}' is missing", "index grammar")
-    for key in ("id", "tag", "title", "description", "meta", "file"):
-        non_empty(g_entry.get(key), "index grammar", key)
-    if g_entry.get("tagClass") not in ("t1", "t2", "t3"):
-        fail("tagClass must be t1, t2 or t3", "index grammar")
-    if g_entry.get("ready") is not True:
-        fail("ready must be true", "index grammar")
-    grammar_rel = g_entry.get("file") if g_entry else None
-    if not non_empty(grammar_rel, "index grammar", "file"):
-        grammar_rel = "js/data/grammar.json"
-    grammar = load(grammar_rel, "grammar")
-    require(grammar, "schemaVersion", int, "grammar")
-    if grammar.get("schemaVersion") != 1:
-        fail("schemaVersion must be 1", "grammar")
-    if grammar.get("tab") != "grammar":
-        fail("tab must be 'grammar'", "grammar")
-    if grammar.get("number") != 1:
-        fail("grammar number must be 1", "grammar")
-    heading = grammar.get("heading")
-    if not isinstance(heading, str) or not heading.startswith(f"Lesson 1 {EM_DASH} "):
-        fail(f"heading must start with 'Lesson 1 {EM_DASH} '", "grammar")
-    non_empty(grammar.get("title"), "grammar", "title")
-    non_empty(grammar.get("subtitle"), "grammar", "subtitle")
-    non_empty(grammar.get("meta"), "grammar", "meta")
-    non_empty(grammar.get("overview"), "grammar", "overview")
-    non_empty(grammar.get("summary"), "grammar", "summary")
-
-    g_steps = grammar.get("steps")
-    if not isinstance(g_steps, list) or len(g_steps) != EXPECTED["grammar_steps"]:
-        fail(f"expected {EXPECTED['grammar_steps']} grammar steps", "grammar")
-        g_steps = []
-    for i, step in enumerate(g_steps, 1):
-        sc = f"grammar step {i}"
-        if not isinstance(step, dict):
-            fail("step must be an object", sc)
+    if not grammar_entries:
+        fail("the grammar index must hold at least one topic", "index grammar")
+    grammar_numbers = set()
+    for entry in grammar_entries:
+        if not isinstance(entry, dict):
+            fail("grammar index entry must be an object", "index grammar")
             continue
-        for key in ("badge", "badgeClass", "title", "html"):
-            if key not in step:
-                fail(f"required field '{key}' is missing", sc)
-        non_empty(step.get("badge"), sc, "badge")
-        non_empty(step.get("title"), sc, "title")
-        non_empty(step.get("html"), sc, "html")
-        if step.get("badgeClass") not in ("", "mid", "hard"):
-            fail("badgeClass must be '', 'mid' or 'hard'", sc)
-        html = step.get("html") if isinstance(step.get("html"), str) else ""
-        for marker in ('class="step-badge', 'class="grammar-rule"', 'class="contrast"'):
-            if marker not in html:
-                fail(f"missing {marker}", sc)
-        if not any(m in html for m in ('class="exline"', 'class="timeline"', '<table class="compare"')):
-            fail("step has no example block", sc)
-        step_text = re.sub(r"\s+", " ", text_of(parse_html(html))).strip()
-        if step.get("badge") not in step_text:
-            fail("badge text is not present in the step HTML", sc)
-        if step.get("title") not in step_text:
-            fail("title text is not present in the step HTML", sc)
-    if 'class="mistake"' not in "".join(html_of(s, "html") for s in g_steps):
-        fail("grammar must contain at least one mistake alert", "grammar")
+        number = entry.get("number")
+        ctx = f"grammar topic {number}"
+        for key in ("number", "id", "tag", "tagClass", "title", "description", "meta", "ready", "file"):
+            if key not in entry:
+                fail(f"required field '{key}' is missing", "index " + ctx)
+        for key in ("id", "tag", "title", "description", "meta", "file"):
+            non_empty(entry.get(key), "index " + ctx, key)
+        if isinstance(number, bool) or not isinstance(number, int) or number < 1:
+            fail("number must be a positive integer", "index " + ctx)
+            continue
+        if number in grammar_numbers:
+            fail("duplicate topic number", "index " + ctx)
+        grammar_numbers.add(number)
+        if entry.get("tagClass") not in ("t1", "t2", "t3"):
+            fail("tagClass must be t1, t2 or t3", "index " + ctx)
+        if entry.get("ready") is not True:
+            fail("ready must be true for a built topic", "index " + ctx)
 
-    g_quiz = require(grammar, "quiz", dict, "grammar") or {}
-    non_empty(g_quiz.get("title"), "grammar quiz", "title")
-    non_empty(g_quiz.get("subtitle"), "grammar quiz", "subtitle")
-    non_empty(g_quiz.get("note"), "grammar quiz", "note")
-    g_questions = g_quiz.get("questions")
-    if isinstance(g_questions, list):
-        check_quiz(g_questions, EXPECTED["grammar_questions"], "grammar", arabic_prompts=False)
+        rel = entry.get("file")
+        if not isinstance(rel, str) or not rel.strip():
+            continue
+        grammar = load(rel, ctx)
+        if not grammar:
+            continue
+        require(grammar, "schemaVersion", int, ctx)
+        if grammar.get("schemaVersion") != 1:
+            fail("schemaVersion must be 1", ctx)
+        if grammar.get("tab") != "grammar":
+            fail("tab must be 'grammar'", ctx)
+        if grammar.get("number") != number:
+            fail("topic number does not match its index entry", ctx)
+        if grammar.get("id") != entry.get("id"):
+            fail("topic id does not match its index entry", ctx)
+        heading = grammar.get("heading")
+        if not isinstance(heading, str) or not heading.startswith(f"Lesson {number} {EM_DASH} "):
+            fail(f"heading must start with 'Lesson {number} {EM_DASH} '", ctx)
+        non_empty(grammar.get("title"), ctx, "title")
+        non_empty(grammar.get("subtitle"), ctx, "subtitle")
+        non_empty(grammar.get("meta"), ctx, "meta")
+        non_empty(grammar.get("overview"), ctx, "overview")
+        non_empty(grammar.get("summary"), ctx, "summary")
 
-    if ARABIC_RE.search(json.dumps(grammar, ensure_ascii=False)):
-        fail("grammar data must contain no Arabic characters", "grammar")
+        expected = GRAMMAR_TOPICS.get(number)
+        if expected is None:
+            fail(f"no verified counts recorded for grammar topic {number}; add them to GRAMMAR_TOPICS", ctx)
+        g_steps = grammar.get("steps")
+        if not isinstance(g_steps, list):
+            fail("steps must be a list", ctx)
+            g_steps = []
+        elif expected is not None and len(g_steps) != expected["steps"]:
+            fail(f"expected {expected['steps']} steps (found {len(g_steps)})", ctx)
+        for i, step in enumerate(g_steps, 1):
+            sc = f"{ctx} step {i}"
+            if not isinstance(step, dict):
+                fail("step must be an object", sc)
+                continue
+            for key in ("badge", "badgeClass", "title", "html"):
+                if key not in step:
+                    fail(f"required field '{key}' is missing", sc)
+            non_empty(step.get("badge"), sc, "badge")
+            non_empty(step.get("title"), sc, "title")
+            non_empty(step.get("html"), sc, "html")
+            if step.get("badgeClass") not in ("", "mid", "hard"):
+                fail("badgeClass must be '', 'mid' or 'hard'", sc)
+            html = step.get("html") if isinstance(step.get("html"), str) else ""
+            for marker in ('class="step-badge', 'class="grammar-rule"', 'class="contrast"'):
+                if marker not in html:
+                    fail(f"missing {marker}", sc)
+            if not any(m in html for m in ('class="exline"', 'class="timeline"', '<table class="compare"')):
+                fail("step has no example block", sc)
+            step_text = re.sub(r"\s+", " ", text_of(parse_html(html))).strip()
+            if step.get("badge") not in step_text:
+                fail("badge text is not present in the step HTML", sc)
+            if step.get("title") not in step_text:
+                fail("title text is not present in the step HTML", sc)
+        if 'class="mistake"' not in "".join(html_of(s, "html") for s in g_steps):
+            fail("grammar must contain at least one mistake alert", ctx)
 
-    total_units, ex_units, vs_units, summary_units, overview_units = count_grammar_example_units(grammar)
-    if total_units != EXPECTED["grammar_examples"]:
-        fail(
-            f"expected {EXPECTED['grammar_examples']} example units "
-            f"(found {total_units}: {ex_units} exline sentences, {vs_units} contrast sentences, "
-            f"{summary_units} summary sentences, {overview_units} overview examples)",
-            "grammar totals",
-        )
+        quiz = require(grammar, "quiz", dict, ctx) or {}
+        non_empty(quiz.get("title"), ctx + " quiz", "title")
+        non_empty(quiz.get("subtitle"), ctx + " quiz", "subtitle")
+        non_empty(quiz.get("note"), ctx + " quiz", "note")
+        questions = quiz.get("questions")
+        grammar_questions = 0
+        if isinstance(questions, list):
+            expected_count = expected["questions"] if expected is not None else len(questions)
+            grammar_questions = check_quiz(questions, expected_count, ctx, arabic_prompts=False)
+        else:
+            fail("quiz must contain a 'questions' list", ctx + " quiz")
+
+        if ARABIC_RE.search(json.dumps(grammar, ensure_ascii=False)):
+            fail("grammar data must contain no Arabic characters", ctx)
+
+        total_units, ex_units, vs_units, summary_units, overview_units = count_grammar_example_units(grammar)
+        if expected is not None and total_units != expected["examples"]:
+            fail(
+                f"expected {expected['examples']} example units "
+                f"(found {total_units}: {ex_units} exline sentences, {vs_units} contrast sentences, "
+                f"{summary_units} summary sentences, {overview_units} overview examples)",
+                ctx + " totals",
+            )
+        grammar_topic_stats.append((number, len(g_steps), total_units, grammar_questions))
+
+    uncovered = sorted(set(GRAMMAR_TOPICS) - grammar_numbers)
+    if uncovered:
+        fail(f"GRAMMAR_TOPICS lists topic(s) {uncovered} that are not in the index", "index grammar")
 
     # ------------------------------------------------------------------
     # Index consistency
@@ -668,18 +706,6 @@ def main() -> int:
     # ------------------------------------------------------------------
     # Report
     # ------------------------------------------------------------------
-    if not grammar_entries:
-        fail("grammar index is empty", "index grammar")
-    else:
-        entry = grammar_entries[0]
-        if isinstance(entry, dict):
-            if entry.get("id") != grammar.get("id"):
-                fail("grammar id does not match its index entry", "index grammar")
-            if entry.get("number") != grammar.get("number"):
-                fail("grammar number does not match its index entry", "index grammar")
-            if entry.get("file") != grammar_rel:
-                fail("grammar file does not match its index entry", "index grammar")
-
     for name in ("writing", "grammar"):
         if ARABIC_RE.search(json.dumps(index.get(name, {}), ensure_ascii=False)):
             fail(f"the {name} index entries must contain no Arabic", "index")
@@ -700,7 +726,10 @@ def report() -> None:
         print("English Upgrade \u2014 validation")
         print("  Reading: 6 lessons \u00b7 48 words \u00b7 36 phrases \u00b7 24 questions")
         print("  Writing: 12 lessons \u00b7 70 steps \u00b7 120 questions")
-        print("  Grammar: 1 topic \u00b7 8 steps \u00b7 153 example units \u00b7 10 questions")
+        count = len(grammar_topic_stats)
+        print(f"  Grammar: {count} topic" + ("" if count == 1 else "s"))
+        for number, steps, examples, questions in grammar_topic_stats:
+            print(f"    Topic {number}: {steps} steps \u00b7 {examples} example units \u00b7 {questions} questions")
         print("PASS \u2014 every data file matches the schema.")
 
 

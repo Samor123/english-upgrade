@@ -17,7 +17,7 @@ css/styles.css          All styling
 js/app.js               Generic engine: rendering, quizzes, speech
 js/data/index.json      Index of lessons, roadmap and tab footers
 js/data/reading.json    6 Reading lessons + speaking toolkit + challenges
-js/data/grammar.json    The Grammar topic
+js/data/grammar/        topic-01.json … one file per Grammar topic
 js/data/writing/        lesson-01.json … lesson-12.json
 scripts/validate.py     Schema and totals check (Python 3, stdlib only)
 ```
@@ -41,8 +41,9 @@ python scripts/validate.py
 
 The script must print `PASS`. It verifies the schema, the quiz answer keys,
 the content totals (Writing 70 steps / 120 questions; Reading 48 words /
-36 phrases / 24 questions; Grammar 153 example units) and the rule that
-Writing and Grammar contain no Arabic characters.
+36 phrases / 24 questions; Grammar topic 1: 8 steps / 153 example units /
+10 questions) and the rule that Writing and Grammar contain no Arabic
+characters.
 
 ## Editing content
 
@@ -50,7 +51,7 @@ Writing and Grammar contain no Arabic characters.
   `js/data/index.json`.
 - A Reading lesson is one object in `js/data/reading.json` plus one entry in
   the index.
-- A Grammar topic is one topic in `js/data/grammar.json` plus one index entry.
+- A Grammar topic is one file in `js/data/grammar/` plus one index entry.
 
 Never change lesson wording without an explicit instruction. The full data
 schema is documented in `AGENTS.md`.

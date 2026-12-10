@@ -42,9 +42,9 @@ Standing contract for the OpenCode agent working on this project. Read this file
 ## 8. Project structure
 
 Note: this repository is the `english-upgrade` subfolder named in section 2, so
-every path below is relative to the repository root. PLAN.md lives in Albert's
-workspace one level above this repository, together with the downloaded source
-file; it is the task authority, not part of the published site.
+every path below is relative to the repository root. PLAN.md is the task
+authority; the repository also holds a copy of the current plan at its root,
+which is a record and is not used by the published site.
 
 ```
 english-upgrade/
@@ -53,7 +53,7 @@ english-upgrade/
   js/app.js                  One generic engine: rendering, quizzes, speech
   js/data/index.json         Index of lessons/topics, roadmap, stats helpers
   js/data/reading.json       6 Reading lessons + speaking toolkit + challenges
-  js/data/grammar.json       The Grammar topic (Have been / Has been)
+  js/data/grammar/           One file per Grammar topic (topic-01 …)
   js/data/writing/           One file per Writing lesson (lesson-01 … lesson-12)
   scripts/validate.py        Schema, counts and Arabic checks (stdlib only)
   AGENTS.md                  This contract
@@ -68,11 +68,11 @@ english-upgrade/
   tab from the JSON files and wires the quiz and listen behaviour.
 - The Reading tab loads `reading.json` once and shows one lesson at a time.
   Writing loads `writing/lesson-XX.json` only when that lesson is selected.
-  Grammar loads `grammar.json` when the Grammar tab is opened.
+  Grammar loads `grammar/topic-XX.json` only when that topic is selected.
 - A new Writing lesson = one JSON file plus one entry in
   `js/data/index.json`. A new Reading lesson = one lesson object in
-  `reading.json` plus one index entry. A new Grammar topic = one topic in
-  `grammar.json` plus one index entry. The engine never changes.
+  `reading.json` plus one index entry. A new Grammar topic = one JSON file in
+  `js/data/grammar/` plus one index entry. The engine never changes.
 
 ## 9. Data schema (version 1)
 
@@ -174,25 +174,29 @@ A Reading lesson object has:
   “Don't confuse it” box and an example block.
 - Each quiz has exactly 10 questions: 120 in total.
 
-### 9.4 Grammar topic (`grammar.json`)
+### 9.4 Grammar topic (`grammar/topic-XX.json`)
 
-Same shape as a Writing lesson (`number`: 1, `tab`: `"grammar"`), with:
+One file per topic. Same shape as a Writing lesson (`number`: the topic number,
+`tab`: `"grammar"`), with:
 - `heading`, `title`, `subtitle`, `meta`, `overview`
-- `steps` (8): the same `badge` / `badgeClass` / `title` / `html` shape
+- `steps` (8 for topic 1): the same `badge` / `badgeClass` / `title` / `html`
+  shape
 - `summary` (the quick-summary panel)
-- `quiz` (10 questions)
+- `quiz` (10 questions for topic 1)
 
-The Grammar example-unit total is 153, counted as: every `.exline` sentence
-(sentences separated by `·` count separately) + every `.vs-item .sent` +
-the 10 summary sentences + the 5 overview table examples. `validate.py`
-enforces this count.
+The Grammar example-unit total for topic 1 is 153, counted as: every `.exline`
+sentence (sentences separated by `·` count separately), plus every
+`.vs-item .sent`, the 10 summary sentences and the 5 overview table examples.
+Topic 1's verified counts (8 steps, 153 example units, 10 questions) live in
+the `GRAMMAR_TOPICS` table in `validate.py`; each new topic is counted from its
+own source and added to that table, never invented.
 
 ### 9.5 Index (`index.json`)
 
 - `tabs`: `{ "reading": { "footer" }, "writing": { "footer" }, "grammar": { "footer" } }`
 - `reading`: `{ "file", "lessons": [ { "id", "order", "level", "tag", "tagClass", "title", "arTitle", "meta", "file" } ] }`
 - `writing`: `{ "phases": [ { "label", "title", "lessons": [numbers] } ], "lessons": [ { "number", "id", "file", "roadmapTag", "roadmapTagClass", "pickerTag", "pickerTagClass", "ready", "roadmapTitle", "roadmapDescription", "roadmapMeta", "pickerTitle", "pickerDescription", "pickerMeta" } ] }`
-- `grammar`: `{ "file", "lessons": [ { "number", "id", "tag", "tagClass", "title", "description", "meta", "ready", "file" } ] }`
+- `grammar`: `{ "lessons": [ { "number", "id", "tag", "tagClass", "title", "description", "meta", "ready", "file" } ] }` — there is no tab-level `file`; each entry carries its own `file` (for example `js/data/grammar/topic-01.json`)
 
 The picker and roadmap read only from the index, so adding a lesson needs one
 index entry and never an engine change.
@@ -206,6 +210,7 @@ python scripts/validate.py
 ```
 
 It must print `PASS` and exit with code 0. It checks required fields, the
-Reading/Grammar/Writing counts, every quiz's single correct answer, the
-Grammar 153 example units, and that Writing and Grammar contain no Arabic
-character. Publishing is forbidden if it fails.
+Reading/Writing counts and every Grammar topic's counts (topic 1: 8 steps,
+153 example units, 10 questions), every quiz's single correct answer, and that
+Writing and Grammar contain no Arabic character. Publishing is forbidden if it
+fails.
