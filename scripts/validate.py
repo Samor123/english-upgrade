@@ -41,6 +41,7 @@ EXPECTED = {
 GRAMMAR_TOPICS = {
     1: {"steps": 8, "examples": 153, "questions": 10},
     2: {"steps": 8, "examples": 151, "questions": 10},
+    3: {"steps": 8, "examples": 115, "questions": 10},
 }
 
 errors: list[str] = []

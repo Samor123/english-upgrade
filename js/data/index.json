@@ -333,6 +333,17 @@
         "meta": "8 steps · Easy → Advanced · Listen to every example",
         "ready": true,
         "file": "js/data/grammar/topic-02.json"
+      },
+      {
+        "number": 3,
+        "id": "grammar-03",
+        "tag": "Topic 3 · Present Perfect vs Past Simple",
+        "tagClass": "t3",
+        "title": "Present Perfect vs Past Simple — Every Use",
+        "description": "Two tenses, one past — “I went” or “I have been”? The time words decide.",
+        "meta": "8 steps · Easy → Advanced · Listen to every example",
+        "ready": true,
+        "file": "js/data/grammar/topic-03.json"
       }
     ]
   }
