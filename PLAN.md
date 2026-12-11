@@ -19,6 +19,7 @@
 - Stage 5 done (2026-12-11): the app is now an installable PWA using Albert's `icon.png` — manifest, generated icons, service worker with an offline app shell and cached lessons, Apple/iOS metadata and a PWA check in the validator. Chrome reports zero installability errors on the live site; an offline reload shows the Reading tab and its 4-question quiz. Code commit `e7dfea8`; live at https://samor123.github.io/english-upgrade/.
 - Icon replaced (2026-12-11): Albert supplied a new `icon.png` (1254×1254, SHA-256 `deda7413fddd2a5ec1b137b146a31d11b90322274e66c212f396e6d1863acdea`); all seven icons were regenerated as unedited proportional downscales, the service-worker cache version is `2026-12-11.3`, and the live site was verified with zero installability errors. Code commit `c44b4a7`.
 - Icon replaced again (2026-12-11): Albert supplied a new `icon.png` (1024×1024, SHA-256 `aaa274c4d0a9e1eae54366c69d1823a154cb46da528c8eeb44e9a4f201b02b84`) with margins on all sides; all seven icons were regenerated as exact LANCZOS proportional downscales, the service-worker cache version is `2026-12-11.4`, and the live site was verified with all seven icons byte-identical. Code commit `c7339cf`.
+- Launcher-icon refresh fix (2026-12-11): the new bytes were live but Android/Chrome kept the old home-screen icon because the icon URLs were unchanged; all seven icon URLs now carry `?v=2026-12-11.5`, the service-worker cache version is `2026-12-11.5`, and the live site serves all seven versioned icons byte-identical. Code commit `abb30cc`.
 - Next: none — await Albert's next stage.
 
 ## Goal
@@ -340,6 +341,31 @@ changing any lesson content or any count.
   files load with HTTP 200 and valid JSON.
 - Apps already installed may keep the old launcher icon until the launcher
   refreshes it; removing and re-adding the app shows the new icon immediately.
+
+### 5.6 Launcher-icon refresh fix (2026-12-11)
+- Cause: after §5.5 the seven new icon bytes were live and byte-identical, but
+  the four manifest `src` values were byte-for-byte unchanged, so Android/Chrome
+  saw no manifest change and kept building the home-screen icon from its cached
+  copy; the service worker also serves icons stale-while-revalidate. Albert
+  confirmed Android/Chrome with an installed app and approved the permanent
+  cache-busting fix.
+- Fix: same file bytes, new URLs. The four manifest icon `src` values, the three
+  `index.html` icon links (Apple touch, favicons 32/16) and the seven `sw.js`
+  precache entries now carry `?v=2026-12-11.5`. `VERSION` bumped to
+  `2026-12-11.5`. `scripts/validate.py` strips the query to check the file and
+  requires `?v=` on every manifest, page and precache icon URL. `AGENTS.md`
+  (§10–§11) and `README.md` document the query. No artwork, lesson or count
+  changed.
+- Code commit `abb30cc` pushed to `main`; `validate.py` prints PASS. Local HTTP:
+  all seven versioned icon URLs return 200 with the new byte sizes, the manifest
+  lists the four versioned `src` values, `sw.js` serves `2026-12-11.5`, and all
+  16 data files parse as JSON. Live (after the Pages delay): `/sw.js` serves
+  `2026-12-11.5`, the live manifest lists the versioned sources, and all seven
+  live versioned icons are byte-identical to the local files.
+- On the phone: uninstall the old installed app, clear Chrome site data for the
+  site, reopen https://samor123.github.io/english-upgrade/ in Chrome, then
+  Install app again. The new URL forces the launcher to fetch the new bytes, so
+  the home-screen icon appears with the margins immediately.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
