@@ -40,6 +40,7 @@ EXPECTED = {
 # fails when a topic in the index has no entry, so a count is never invented.
 GRAMMAR_TOPICS = {
     1: {"steps": 8, "examples": 153, "questions": 10},
+    2: {"steps": 8, "examples": 151, "questions": 10},
 }
 
 errors: list[str] = []

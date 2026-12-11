@@ -1,8 +1,9 @@
 # English Upgrade
 
 A static English-learning site: Reading (B1 & B2), Writing (12 lessons in
-three phases), and Grammar (`Have been / Has been`). Everything is plain
-HTML, CSS and JavaScript — no framework, no build step, no dependencies.
+three phases), and Grammar (`Have been / Has been`, `Modal Verbs`). Everything
+is plain HTML, CSS and JavaScript — no framework, no build step, no
+dependencies.
 
 The content is data, not code. The page shell loads first; lesson content is
 fetched from JSON files only when a lesson is chosen. Writing and Grammar are
@@ -41,9 +42,9 @@ python scripts/validate.py
 
 The script must print `PASS`. It verifies the schema, the quiz answer keys,
 the content totals (Writing 70 steps / 120 questions; Reading 48 words /
-36 phrases / 24 questions; Grammar topic 1: 8 steps / 153 example units /
-10 questions) and the rule that Writing and Grammar contain no Arabic
-characters.
+36 phrases / 24 questions; Grammar 8 steps and 10 questions per topic —
+153 example units in topic 1, 151 in topic 2) and the rule that Writing and
+Grammar contain no Arabic characters.
 
 ## Editing content
 

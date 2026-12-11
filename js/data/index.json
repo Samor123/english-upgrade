@@ -322,6 +322,17 @@
         "meta": "8 steps · Easy → Advanced · Listen to every example",
         "ready": true,
         "file": "js/data/grammar/topic-01.json"
+      },
+      {
+        "number": 2,
+        "id": "grammar-02",
+        "tag": "Topic 2 · Modal Verbs",
+        "tagClass": "t2",
+        "title": "Modal Verbs — Every Use",
+        "description": "From “I can swim” to “It must have rained” — every modal, every pattern, in order.",
+        "meta": "8 steps · Easy → Advanced · Listen to every example",
+        "ready": true,
+        "file": "js/data/grammar/topic-02.json"
       }
     ]
   }

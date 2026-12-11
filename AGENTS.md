@@ -179,17 +179,18 @@ A Reading lesson object has:
 One file per topic. Same shape as a Writing lesson (`number`: the topic number,
 `tab`: `"grammar"`), with:
 - `heading`, `title`, `subtitle`, `meta`, `overview`
-- `steps` (8 for topic 1): the same `badge` / `badgeClass` / `title` / `html`
+- `steps` (8 for topics 1–2): the same `badge` / `badgeClass` / `title` / `html`
   shape
 - `summary` (the quick-summary panel)
-- `quiz` (10 questions for topic 1)
+- `quiz` (10 questions for topics 1–2)
 
-The Grammar example-unit total for topic 1 is 153, counted as: every `.exline`
-sentence (sentences separated by `·` count separately), plus every
-`.vs-item .sent`, the 10 summary sentences and the 5 overview table examples.
-Topic 1's verified counts (8 steps, 153 example units, 10 questions) live in
-the `GRAMMAR_TOPICS` table in `validate.py`; each new topic is counted from its
-own source and added to that table, never invented.
+The Grammar example-unit totals are 153 for topic 1 and 151 for topic 2,
+counted as: every `.exline` sentence (sentences separated by `·` count
+separately), plus every `.vs-item .sent`, the 10 summary sentences and the
+overview table examples (5 for topic 1, 9 for topic 2).
+The verified counts per topic (8 steps, 10 questions, and 153 or 151 example
+units) live in the `GRAMMAR_TOPICS` table in `validate.py`; each new topic is
+counted from its own source and added to that table, never invented.
 
 ### 9.5 Index (`index.json`)
 
@@ -210,7 +211,7 @@ python scripts/validate.py
 ```
 
 It must print `PASS` and exit with code 0. It checks required fields, the
-Reading/Writing counts and every Grammar topic's counts (topic 1: 8 steps,
-153 example units, 10 questions), every quiz's single correct answer, and that
-Writing and Grammar contain no Arabic character. Publishing is forbidden if it
-fails.
+Reading/Writing counts and every Grammar topic's counts (topics 1–2: 8 steps
+and 10 questions each; 153 and 151 example units), every quiz's single correct
+answer, and that Writing and Grammar contain no Arabic character. Publishing is
+forbidden if it fails.
