@@ -12,7 +12,9 @@
 - Status: Stage 1 done (2026-12-10). Public repo `Samor123/english-upgrade`, live at https://samor123.github.io/english-upgrade/, commit `ccbd2fe8` ("Stage 1: migrate single-file page to a static data-driven project"). Structure and live Reading tab verified.
 - Stage 2 done (2026-12-10): Grammar is now one file per topic (`js/data/grammar/topic-01.json`), the engine fetches each index entry's own file, and the validator checks every topic against per-topic verified counts. Code commit `c54f1e5`; live at https://samor123.github.io/english-upgrade/.
 - Plan amended 2026-12-10: PLAN.md is now pushed to the repo with every stage (see "How to work") — the repo always holds the current plan.
-- Next: none — Stage 3 is not yet defined; await Albert's next stage.
+- Topic 2 (Modal Verbs) APPROVED 2026-12-10: built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle (leave nothing, however small), hostile-reviewed by two independent agents (both returned FAIL on the first draft; every defect and polish note was fixed directly), final-reviewed by the main agent and approved. 8 steps, 151 example units, 10 questions, 0 Arabic, British English. Approved file `grammar-topic-02.json` (49,219 bytes, SHA-256 `1470db464d472064d1a11daeeb929bc50a3ec80452c8aa3cb5aef270c0956d23`), supplied with this plan.
+- Stage 3 done (2026-12-11): Grammar Topic 2 (Modal Verbs) is in the repo as `js/data/grammar/topic-02.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 151 example units, 10 questions). Code commit `0eea4e3`; live at https://samor123.github.io/english-upgrade/.
+- Next: none — await Albert's next stage.
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -128,6 +130,53 @@ The Grammar tab currently holds exactly one topic, and both the engine and the v
 - `topic-01.json` is byte-for-byte identical to the old `grammar.json` (SHA-256 `C685BC1D67AABE0CF295A951F22A24E2238F1E19C3903364470287F06DF0A6E0` before and after the move).
 - Note: at the start of this stage, Stage 1's intended PLAN.md commit was absent from the repository (the file was untracked locally). This stage's plan commit adds the current plan to the repo root and restores the "How to work" guarantee.
 - Correction (2026-12-10): the SHA-256 above was first recorded as `4A6007202C5FB5D0983248E6CCB70F30B17BC5C30F058C2AB7DA12BC54DB7392`, which is wrong; the file's actual SHA-256, verified live from the repository, is `C685BC1D67AABE0CF295A951F22A24E2238F1E19C3903364470287F06DF0A6E0`. The content was always byte-identical — only the recorded number was wrong.
+
+## Stage 3 — Add Grammar Topic 2: Modal Verbs (done 2026-12-11)
+
+The lesson content is already built and APPROVED (see "Current status"). Do not write, reword, reformat, or regenerate it. Your job is only to put the approved file into the repo, wire it into the index and the validator, verify, publish, and report.
+
+### 3.1 The approved file
+- The approved file `grammar-topic-02.json` is in this folder, supplied with this plan (49,219 bytes, SHA-256 `1470db464d472064d1a11daeeb929bc50a3ec80452c8aa3cb5aef270c0956d23`).
+- Copy it VERBATIM to `english-upgrade/js/data/grammar/topic-02.json`. Do not change a single character.
+- Verify the copy: its SHA-256 must equal `1470db464d472064d1a11daeeb929bc50a3ec80452c8aa3cb5aef270c0956d23`. If it differs, STOP and report — do not proceed.
+- The file is the same shape as `topic-01.json` (`schemaVersion` 1, `id` "grammar-02", `tab` "grammar", `number` 2, `title` "Modal Verbs", `heading` "Lesson 2 — Modal Verbs", 8 steps, summary, 10-question quiz, no `qar`, no Arabic character).
+
+### 3.2 Index entry
+- In `english-upgrade/js/data/index.json`, append this entry to `grammar.lessons` (after Topic 1, in number order):
+```json
+{
+  "number": 2,
+  "id": "grammar-02",
+  "tag": "Topic 2 · Modal Verbs",
+  "tagClass": "t2",
+  "title": "Modal Verbs — Every Use",
+  "description": "From “I can swim” to “It must have rained” — every modal, every pattern, in order.",
+  "meta": "8 steps · Easy → Advanced · Listen to every example",
+  "ready": true,
+  "file": "js/data/grammar/topic-02.json"
+}
+```
+- `tagClass` "t2" already exists in `css/styles.css` (amber). Do not change the CSS or the engine. Do not touch Topic 1's entry or any other tab.
+
+### 3.3 Validator
+- In `english-upgrade/scripts/validate.py`, add Topic 2 to the `GRAMMAR_TOPICS` per-topic counts table: `2: {"steps": 8, "examples": 151, "questions": 10}`.
+- Recount the example units from the copied `topic-02.json` yourself with the recipe in AGENTS.md §9.4 (every `.exline` part split by `·`, plus every `.vs-item .sent`, the 10 summary sentences and the 9 overview table rows). If your count differs from 151, STOP and report the discrepancy. Do not force the content to fit the numbers, and do not force the numbers to fit a wrong count.
+- Run `python scripts/validate.py`. It must print `PASS` and exit with code 0. Publishing is forbidden if it fails.
+
+### 3.4 Verify, publish, verify live
+- Serve the project locally and check with real HTTP requests that: `js/data/grammar/topic-02.json` returns 200 and parses as valid JSON; every data file listed in `index.json` returns 200 and parses.
+- Open the Grammar tab locally and verify: the picker shows Topic 1 and Topic 2; selecting Topic 2 loads `topic-02.json` and renders heading "Lesson 2 — Modal Verbs", 8 steps, the same 10 quiz questions with the same correct answers — spot-check Q2 ("When I was young, I ___ run very fast." → "could"), Q5 ("You ___ tell anyone — it is forbidden." → "mustn't"), Q7 ("My advice is: you ___ see a doctor." → "should"). Confirm Topic 1 still renders unchanged (regression check).
+- Commit the code on `main` (message like "Stage 3: add Grammar Topic 2 — Modal Verbs") and push to GitHub. Verify the live site at https://samor123.github.io/english-upgrade/ — the Grammar tab must show Topic 2 and load `js/data/grammar/topic-02.json` with HTTP 200.
+- Then update this plan: mark Stage 3 done with the date, code commit SHA and live link; copy the updated plan into the repo root, commit it on its own ("Update PLAN.md: mark Stage 3 done"), push it to `main`, and verify PLAN.md is listed in the repo (see "How to work"). Report both SHAs (code commit and plan commit). Then STOP.
+
+### 3.5 Report
+- Report in Arabic: what was done, the code commit SHA, the plan commit SHA, the live link, and an exact handover list naming every file and whether it is new or a replacement.
+
+### 3.6 Outcome (2026-12-11)
+- Code commit `0eea4e3` ("Stage 3: add Grammar Topic 2 - Modal Verbs") pushed to `main`; live site verified at https://samor123.github.io/english-upgrade/ — the Grammar picker lists topics 1 and 2, `js/data/grammar/topic-02.json` returns HTTP 200 with the approved SHA-256, and the topic renders "Lesson 2 — Modal Verbs", 8 steps and 10 questions; the rendered quiz scored 10/10 against the data's answer keys. Topic 1 regression: heading, 8 steps and 10 questions unchanged, spot-checks Q6 ("The bridge ___ repaired and is open now.") and the contrast Q9 ("I ___ happy yesterday, but today I am tired.") passed, quiz 10/10.
+- `topic-02.json` is byte-for-byte identical to the approved file (49,219 bytes; SHA-256 `1470db464d472064d1a11daeeb929bc50a3ec80452c8aa3cb5aef270c0956d23`). The supplied source file was deleted from the project root after the copy was verified, at Albert's explicit instruction.
+- Factual count updates that came with the new topic (no lesson content touched): the Grammar hero now says "2 topics so far"; README and AGENTS.md record both topics' verified counts.
+- Validator prints PASS: Reading 6 lessons / 48 words / 36 phrases / 24 questions; Writing 12 lessons / 70 steps / 120 questions; Grammar topic 1: 8 steps / 153 example units / 10 questions; topic 2: 8 steps / 151 example units / 10 questions.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
