@@ -14,6 +14,8 @@
 - Plan amended 2026-12-10: PLAN.md is now pushed to the repo with every stage (see "How to work") — the repo always holds the current plan.
 - Topic 2 (Modal Verbs) APPROVED 2026-12-10: built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle (leave nothing, however small), hostile-reviewed by two independent agents (both returned FAIL on the first draft; every defect and polish note was fixed directly), final-reviewed by the main agent and approved. 8 steps, 151 example units, 10 questions, 0 Arabic, British English. Approved file `grammar-topic-02.json` (49,219 bytes, SHA-256 `1470db464d472064d1a11daeeb929bc50a3ec80452c8aa3cb5aef270c0956d23`), supplied with this plan.
 - Stage 3 done (2026-12-11): Grammar Topic 2 (Modal Verbs) is in the repo as `js/data/grammar/topic-02.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 151 example units, 10 questions). Code commit `0eea4e3`; live at https://samor123.github.io/english-upgrade/.
+- Topic 3 (Present Perfect vs Past Simple) APPROVED 2026-12-11: built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle (leave nothing, however small), hostile-reviewed by two independent agents (both returned FAIL on the first draft; every defect and polish note was fixed directly), final-reviewed by the main agent and approved. 8 steps, 115 example units, 10 questions, 0 Arabic, British English. Approved file `grammar-topic-03.json` (41,286 bytes, SHA-256 `417f0d73014b8c73318b91fa4c50fd3760afc2da09d042824dc997c0c3941ff4`), supplied with this plan.
+- Stage 4 done (2026-12-11): Grammar Topic 3 (Present Perfect vs Past Simple) is in the repo as `js/data/grammar/topic-03.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 115 example units, 10 questions). Code commit `84f6ebc`; live at https://samor123.github.io/english-upgrade/.
 - Next: none — await Albert's next stage.
 
 ## Goal
@@ -177,6 +179,54 @@ The lesson content is already built and APPROVED (see "Current status"). Do not 
 - `topic-02.json` is byte-for-byte identical to the approved file (49,219 bytes; SHA-256 `1470db464d472064d1a11daeeb929bc50a3ec80452c8aa3cb5aef270c0956d23`). The supplied source file was deleted from the project root after the copy was verified, at Albert's explicit instruction.
 - Factual count updates that came with the new topic (no lesson content touched): the Grammar hero now says "2 topics so far"; README and AGENTS.md record both topics' verified counts.
 - Validator prints PASS: Reading 6 lessons / 48 words / 36 phrases / 24 questions; Writing 12 lessons / 70 steps / 120 questions; Grammar topic 1: 8 steps / 153 example units / 10 questions; topic 2: 8 steps / 151 example units / 10 questions.
+
+## Stage 4 — Add Grammar Topic 3: Present Perfect vs Past Simple (done 2026-12-11)
+
+The lesson content is already built and APPROVED (see "Current status"). Do not write, reword, reformat, or regenerate it. Your job is only to put the approved file into the repo, wire it into the index and the validator, verify, publish, and report.
+
+### 4.1 The approved file
+- The approved file `grammar-topic-03.json` is in this folder, supplied with this plan (41,286 bytes, SHA-256 `417f0d73014b8c73318b91fa4c50fd3760afc2da09d042824dc997c0c3941ff4`).
+- Copy it VERBATIM to `english-upgrade/js/data/grammar/topic-03.json`. Do not change a single character.
+- Verify the copy: its SHA-256 must equal `417f0d73014b8c73318b91fa4c50fd3760afc2da09d042824dc997c0c3941ff4`. If it differs, STOP and report — do not proceed.
+- The file is the same shape as `topic-01.json` (`schemaVersion` 1, `id` "grammar-03", `tab` "grammar", `number` 3, `title` "Present Perfect vs Past Simple", `heading` "Lesson 3 — Present Perfect vs Past Simple", 8 steps, summary, 10-question quiz, no `qar`, no Arabic character).
+
+### 4.2 Index entry
+- In `english-upgrade/js/data/index.json`, append this entry to `grammar.lessons` (after Topic 2, in number order):
+```json
+{
+  "number": 3,
+  "id": "grammar-03",
+  "tag": "Topic 3 · Present Perfect vs Past Simple",
+  "tagClass": "t3",
+  "title": "Present Perfect vs Past Simple — Every Use",
+  "description": "Two tenses, one past — “I went” or “I have been”? The time words decide.",
+  "meta": "8 steps · Easy → Advanced · Listen to every example",
+  "ready": true,
+  "file": "js/data/grammar/topic-03.json"
+}
+```
+- `tagClass` "t3" already exists in `css/styles.css` (rose). Do not change the CSS or the engine. Do not touch Topic 1's or Topic 2's entry or any other tab.
+
+### 4.3 Validator
+- In `english-upgrade/scripts/validate.py`, add Topic 3 to the `GRAMMAR_TOPICS` per-topic counts table: `3: {"steps": 8, "examples": 115, "questions": 10}`.
+- Recount the example units from the copied `topic-03.json` yourself with the recipe in AGENTS.md §9.4 (every `.exline` part split by `·`, plus every `.vs-item .sent`, the 10 summary sentences and the 8 overview table rows). If your count differs from 115, STOP and report the discrepancy. Do not force content or numbers to fit.
+- Run `python scripts/validate.py`. It must print `PASS` and exit with code 0. Publishing is forbidden if it fails.
+
+### 4.4 Verify, publish, verify live
+- Serve the project locally and check with real HTTP requests that: `js/data/grammar/topic-03.json` returns 200 and parses as valid JSON; every data file listed in `index.json` returns 200 and parses.
+- Open the Grammar tab locally and verify: the picker shows Topics 1, 2 and 3; selecting Topic 3 loads `topic-03.json` and renders heading "Lesson 3 — Present Perfect vs Past Simple", 8 steps, the same 10 quiz questions with the same correct answers — spot-check Q1 ("I ___ my keys yesterday." → "lost"), Q5 ("I haven't finished ___." → "yet"), Q9 ("When ___ you see that film?" → "did"). Confirm Topics 1 and 2 still render unchanged (regression check).
+- Commit the code on `main` (message like "Stage 4: add Grammar Topic 3 — Present Perfect vs Past Simple") and push to GitHub. Verify the live site at https://samor123.github.io/english-upgrade/ — the Grammar tab must show Topic 3 and load `js/data/grammar/topic-03.json` with HTTP 200.
+- Then update this plan: mark Stage 4 done with the date, code commit SHA and live link; copy the updated plan into the repo root, commit it on its own ("Update PLAN.md: mark Stage 4 done"), push it to `main`, and verify PLAN.md is listed in the repo (see "How to work"). Report both SHAs (code commit and plan commit). Then STOP.
+
+### 4.5 Report
+- Report in Arabic: what was done, the code commit SHA, the plan commit SHA, the live link, and an exact handover list naming every file and whether it is new or a replacement.
+
+### 4.6 Outcome (2026-12-11)
+- Code commit `84f6ebc` ("Stage 4: add Grammar Topic 3 - Present Perfect vs Past Simple") pushed to `main`; live site verified at https://samor123.github.io/english-upgrade/ — the Grammar picker lists topics 1, 2 and 3, `js/data/grammar/topic-03.json` returns HTTP 200 with the approved SHA-256, and the topic renders "Lesson 3 — Present Perfect vs Past Simple", 8 steps and 10 questions; the rendered quiz scored 10/10 against the data's answer keys, with spot-checks Q1 ("I ___ my keys yesterday." → "lost"), Q5 ("I haven't finished ___." → "yet") and Q9 ("When ___ you see that film?" → "did") passed. Topics 1 and 2 regression: headings, 10 questions and 10/10 quizzes unchanged. Reading (6 cards) and Writing (12 cards) unchanged.
+- `topic-03.json` is byte-for-byte identical to the approved file (41,286 bytes; SHA-256 `417f0d73014b8c73318b91fa4c50fd3760afc2da09d042824dc997c0c3941ff4`).
+- Independent recount of the example units from the copied file: 65 `.exline` sentences + 32 `.vs-item .sent` + 10 summary sentences + 8 overview table rows = 115, matching the approved count. Arabic characters: 0.
+- Validator prints PASS: Reading 6 lessons / 48 words / 36 phrases / 24 questions; Writing 12 lessons / 70 steps / 120 questions; Grammar topics 1–3: 8 steps and 10 questions each, with 153, 151 and 115 example units.
+- Factual count updates (no lesson content touched): the Grammar hero now says "3 topics so far"; AGENTS.md §9.4 and §10 record the three topics' verified counts.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
