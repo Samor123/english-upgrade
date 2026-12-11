@@ -19,6 +19,7 @@ Standing contract for the OpenCode agent working on this project. Read this file
 - No content change without an explicit order from Albert: no rewording, no deletion, no addition. A one-character difference from the source is a failure.
 - British English throughout. Writing and Grammar are 100% English with no Arabic at all. Reading keeps Arabic support.
 - Load on demand: the shell, CSS and engine load first; a lesson's JSON loads only when chosen.
+- The installable-app layer is part of the static project: `manifest.webmanifest`, `sw.js` and `icons/`. The service worker caches files only; it never adds a backend, a database or a network dependency.
 - No dependencies of any kind. The validation script uses the Python 3 standard library only.
 
 ## 4. Quality rules
@@ -49,13 +50,17 @@ which is a record and is not used by the published site.
 ```
 english-upgrade/
   index.html                 Shell only: tabs, pickers, heroes, empty containers
+  manifest.webmanifest       Web app manifest (name, icons, colours, standalone)
+  sw.js                      Service worker: app-shell precache and offline cache
+  icons/                     Generated app icons (192, 512, maskable, Apple, favicons)
+  icon.png                   1024×1024 master app artwork (source for icons/)
   css/styles.css             All styling, moved verbatim from the original page
   js/app.js                  One generic engine: rendering, quizzes, speech
   js/data/index.json         Index of lessons/topics, roadmap, stats helpers
   js/data/reading.json       6 Reading lessons + speaking toolkit + challenges
   js/data/grammar/           One file per Grammar topic (topic-01 …)
   js/data/writing/           One file per Writing lesson (lesson-01 … lesson-12)
-  scripts/validate.py        Schema, counts and Arabic checks (stdlib only)
+  scripts/validate.py        Schema, counts, Arabic and PWA checks (stdlib only)
   AGENTS.md                  This contract
   README.md                  Project description and local run instructions
   .gitignore                 OS/editor and Python cache noise
@@ -73,6 +78,11 @@ english-upgrade/
   `js/data/index.json`. A new Reading lesson = one lesson object in
   `reading.json` plus one index entry. A new Grammar topic = one JSON file in
   `js/data/grammar/` plus one index entry. The engine never changes.
+- `manifest.webmanifest`, `sw.js` and `icons/` make the app installable. The
+  service worker precaches the shell (page, CSS, engine, index, Reading data,
+  manifest and icons) and caches lesson files as they are opened; it never
+  precaches every lesson. `icon.png` is the master artwork and `icons/` holds
+  the generated sizes; never edit the generated icons by hand.
 
 ## 9. Data schema (version 1)
 
@@ -213,5 +223,32 @@ python scripts/validate.py
 It must print `PASS` and exit with code 0. It checks required fields, the
 Reading/Writing counts and every Grammar topic's counts (topics 1–3: 8 steps
 and 10 questions each; 153, 151 and 115 example units), every quiz's single correct
-answer, and that Writing and Grammar contain no Arabic character. Publishing is
-forbidden if it fails.
+answer, and that Writing and Grammar contain no Arabic character. It also checks
+the PWA files: the manifest fields, every icon's existence and pixel size, the
+service worker's precache list and the service worker registration in
+`js/app.js`. Publishing is forbidden if it fails.
+
+## 11. Installable app (PWA)
+
+- The site must remain installable by the browser's own flow on Android, iPhone
+  and desktop Chrome/Edge: no store, no packaging, no extra dependency.
+- `manifest.webmanifest` declares `name`, `short_name`, `start_url`, `scope`,
+  `display: standalone`, `background_color`, `theme_color` and `lang: "en"`.
+  It declares 192×192 and 512×512 `any` icons plus a 512×512 `maskable` icon.
+  `index.html` links the manifest, the 180×180 Apple touch icon, the favicons,
+  `theme-color` and the Apple standalone meta tags.
+- `sw.js` precaches the app shell and the Reading data; lesson data is
+  network-first with a cache fallback and is cached as it is opened. Navigation
+  is network-first so a new deployment appears immediately. Google Fonts are
+  cached separately. `VERSION` is bumped whenever a shell file changes.
+- Offline: the app opens, the three tabs and their pickers work, all six
+  Reading lessons work, and every Writing/Grammar lesson opened before is
+  available. A lesson never opened offline shows the existing load error.
+- The generated icons come from `icon.png` (1024×1024): `icon-192.png`,
+  `icon-512.png`, `icon-maskable-192.png`, `icon-maskable-512.png`,
+  `apple-touch-icon.png` (180×180, opaque), `favicon-32.png` and
+  `favicon-16.png`. The maskable icons are full-bleed squares.
+- Verify installation with Chrome DevTools Protocol
+  (`Page.getInstallabilityErrors` must be empty) and verify offline by stopping
+  the local server, reloading, and checking that the page and its default
+  lesson render from the service worker cache.

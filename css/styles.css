@@ -22,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope","Noto 
 h1,h2,h3,.display{font-family:"Lexend","Noto Sans Arabic",sans-serif;line-height:1.2;margin:0}
 button{font-family:inherit;cursor:pointer;min-height:44px}
 a{min-height:36px;display:inline-flex;align-items:center}
-.wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right,0px)) 56px max(18px,env(safe-area-inset-left,0px))}
 
 /* Hero */
 .hero{margin:18px 0 22px;background:linear-gradient(135deg,#312e81 0%,#4f46e5 55%,#7c3aed 100%);color:#fff;border-radius:28px;padding:30px 26px 26px;position:relative;overflow:hidden}

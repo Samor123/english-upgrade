@@ -1,26 +1,33 @@
 # English Upgrade
 
-A static English-learning site: Reading (B1 & B2), Writing (12 lessons in
-three phases), and Grammar (`Have been / Has been`, `Modal Verbs`). Everything
-is plain HTML, CSS and JavaScript — no framework, no build step, no
-dependencies.
+A static, installable English-learning app: Reading (B1 & B2), Writing
+(12 lessons in three phases), and Grammar (`Have been / Has been`,
+`Modal Verbs`, `Present Perfect vs Past Simple`). Everything is plain HTML,
+CSS and JavaScript — no framework, no build step, no dependencies.
 
 The content is data, not code. The page shell loads first; lesson content is
 fetched from JSON files only when a lesson is chosen. Writing and Grammar are
 100% English; Reading includes Arabic support for vocabulary, phrases and
 question prompts.
 
+The site is a standards-based PWA: it has its own icon, opens in a standalone
+window, and keeps the shell and every lesson already opened available offline.
+
 ## Structure
 
 ```
 index.html              Shell: tabs, pickers, heroes, empty containers
+manifest.webmanifest    Web app manifest: name, icons, colours, standalone display
+sw.js                   Service worker: app-shell precache and offline caching
+icons/                  App icons: 192, 512, maskable, Apple touch and favicons
+icon.png                1024×1024 master artwork (source for icons/)
 css/styles.css          All styling
 js/app.js               Generic engine: rendering, quizzes, speech
 js/data/index.json      Index of lessons, roadmap and tab footers
 js/data/reading.json    6 Reading lessons + speaking toolkit + challenges
 js/data/grammar/        topic-01.json … one file per Grammar topic
 js/data/writing/        lesson-01.json … lesson-12.json
-scripts/validate.py     Schema and totals check (Python 3, stdlib only)
+scripts/validate.py     Schema, totals and PWA check (Python 3, stdlib only)
 ```
 
 ## Run locally
@@ -34,6 +41,23 @@ python -m http.server 8000
 
 Then open <http://localhost:8000/>.
 
+## Install as an app
+
+The live site is installable using the browser's own install flow — no store
+and no packaging step:
+
+- **Android, Chrome or Edge:** open the site and choose **Install app** from
+  the browser menu (or the install icon in the address bar).
+- **iPhone or iPad:** open the site in Safari, tap **Share**, then
+  **Add to Home Screen**.
+- **Desktop Chrome or Edge:** open the site and use the install icon in the
+  address bar.
+
+After installation the app opens in its own window with the English Upgrade
+icon. The shell, all six Reading lessons and the app icons are cached during
+install, so the app starts offline; each Writing lesson and Grammar topic is
+cached the first time it is opened.
+
 ## Validate
 
 ```
@@ -43,8 +67,10 @@ python scripts/validate.py
 The script must print `PASS`. It verifies the schema, the quiz answer keys,
 the content totals (Writing 70 steps / 120 questions; Reading 48 words /
 36 phrases / 24 questions; Grammar 8 steps and 10 questions per topic —
-153 example units in topic 1, 151 in topic 2) and the rule that Writing and
-Grammar contain no Arabic characters.
+153 example units in topic 1, 151 in topic 2, 115 in topic 3), the rule that
+Writing and Grammar contain no Arabic characters, and the PWA files: the
+manifest fields, every icon's existence and pixel size, the service-worker
+precache list and the service-worker registration in `js/app.js`.
 
 ## Editing content
 
@@ -66,3 +92,7 @@ repository on GitHub Pages:
 
 Run `python scripts/validate.py`, check the page locally lesson by lesson,
 commit and push. Then verify the live link with the same checks.
+
+When a shell file changes, bump `VERSION` in `sw.js` so installed copies
+replace their old cache. Lesson data needs no bump: it is fetched
+network-first and cached as it is opened.

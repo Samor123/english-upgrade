@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -224,6 +225,149 @@ def count_grammar_example_units(grammar: dict) -> tuple[int, int, int, int, int]
         overview_examples += sum(1 for c in tbody.children if c.tag == "tr")
     total = sentence_units + contrast_sentences + summary_sentences + overview_examples
     return total, sentence_units, contrast_sentences, summary_sentences, overview_examples
+
+
+def png_size(path: Path) -> tuple[int, int] | None:
+    """Return the pixel size of a PNG file, or None if it is not a valid PNG."""
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        return None
+    return struct.unpack(">II", data[16:24])
+
+
+def check_pwa() -> None:
+    """Check the installable-app files: manifest, icons and service worker."""
+    html_path = ROOT / "index.html"
+    html = ""
+    if not html_path.is_file():
+        fail("missing index.html", "PWA")
+    else:
+        html = html_path.read_text(encoding="utf-8")
+        if 'rel="manifest"' not in html or "manifest.webmanifest" not in html:
+            fail("index.html must link manifest.webmanifest", "PWA")
+        if 'rel="apple-touch-icon"' not in html or "icons/apple-touch-icon.png" not in html:
+            fail("index.html must link the 180x180 Apple touch icon", "PWA")
+        if 'name="theme-color"' not in html:
+            fail("index.html must declare a theme-color", "PWA")
+        if 'name="apple-mobile-web-app-capable"' not in html:
+            fail("index.html must declare apple-mobile-web-app-capable", "PWA")
+
+    theme_match = re.search(r'<meta\s+name="theme-color"\s+content="(#[0-9a-fA-F]{6})"', html)
+    if html and not theme_match:
+        fail("theme-color must be a 6-digit hex colour", "PWA")
+
+    for rel, expected in (
+        ("icons/apple-touch-icon.png", (180, 180)),
+        ("icons/favicon-32.png", (32, 32)),
+        ("icons/favicon-16.png", (16, 16)),
+    ):
+        path = ROOT / rel
+        if not path.is_file():
+            fail(f"missing {rel}", "PWA")
+        elif png_size(path) != expected:
+            fail(f"{rel} must be a {expected[0]}x{expected[1]} PNG", "PWA")
+
+    manifest_path = ROOT / "manifest.webmanifest"
+    manifest: dict = {}
+    if not manifest_path.is_file():
+        fail("missing manifest.webmanifest", "PWA")
+    else:
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            fail(f"cannot read manifest.webmanifest: {exc}", "PWA")
+    if manifest:
+        for key in ("name", "short_name", "start_url", "scope", "lang"):
+            non_empty(manifest.get(key), "PWA manifest", key)
+        if manifest.get("lang") != "en":
+            fail("manifest lang must be 'en'", "PWA")
+        if manifest.get("display") not in ("standalone", "fullscreen", "minimal-ui"):
+            fail("manifest display must be standalone, fullscreen or minimal-ui", "PWA")
+        for key in ("background_color", "theme_color"):
+            value = manifest.get(key)
+            if not isinstance(value, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
+                fail(f"manifest {key} must be a 6-digit hex colour", "PWA")
+        for key in ("start_url", "scope"):
+            value = manifest.get(key)
+            if isinstance(value, str) and (value.startswith("http") or value.startswith("//") or value.startswith("/")):
+                fail(f"manifest {key} must stay inside this sub-path", "PWA")
+        if theme_match and isinstance(manifest.get("theme_color"), str):
+            if theme_match.group(1).lower() != manifest["theme_color"].lower():
+                fail("index.html theme-color must match manifest theme_color", "PWA")
+
+        icons = manifest.get("icons")
+        if not isinstance(icons, list) or not icons:
+            fail("manifest must declare icons", "PWA")
+            icons = []
+        any_sizes: set[str] = set()
+        maskable_sizes: set[str] = set()
+        for i, icon in enumerate(icons, 1):
+            ctx = f"PWA manifest icon {i}"
+            if not isinstance(icon, dict):
+                fail("icon must be an object", ctx)
+                continue
+            src = icon.get("src")
+            if not non_empty(src, ctx, "src"):
+                continue
+            if src.startswith("/") or "://" in src:
+                fail("icon src must be relative to this sub-path", ctx)
+                continue
+            path = ROOT / src
+            if not path.is_file():
+                fail(f"missing icon file {src}", ctx)
+                continue
+            size = png_size(path)
+            if size is None:
+                fail(f"{src} is not a valid PNG", ctx)
+                continue
+            actual = f"{size[0]}x{size[1]}"
+            if icon.get("sizes") != actual:
+                fail(f"{src} is {actual}, but the manifest says {icon.get('sizes')}", ctx)
+            if icon.get("type") != "image/png":
+                fail("icon type must be image/png", ctx)
+            purposes = str(icon.get("purpose", "any")).split()
+            if "any" in purposes:
+                any_sizes.add(actual)
+            if "maskable" in purposes:
+                maskable_sizes.add(actual)
+        for needed in ("192x192", "512x512"):
+            if needed not in any_sizes:
+                fail(f"manifest needs an 'any' {needed} icon", "PWA")
+        if "512x512" not in maskable_sizes:
+            fail("manifest needs a 512x512 maskable icon", "PWA")
+
+    sw_path = ROOT / "sw.js"
+    if not sw_path.is_file():
+        fail("missing sw.js", "PWA")
+    else:
+        sw = sw_path.read_text(encoding="utf-8")
+        if 'addEventListener("install"' not in sw:
+            fail("sw.js must have an install handler", "PWA")
+        if 'addEventListener("fetch"' not in sw:
+            fail("sw.js must have a fetch handler", "PWA")
+        match = re.search(r"var PRECACHE = \[(.*?)\];", sw, re.S)
+        if not match:
+            fail("sw.js must declare its PRECACHE list", "PWA")
+        else:
+            assets = re.findall(r'"\./([^"]*)"', match.group(1))
+            for rel in assets:
+                target = ROOT / rel if rel else ROOT
+                if not target.exists():
+                    fail(f"precached file is missing: {rel or './'}", "PWA")
+            for required in ("index.html", "css/styles.css", "js/app.js",
+                             "js/data/index.json", "js/data/reading.json",
+                             "manifest.webmanifest"):
+                if required not in assets:
+                    fail(f"PRECACHE must include {required}", "PWA")
+
+    app_path = ROOT / "js" / "app.js"
+    if not app_path.is_file():
+        fail("missing js/app.js", "PWA")
+    elif "serviceWorker.register" not in app_path.read_text(encoding="utf-8"):
+        fail("js/app.js must register the service worker", "PWA")
 
 
 def main() -> int:
@@ -712,6 +856,8 @@ def main() -> int:
         if ARABIC_RE.search(json.dumps(index.get(name, {}), ensure_ascii=False)):
             fail(f"the {name} index entries must contain no Arabic", "index")
 
+    check_pwa()
+
     if errors:
         report()
         return 1
@@ -732,6 +878,7 @@ def report() -> None:
         print(f"  Grammar: {count} topic" + ("" if count == 1 else "s"))
         for number, steps, examples, questions in grammar_topic_stats:
             print(f"    Topic {number}: {steps} steps \u00b7 {examples} example units \u00b7 {questions} questions")
+        print("  PWA: manifest \u00b7 icons \u00b7 offline service worker")
         print("PASS \u2014 every data file matches the schema.")
 
 
