@@ -16,6 +16,7 @@
 - Stage 3 done (2026-12-11): Grammar Topic 2 (Modal Verbs) is in the repo as `js/data/grammar/topic-02.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 151 example units, 10 questions). Code commit `0eea4e3`; live at https://samor123.github.io/english-upgrade/.
 - Topic 3 (Present Perfect vs Past Simple) APPROVED 2026-12-11: built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle (leave nothing, however small), hostile-reviewed by two independent agents (both returned FAIL on the first draft; every defect and polish note was fixed directly), final-reviewed by the main agent and approved. 8 steps, 115 example units, 10 questions, 0 Arabic, British English. Approved file `grammar-topic-03.json` (41,286 bytes, SHA-256 `417f0d73014b8c73318b91fa4c50fd3760afc2da09d042824dc997c0c3941ff4`), supplied with this plan.
 - Stage 4 done (2026-12-11): Grammar Topic 3 (Present Perfect vs Past Simple) is in the repo as `js/data/grammar/topic-03.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 115 example units, 10 questions). Code commit `84f6ebc`; live at https://samor123.github.io/english-upgrade/.
+- Stage 5 done (2026-12-11): the app is now an installable PWA using Albert's `icon.png` — manifest, generated icons, service worker with an offline app shell and cached lessons, Apple/iOS metadata and a PWA check in the validator. Chrome reports zero installability errors on the live site; an offline reload shows the Reading tab and its 4-question quiz. Code commit `e7dfea8`; live at https://samor123.github.io/english-upgrade/.
 - Next: none — await Albert's next stage.
 
 ## Goal
@@ -227,6 +228,81 @@ The lesson content is already built and APPROVED (see "Current status"). Do not 
 - Independent recount of the example units from the copied file: 65 `.exline` sentences + 32 `.vs-item .sent` + 10 summary sentences + 8 overview table rows = 115, matching the approved count. Arabic characters: 0.
 - Validator prints PASS: Reading 6 lessons / 48 words / 36 phrases / 24 questions; Writing 12 lessons / 70 steps / 120 questions; Grammar topics 1–3: 8 steps and 10 questions each, with 153, 151 and 115 example units.
 - Factual count updates (no lesson content touched): the Grammar hero now says "3 topics so far"; AGENTS.md §9.4 and §10 record the three topics' verified counts.
+
+## Stage 5 — Installable PWA (Albert's direct order, 2026-12-11) (done 2026-12-11)
+
+### Why
+Albert asked to make sure the app is ready to install as a PWA, and supplied
+`icon.png` at the project root as the app icon when installed. The app was a
+plain static site with no manifest, no service worker and no app icons, so it
+could not be installed. This stage adds the installable-app layer without
+changing any lesson content or any count.
+
+### 5.1 What was built
+- `manifest.webmanifest` (new): `id`, `start_url` and `scope` are `./` so the
+  app works from the GitHub Pages sub-path; `name`, `short_name`, English
+  `lang`, `dir: ltr`, `display: standalone`, `background_color: #f4f5fb`,
+  `theme_color: #4f46e5`, education/productivity categories, 192 and 512
+  `any` icons and 192 and 512 `maskable` icons.
+- `icons/` (new, generated from `icon.png`): `icon-192.png`, `icon-512.png`,
+  `icon-maskable-192.png`, `icon-maskable-512.png`, `apple-touch-icon.png`
+  (180, opaque), `favicon-32.png` and `favicon-16.png`. The maskable icons are
+  full-bleed squares built from the artwork's own corner colours, so every
+  launcher mask keeps the book, arrow and pencil whole. `icon.png` itself is
+  the untouched 1024×1024 master.
+- `index.html` (replacement): manifest link, theme-color, description,
+  application-name, `mobile-web-app-capable`, the Apple standalone/title/status
+  bar tags, the 180 Apple touch icon and the two favicons.
+- `js/app.js` (replacement): registers `./sw.js` after `load` with
+  `updateViaCache: "none"`; registration failure is only a console warning and
+  never blocks the app.
+- `sw.js` (new): precaches 14 shell assets (page, CSS, engine, index,
+  `reading.json`, manifest and every icon); navigation and lesson data are
+  network-first with a cache fallback, so deployments appear immediately and
+  visited lessons work offline; CSS/JS/icons and Google Fonts use
+  stale-while-revalidate; old `english-upgrade-*` caches are deleted on
+  activate; `skipWaiting` + `clients.claim` take control without a reload.
+- `css/styles.css` (replacement): the page gutter now respects the left/right
+  safe areas on notched phones; the desktop gutter is unchanged at 18px.
+- `scripts/validate.py` (replacement): new PWA checks (manifest fields, icon
+  files and exact pixel sizes, service-worker precache list and registration,
+  theme-colour consistency). It still prints PASS and exits 0.
+- `AGENTS.md` (replacement): structure, static-project rule, validation and a
+  new §11 for the installable app. `README.md` (replacement): structure,
+  install instructions, offline behaviour and the PWA validation.
+- No lesson JSON, no text and no count changed.
+
+### 5.2 Verification (mandatory)
+- `python scripts/validate.py` prints PASS with the same Reading, Writing and
+  Grammar totals as Stage 4 and the new PWA line.
+- Chrome DevTools Protocol against the live site:
+  `Page.getInstallabilityErrors` returned `[]`, `Page.getAppManifest` returned
+  no errors, the manifest parsed, the service worker was `activated` and
+  controlling, and the shell cache held all 14 precached entries.
+- Local installability check (before pushing) also returned zero errors.
+- Offline test on the live site: network emulation set to offline, then reload;
+  the page still loaded, showed all 6 Reading cards and "The New Neighbour"
+  with its 4-question quiz, from the service-worker cache. The same test was
+  repeated locally with the HTTP server stopped.
+- A defect was found and fixed during offline verification: the first service
+  worker looked for `index.json` and `reading.json` only in the lesson-data
+  cache, although they are precached in the shell; `networkFirst` now searches
+  the data cache and then the shell, and the cache version was bumped to
+  `2026-12-11.2` and retested.
+- Lighthouse (local, Chromium): Accessibility 1.0, Best Practices 1.0, SEO 1.0,
+  zero failures. No third-party warnings were reported.
+- Live HTTP checks: `/`, `/manifest.webmanifest` (served as
+  `application/manifest+json`), `/sw.js`, and all seven icon files returned
+  HTTP 200.
+
+### 5.3 Outcome (2026-12-11)
+- Code commit `e7dfea8` ("Make the app installable: PWA manifest, service
+  worker, icons and offline cache") pushed to `main`; live at
+  https://samor123.github.io/english-upgrade/.
+- The app is installable on Android/Chrome/Edge and on iPhone/iPad via Safari's
+  Add to Home Screen, opens in a standalone window with Albert's icon, and
+  starts offline with the Reading tab available. Writing/Grammar lessons are
+  cached on first open, as designed.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
