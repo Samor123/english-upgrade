@@ -226,7 +226,9 @@ and 10 questions each; 153, 151 and 115 example units), every quiz's single corr
 answer, and that Writing and Grammar contain no Arabic character. It also checks
 the PWA files: the manifest fields, every icon's existence and pixel size, the
 service worker's precache list and the service worker registration in
-`js/app.js`. Publishing is forbidden if it fails.
+`js/app.js`. Icon URLs in the manifest, in `index.html` and in the service
+worker precache carry a cache-busting `?v=` query; the validator strips the
+query to check the file and requires the query on every icon URL. Publishing is forbidden if it fails.
 
 ## 11. Installable app (PWA)
 
@@ -241,6 +243,11 @@ service worker's precache list and the service worker registration in
   network-first with a cache fallback and is cached as it is opened. Navigation
   is network-first so a new deployment appears immediately. Google Fonts are
   cached separately. `VERSION` is bumped whenever a shell file changes.
+- Icon URLs carry a cache-busting `?v=VERSION` query in `manifest.webmanifest`,
+  in the `index.html` icon links and in the `sw.js` precache list, so a new icon
+  forces Android/Chrome to fetch it and rebuild the installed app icon instead
+  of reusing the launcher's cached copy. The query never changes the file bytes;
+  the artwork stays an unedited proportional downscale of `icon.png`.
 - Offline: the app opens, the three tabs and their pickers work, all six
   Reading lessons work, and every Writing/Grammar lesson opened before is
   available. A lesson never opened offline shows the existing load error.

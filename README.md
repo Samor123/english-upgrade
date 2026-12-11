@@ -69,8 +69,9 @@ the content totals (Writing 70 steps / 120 questions; Reading 48 words /
 36 phrases / 24 questions; Grammar 8 steps and 10 questions per topic —
 153 example units in topic 1, 151 in topic 2, 115 in topic 3), the rule that
 Writing and Grammar contain no Arabic characters, and the PWA files: the
-manifest fields, every icon's existence and pixel size, the service-worker
-precache list and the service-worker registration in `js/app.js`.
+manifest fields, every icon's existence and pixel size (icon URLs carry a
+cache-busting `?v=` query that the check strips before reading the file),
+the service-worker precache list and the service-worker registration in `js/app.js`.
 
 ## Editing content
 
@@ -95,4 +96,7 @@ commit and push. Then verify the live link with the same checks.
 
 When a shell file changes, bump `VERSION` in `sw.js` so installed copies
 replace their old cache. Lesson data needs no bump: it is fetched
-network-first and cached as it is opened.
+network-first and cached as it is opened. When an icon changes, also update
+the `?v=` query on every icon URL in `manifest.webmanifest`, `index.html`
+and the `sw.js` precache list, so Android/Chrome fetches the new bytes and
+rebuilds the installed launcher icon instead of reusing its cached copy.

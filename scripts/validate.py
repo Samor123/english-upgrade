@@ -250,6 +250,9 @@ def check_pwa() -> None:
             fail("index.html must link manifest.webmanifest", "PWA")
         if 'rel="apple-touch-icon"' not in html or "icons/apple-touch-icon.png" not in html:
             fail("index.html must link the 180x180 Apple touch icon", "PWA")
+        for href in ("icons/apple-touch-icon.png?v=", "icons/favicon-32.png?v=", "icons/favicon-16.png?v="):
+            if href not in html:
+                fail("index.html icon links must carry a cache-busting '?v=' query", "PWA")
         if 'name="theme-color"' not in html:
             fail("index.html must declare a theme-color", "PWA")
         if 'name="apple-mobile-web-app-capable"' not in html:
@@ -315,7 +318,11 @@ def check_pwa() -> None:
             if src.startswith("/") or "://" in src:
                 fail("icon src must be relative to this sub-path", ctx)
                 continue
-            path = ROOT / src
+            if "?v=" not in src:
+                fail("manifest icon src must carry a cache-busting '?v=' query", ctx)
+                continue
+            src_file = src.split("?", 1)[0]
+            path = ROOT / src_file
             if not path.is_file():
                 fail(f"missing icon file {src}", ctx)
                 continue
@@ -354,9 +361,12 @@ def check_pwa() -> None:
         else:
             assets = re.findall(r'"\./([^"]*)"', match.group(1))
             for rel in assets:
-                target = ROOT / rel if rel else ROOT
+                file_part = rel.split("?", 1)[0]
+                target = ROOT / file_part if file_part else ROOT
                 if not target.exists():
                     fail(f"precached file is missing: {rel or './'}", "PWA")
+                if file_part.startswith("icons/") and "?v=" not in rel:
+                    fail(f"precached icon must carry a cache-busting '?v=' query: {rel}", "PWA")
             for required in ("index.html", "css/styles.css", "js/app.js",
                              "js/data/index.json", "js/data/reading.json",
                              "manifest.webmanifest"):
