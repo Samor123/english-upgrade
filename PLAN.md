@@ -21,6 +21,7 @@
 - Icon replaced again (2026-12-11): Albert supplied a new `icon.png` (1024×1024, SHA-256 `aaa274c4d0a9e1eae54366c69d1823a154cb46da528c8eeb44e9a4f201b02b84`) with margins on all sides; all seven icons were regenerated as exact LANCZOS proportional downscales, the service-worker cache version is `2026-12-11.4`, and the live site was verified with all seven icons byte-identical. Code commit `c7339cf`.
 - Launcher-icon refresh fix (2026-12-11): the new bytes were live but Android/Chrome kept the old home-screen icon because the icon URLs were unchanged; all seven icon URLs now carry `?v=2026-12-11.5`, the service-worker cache version is `2026-12-11.5`, and the live site serves all seven versioned icons byte-identical. Code commit `abb30cc`.
 - Wider-margin icon (2026-12-11): Albert supplied a new `icon.png` (1050×1050, SHA-256 `240345ea57a4a182d8c819194cf814e4008be1c26d97402cf98fc9269583d9e6`) with wider transparent margins (229,659 non-opaque pixels, 20.83%); all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-11.6`, and the live site serves all seven versioned icons byte-identical. Code commit `cc5f394`.
+- Icon margins increased (2026-12-11): Albert supplied a new `icon.png` (1070×1070 RGBA, SHA-256 `45dcdf59dbe5d7b527de08cef59c2d7d1db35f326faba445dfeb85d33e87f63d`) with wider margins (opaque content 58–1010 px, 89.0% of the canvas; 272,059 non-opaque pixels, 23.76%); all seven icons were regenerated as exact single-pass LANCZOS proportional downscales, the service-worker cache and every icon URL carry `2026-12-11.7`, and the live site serves all seven versioned icons byte-identical. Code commit `c7b9d6a`.
 - Next: none — await Albert's next stage.
 
 ## Goal
@@ -385,6 +386,47 @@ changing any lesson content or any count.
   `/sw.js` serves `2026-12-11.6`, the live manifest lists the four `.6`
   sources, and all seven live versioned icons are byte-identical to the local
   files.
+
+### 5.8 Wider-margin 1070px icon (2026-12-11)
+- Albert supplied a new `icon.png` at the project root: 1070×1070 RGBA, 1,075,105
+  bytes, SHA-256 `45dcdf59dbe5d7b527de08cef59c2d7d1db35f326faba445dfeb85d33e87f63d`.
+  The artwork is unchanged; only the transparent margin grew. The visible
+  content is still 952×952 px, now 89.0% of the 1070 px canvas instead of 90.7%
+  of the 1050 px canvas: the alpha bounding box is (58, 58, 1010, 1010), so the
+  rounded edges sit further from the launcher mask on phones. Non-opaque pixels:
+  272,059 = 23.76% (up from 229,659 = 20.83%).
+- Per Albert's explicit instruction the artwork was not edited, cropped,
+  recoloured or retouched: all seven icons were regenerated as exact single-pass
+  LANCZOS proportional downscales (`Image.Resampling.LANCZOS`, RGBA) from the new
+  master, and each output was verified pixel-for-pixel against a fresh resize
+  (all seven MATCH). Output sizes unchanged: `icon-192.png` and
+  `icon-maskable-192.png` 192×192 (56,444 bytes each), `icon-512.png` and
+  `icon-maskable-512.png` 512×512 (293,682 bytes each), `apple-touch-icon.png`
+  180×180 (50,840 bytes), `favicon-32.png` 32×32 (2,904 bytes), `favicon-16.png`
+  16×16 (963 bytes).
+- `VERSION` bumped to `2026-12-11.7`; all fourteen icon URLs (7 in the `sw.js`
+  precache, 4 in `manifest.webmanifest`, 3 links in `index.html`) carry
+  `?v=2026-12-11.7`, so Android/Chrome fetch the new bytes for the launcher
+  instead of reusing its cached copy. `validate.py` prints PASS, still with zero
+  warnings in the project's own code.
+- Local verification: all seven versioned icon URLs returned HTTP 200 and were
+  byte-identical to the local files; the manifest and the page carried `.7`;
+  `sw.js` served `2026-12-11.7`; all 16 data files parsed; Chrome reported zero
+  installability errors, zero manifest errors, an activated service worker and
+  a 14-entry shell cache with the seven `.7` icons; an offline reload after
+  stopping the server still served `icon-512.png` (HTTP 200, 293,682 bytes,
+  512×512) from the service-worker cache.
+- Code commit `c7b9d6a` pushed to `main`. Live (after the Pages delay):
+  `sw.js` serves `2026-12-11.7`, the manifest lists the four `.7` sources,
+  `index.html` carries the three `.7` links, all seven live versioned icons are
+  byte-identical to the local files, all 16 live data files are valid JSON, and
+  Chrome reports zero installability errors, zero manifest errors and an
+  activated `english-upgrade-shell-2026-12-11.7` cache with all seven icons.
+- On a phone that already has the app installed: uninstall it, clear Chrome
+  site data for the site, reopen
+  https://samor123.github.io/english-upgrade/ and install again. The `.7` URLs
+  force the launcher to fetch the new bytes, so the home-screen icon shows the
+  wider margins immediately.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
