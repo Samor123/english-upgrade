@@ -18,6 +18,7 @@
 - Stage 4 done (2026-12-11): Grammar Topic 3 (Present Perfect vs Past Simple) is in the repo as `js/data/grammar/topic-03.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 115 example units, 10 questions). Code commit `84f6ebc`; live at https://samor123.github.io/english-upgrade/.
 - Stage 5 done (2026-12-11): the app is now an installable PWA using Albert's `icon.png` — manifest, generated icons, service worker with an offline app shell and cached lessons, Apple/iOS metadata and a PWA check in the validator. Chrome reports zero installability errors on the live site; an offline reload shows the Reading tab and its 4-question quiz. Code commit `e7dfea8`; live at https://samor123.github.io/english-upgrade/.
 - Icon replaced (2026-12-11): Albert supplied a new `icon.png` (1254×1254, SHA-256 `deda7413fddd2a5ec1b137b146a31d11b90322274e66c212f396e6d1863acdea`); all seven icons were regenerated as unedited proportional downscales, the service-worker cache version is `2026-12-11.3`, and the live site was verified with zero installability errors. Code commit `c44b4a7`.
+- Icon replaced again (2026-12-11): Albert supplied a new `icon.png` (1024×1024, SHA-256 `aaa274c4d0a9e1eae54366c69d1823a154cb46da528c8eeb44e9a4f201b02b84`) with margins on all sides; all seven icons were regenerated as exact LANCZOS proportional downscales, the service-worker cache version is `2026-12-11.4`, and the live site was verified with all seven icons byte-identical. Code commit `c7339cf`.
 - Next: none — await Albert's next stage.
 
 ## Goal
@@ -318,6 +319,25 @@ changing any lesson content or any count.
 - Code commit `c44b4a7` pushed to `main`; all seven live icon files are
   byte-identical to the local files, `/sw.js` serves `2026-12-11.3`, and the
   manifest, service worker and icons all load with HTTP 200.
+- Apps already installed may keep the old launcher icon until the launcher
+  refreshes it; removing and re-adding the app shows the new icon immediately.
+
+### 5.5 Second icon replacement (2026-12-11)
+- Albert replaced `icon.png` at the project root with a new 1024×1024 RGBA image
+  (SHA-256 `aaa274c4d0a9e1eae54366c69d1823a154cb46da528c8eeb44e9a4f201b02b84`)
+  with margins on all sides (transparent corners, 175,735 non-opaque pixels).
+  Per his explicit instruction the artwork was not edited, cropped, recoloured
+  or retouched: all seven icons were regenerated as exact proportional LANCZOS
+  downscales preserving the margins, verified pixel-for-pixel against a fresh
+  LANCZOS resize (all seven MATCH).
+- `sw.js` cache version bumped to `2026-12-11.4`, so installed copies fetch the
+  new icons. Manifest paths and sizes are unchanged; `validate.py` still prints
+  PASS. The seven outputs are now RGBA (the previous source was RGB), which is
+  the unedited result of downscaling the supplied RGBA master.
+- Code commit `c7339cf` pushed to `main`; after the Pages deployment delay all
+  seven live icon files are byte-identical to the local files, `/sw.js` serves
+  `2026-12-11.4`, and the manifest, service worker, page, index and all 16 data
+  files load with HTTP 200 and valid JSON.
 - Apps already installed may keep the old launcher icon until the launcher
   refreshes it; removing and re-adding the app shows the new icon immediately.
 
