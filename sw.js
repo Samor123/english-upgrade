@@ -12,7 +12,7 @@
    ========================================================================== */
 "use strict";
 
-var VERSION = "2026-12-11.2";
+var VERSION = "2026-12-11.3";
 var PREFIX = "english-upgrade-";
 var SHELL_CACHE = PREFIX + "shell-" + VERSION;
 var DATA_CACHE = PREFIX + "data-" + VERSION;

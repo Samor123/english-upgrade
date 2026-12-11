@@ -246,10 +246,11 @@ changing any lesson content or any count.
   `any` icons and 192 and 512 `maskable` icons.
 - `icons/` (new, generated from `icon.png`): `icon-192.png`, `icon-512.png`,
   `icon-maskable-192.png`, `icon-maskable-512.png`, `apple-touch-icon.png`
-  (180, opaque), `favicon-32.png` and `favicon-16.png`. The maskable icons are
-  full-bleed squares built from the artwork's own corner colours, so every
-  launcher mask keeps the book, arrow and pencil whole. `icon.png` itself is
-  the untouched 1024×1024 master.
+  (180), `favicon-32.png` and `favicon-16.png`. They are proportional
+  downscales of the supplied artwork only; nothing is cropped, recoloured or
+  retouched. The maskable entries use the same artwork, so the launcher mask
+  crops the outer corners at install time. `icon.png` itself is the untouched
+  master supplied by Albert.
 - `index.html` (replacement): manifest link, theme-color, description,
   application-name, `mobile-web-app-capable`, the Apple standalone/title/status
   bar tags, the 180 Apple touch icon and the two favicons.

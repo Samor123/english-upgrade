@@ -20,7 +20,7 @@ index.html              Shell: tabs, pickers, heroes, empty containers
 manifest.webmanifest    Web app manifest: name, icons, colours, standalone display
 sw.js                   Service worker: app-shell precache and offline caching
 icons/                  App icons: 192, 512, maskable, Apple touch and favicons
-icon.png                1024×1024 master artwork (source for icons/)
+icon.png                Master artwork (source for icons/)
 css/styles.css          All styling
 js/app.js               Generic engine: rendering, quizzes, speech
 js/data/index.json      Index of lessons, roadmap and tab footers

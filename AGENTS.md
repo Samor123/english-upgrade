@@ -53,7 +53,7 @@ english-upgrade/
   manifest.webmanifest       Web app manifest (name, icons, colours, standalone)
   sw.js                      Service worker: app-shell precache and offline cache
   icons/                     Generated app icons (192, 512, maskable, Apple, favicons)
-  icon.png                   1024×1024 master app artwork (source for icons/)
+  icon.png                   Master app artwork (source for icons/)
   css/styles.css             All styling, moved verbatim from the original page
   js/app.js                  One generic engine: rendering, quizzes, speech
   js/data/index.json         Index of lessons/topics, roadmap, stats helpers
@@ -244,10 +244,12 @@ service worker's precache list and the service worker registration in
 - Offline: the app opens, the three tabs and their pickers work, all six
   Reading lessons work, and every Writing/Grammar lesson opened before is
   available. A lesson never opened offline shows the existing load error.
-- The generated icons come from `icon.png` (1024×1024): `icon-192.png`,
+- The generated icons come from `icon.png`: `icon-192.png`,
   `icon-512.png`, `icon-maskable-192.png`, `icon-maskable-512.png`,
-  `apple-touch-icon.png` (180×180, opaque), `favicon-32.png` and
-  `favicon-16.png`. The maskable icons are full-bleed squares.
+  `apple-touch-icon.png` (180×180), `favicon-32.png` and `favicon-16.png`.
+  They are proportional downscales of the supplied artwork only — never
+  cropped, recoloured, retouched or replaced. The maskable entries use the
+  same artwork; the launcher mask crops the outer corners at install time.
 - Verify installation with Chrome DevTools Protocol
   (`Page.getInstallabilityErrors` must be empty) and verify offline by stopping
   the local server, reloading, and checking that the page and its default
