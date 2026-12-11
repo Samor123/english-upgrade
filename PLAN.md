@@ -17,6 +17,7 @@
 - Topic 3 (Present Perfect vs Past Simple) APPROVED 2026-12-11: built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle (leave nothing, however small), hostile-reviewed by two independent agents (both returned FAIL on the first draft; every defect and polish note was fixed directly), final-reviewed by the main agent and approved. 8 steps, 115 example units, 10 questions, 0 Arabic, British English. Approved file `grammar-topic-03.json` (41,286 bytes, SHA-256 `417f0d73014b8c73318b91fa4c50fd3760afc2da09d042824dc997c0c3941ff4`), supplied with this plan.
 - Stage 4 done (2026-12-11): Grammar Topic 3 (Present Perfect vs Past Simple) is in the repo as `js/data/grammar/topic-03.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 115 example units, 10 questions). Code commit `84f6ebc`; live at https://samor123.github.io/english-upgrade/.
 - Stage 5 done (2026-12-11): the app is now an installable PWA using Albert's `icon.png` — manifest, generated icons, service worker with an offline app shell and cached lessons, Apple/iOS metadata and a PWA check in the validator. Chrome reports zero installability errors on the live site; an offline reload shows the Reading tab and its 4-question quiz. Code commit `e7dfea8`; live at https://samor123.github.io/english-upgrade/.
+- Icon replaced (2026-12-11): Albert supplied a new `icon.png` (1254×1254, SHA-256 `deda7413fddd2a5ec1b137b146a31d11b90322274e66c212f396e6d1863acdea`); all seven icons were regenerated as unedited proportional downscales, the service-worker cache version is `2026-12-11.3`, and the live site was verified with zero installability errors. Code commit `c44b4a7`.
 - Next: none — await Albert's next stage.
 
 ## Goal
@@ -304,6 +305,21 @@ changing any lesson content or any count.
   Add to Home Screen, opens in a standalone window with Albert's icon, and
   starts offline with the Reading tab available. Writing/Grammar lessons are
   cached on first open, as designed.
+
+### 5.4 Icon replacement (2026-12-11, after Stage 5)
+- Albert replaced `icon.png` at the project root with a new 1254×1254 image
+  (SHA-256 `deda7413fddd2a5ec1b137b146a31d11b90322274e66c212f396e6d1863acdea`).
+  Per his explicit instruction the artwork was not edited or cropped: all seven
+  icons were regenerated as exact proportional downscales, verified
+  pixel-for-pixel against a fresh LANCZOS resize.
+- `sw.js` cache version bumped to `2026-12-11.3`, so installed copies fetch the
+  new icons. Manifest paths and sizes are unchanged; Chrome still reports zero
+  installability errors.
+- Code commit `c44b4a7` pushed to `main`; all seven live icon files are
+  byte-identical to the local files, `/sw.js` serves `2026-12-11.3`, and the
+  manifest, service worker and icons all load with HTTP 200.
+- Apps already installed may keep the old launcher icon until the launcher
+  refreshes it; removing and re-adding the app shows the new icon immediately.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
