@@ -20,6 +20,7 @@
 - Icon replaced (2026-12-11): Albert supplied a new `icon.png` (1254×1254, SHA-256 `deda7413fddd2a5ec1b137b146a31d11b90322274e66c212f396e6d1863acdea`); all seven icons were regenerated as unedited proportional downscales, the service-worker cache version is `2026-12-11.3`, and the live site was verified with zero installability errors. Code commit `c44b4a7`.
 - Icon replaced again (2026-12-11): Albert supplied a new `icon.png` (1024×1024, SHA-256 `aaa274c4d0a9e1eae54366c69d1823a154cb46da528c8eeb44e9a4f201b02b84`) with margins on all sides; all seven icons were regenerated as exact LANCZOS proportional downscales, the service-worker cache version is `2026-12-11.4`, and the live site was verified with all seven icons byte-identical. Code commit `c7339cf`.
 - Launcher-icon refresh fix (2026-12-11): the new bytes were live but Android/Chrome kept the old home-screen icon because the icon URLs were unchanged; all seven icon URLs now carry `?v=2026-12-11.5`, the service-worker cache version is `2026-12-11.5`, and the live site serves all seven versioned icons byte-identical. Code commit `abb30cc`.
+- Wider-margin icon (2026-12-11): Albert supplied a new `icon.png` (1050×1050, SHA-256 `240345ea57a4a182d8c819194cf814e4008be1c26d97402cf98fc9269583d9e6`) with wider transparent margins (229,659 non-opaque pixels, 20.83%); all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-11.6`, and the live site serves all seven versioned icons byte-identical. Code commit `cc5f394`.
 - Next: none — await Albert's next stage.
 
 ## Goal
@@ -366,6 +367,24 @@ changing any lesson content or any count.
   site, reopen https://samor123.github.io/english-upgrade/ in Chrome, then
   Install app again. The new URL forces the launcher to fetch the new bytes, so
   the home-screen icon appears with the margins immediately.
+
+### 5.7 Wider-margin icon (2026-12-11)
+- Albert supplied a new `icon.png` (1050×1050 RGBA, 1,073,873 bytes, SHA-256
+  `240345ea57a4a182d8c819194cf814e4008be1c26d97402cf98fc9269583d9e6`) with
+  wider margins on all sides (transparent corners, 229,659 non-opaque pixels =
+  20.83%, up from 175,735 = 16.75%). The artwork was not edited, cropped,
+  recoloured or retouched: all seven icons were regenerated as exact
+  proportional LANCZOS downscales (RGBA), verified pixel-for-pixel against a
+  fresh LANCZOS resize (all seven MATCH).
+- `VERSION` bumped to `2026-12-11.6` and every icon URL in `manifest.webmanifest`,
+  `index.html` and the `sw.js` precache now carries `?v=2026-12-11.6`, so the
+  launcher fetches the new bytes at once. `validate.py` prints PASS with no
+  rule change (it already strips and requires `?v=`).
+- Code commit `cc5f394` pushed to `main`. Local HTTP: all seven versioned icon
+  URLs return 200 with the new byte sizes. Live (after the Pages delay):
+  `/sw.js` serves `2026-12-11.6`, the live manifest lists the four `.6`
+  sources, and all seven live versioned icons are byte-identical to the local
+  files.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
