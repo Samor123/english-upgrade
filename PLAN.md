@@ -28,6 +28,7 @@
 - Icon replaced with a new 1254px master (2026-12-12): Albert supplied a new `icon.png` (1254×1254 RGBA, 1,762,896 bytes, SHA-256 `876571732e11e99f81fbffa232c1c7e0593a6683e1024de703860e11171ad480`); all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-12`, and the live site serves all seven versioned icons byte-identical. Code commit `9c7873f`.
 - Stage 6 done (2026-12-12): sticky section bar and compact Reading/Grammar heroes, shell-only, no lesson JSON changed. Code commit `ee5c101`; live at https://samor123.github.io/english-upgrade/.
 - Stage 7 done (2026-12-12): full-width rectangular section bar (Albert's direct order — he reported scrolled text showing from behind the floating pill bar and chose the full-width rectangle over the background-curtain and frosted-glass options). Shell-only, no lesson JSON changed. Code commit `2db3cc9`; live at https://samor123.github.io/english-upgrade/.
+- Stage 8 done (2026-12-12): floating back-to-lessons button (Albert's direct order — he chose the floating button over prev/next navigation, a close button, and re-clicking the card). Shell-only, no lesson JSON changed. Code commit `b6f932b`; live at https://samor123.github.io/english-upgrade/.
 - Next: none — future stages will be added when Albert asks (see "Future stages").
 
 ## Goal
@@ -636,6 +637,30 @@ Albert reported that scrolled page content shows from behind the top section bar
 - `python scripts/validate.py` prints PASS with unchanged counts: Reading 6 lessons / 48 words / 36 phrases / 24 questions; Writing 12 lessons / 70 steps / 120 questions; Grammar topics 1–3: 8 steps and 10 questions each, with 153, 151 and 115 example units.
 - Local HTTP: page, CSS, manifest and `sw.js` return 200; `sw.js` serves `2026-12-12.2`; the served CSS carries the rectangular-bar rule (`top:0`, `border-radius:0`, bottom border, full-bleed negative margins); the remaining `border-radius:999px` is only the inner buttons, as designed; all 16 data files parse as valid JSON.
 - Live (after the Pages delay): `/css/styles.css` serves the rectangular-bar rule and `/sw.js` serves `2026-12-12.2`.
+
+## Stage 8 — Floating back-to-lessons button (done 2026-12-12)
+
+Albert noted that lessons open from their title cards and asked how returning to the titles could be easier (discussion only). Four options were offered: (a) a floating "back to lessons" button, (b) prev/next navigation at the end of each lesson, (c) a close/collapse button on the open lesson, (d) re-clicking the open card. Albert chose (a) the floating button.
+
+### 8.1 What changed (shell-only, no lesson JSON touched)
+- `index.html` (replacement): one floating button after `</main>` — `id="toPicker"`, visible label `↑ الدروس`, `aria-label="Back to lessons"`.
+- `css/styles.css` (replacement): `.to-picker` is a fixed circular button bottom-right (safe-area aware, `z-index:60`), hidden by default and revealed with the `.show` class (opacity/translate transition, disabled under `prefers-reduced-motion`); the three pickers carry `scroll-margin-top:96px` so the jump lands below the sticky section bar.
+- `js/app.js` (replacement): a `PICKER_FOR_TAB` map (reading → `lessonPicker`, writing → `writingPicker`, grammar → `grammarPicker`); the button reuses `scrollToId`, so it scrolls to the current tab's picker with the same reduced-motion behaviour; a passive scroll listener with an rAF guard toggles `.show` once `scrollY` passes 500px. Wired in `init()`. No per-lesson code, no lesson content.
+- `sw.js` (replacement): shell `VERSION` bumped `2026-12-12.2` → `2026-12-12.3`; all seven precache icon URLs carry `?v=2026-12-12.3`.
+- `manifest.webmanifest` (replacement): all four icon `src` values carry `?v=2026-12-12.3`.
+- `index.html` icon links carry `?v=2026-12-12.3`.
+- No text change in any lesson, no count change. `validate.py` and `README.md`/`AGENTS.md` need no change (no new lesson, no new count, no new install rule).
+
+### 8.2 Verification (mandatory)
+- `node --check js/app.js` passes; `python scripts/validate.py` prints PASS with unchanged Reading/Writing/Grammar counts.
+- Local HTTP: page (contains the button and its aria-label), CSS (fixed rule, `.show` rule, picker scroll-margin), engine (picker map, binding, scroll listener), manifest, `sw.js` (new VERSION) and all versioned icons return 200; all 16 data files parse as JSON.
+- Push to `main`, verify the live Pages URL serves the button, the engine map and the new `sw.js`, then update this plan (mark Stage 8 done with date, code SHA and live link) and STOP.
+
+### 8.3 Outcome (2026-12-12)
+- Code commit `b6f932b` ("Stage 8: floating back-to-lessons button") pushed to `main`; live at https://samor123.github.io/english-upgrade/.
+- `node --check js/app.js` passes; `python scripts/validate.py` prints PASS with unchanged counts: Reading 6 lessons / 48 words / 36 phrases / 24 questions; Writing 12 lessons / 70 steps / 120 questions; Grammar topics 1–3: 8 steps and 10 questions each, with 153, 151 and 115 example units.
+- Local HTTP: page, CSS, engine, manifest and `sw.js` return 200; the served page contains `id="toPicker"` with its aria-label; the served CSS carries the fixed-button, `.show` and picker scroll-margin rules; the served engine carries the picker map, the binding and the scroll listener; `sw.js` serves `2026-12-12.3`.
+- Live (after the Pages delay): `/` serves the button, `/js/app.js` serves the picker map and `/sw.js` serves `2026-12-12.3`.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
