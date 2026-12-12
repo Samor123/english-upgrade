@@ -26,7 +26,8 @@
 - Icon reached the maskable safe zone (2026-12-11): Albert supplied a new `icon.png` (1024×1024, SHA-256 `2203e94583e2016d3e91cc86e013146ecdaa0bc1cf5de9a72c3283ff18113713`) whose visible content is 813×813 = 79.4% of the canvas, inside Android's 80% maskable safe zone; all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-11.9`, and the live site serves all seven versioned icons byte-identical. Code commit `2ea5b10`.
 - Icon widened to the Android visible window (2026-12-11): Albert supplied a new `icon.png` (1200×1200, SHA-256 `e62e3eb20c181959d1b9756ab58a39480a032357490308eaedaacabaf9928bf5`) whose visible content is 813×813 = 67.8% of the canvas and whose farthest corner is 85.0% of the half-width, just inside the ~86.7% visible window of Android's adaptive icon; all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-11.10`, and the live site serves all seven versioned icons byte-identical. Code commit `f6c4849`.
 - Icon replaced with a new 1254px master (2026-12-12): Albert supplied a new `icon.png` (1254×1254 RGBA, 1,762,896 bytes, SHA-256 `876571732e11e99f81fbffa232c1c7e0593a6683e1024de703860e11171ad480`); all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-12`, and the live site serves all seven versioned icons byte-identical. Code commit `9c7873f`.
-- Next: Stage 6 — sticky section bar and compact heroes (APPROVED 2026-12-12, not started).
+- Stage 6 done (2026-12-12): sticky section bar and compact Reading/Grammar heroes, shell-only, no lesson JSON changed. Code commit `ee5c101`; live at https://samor123.github.io/english-upgrade/.
+- Next: none — future stages will be added when Albert asks (see "Future stages").
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -577,7 +578,7 @@ changing any lesson content or any count.
   site, reopen https://samor123.github.io/english-upgrade/ and install again to
   see the new icon immediately.
 
-## Stage 6 — Sticky section bar and compact heroes (APPROVED 2026-12-12, not started)
+## Stage 6 — Sticky section bar and compact heroes (done 2026-12-12)
 
 Albert approved two shell-only UI tweaks. Do NOT start them until Albert gives the execution order. When executed, do both in one stage with a single shell `VERSION` bump.
 
@@ -602,6 +603,13 @@ Albert approved two shell-only UI tweaks. Do NOT start them until Albert gives t
 - Sticky: the bar stays visible while scrolling on desktop and mobile widths, in light and dark mode, and lesson jumps land below it.
 - Heroes: Reading and Grammar cards match the Writing card size and form, carry the two approved lead lines verbatim, and contain no Arabic; stats numbers unchanged.
 - Push to `main`, verify the live Pages URL the same way, then update this plan (mark Stage 6 done with date, code SHA and live link) and STOP.
+
+### 6.4 Outcome (2026-12-12)
+- Code commit `ee5c101` ("Stage 6: sticky section bar and compact heroes") pushed to `main`; live at https://samor123.github.io/english-upgrade/.
+- Shell-only change, no lesson JSON touched: `index.html` (Reading and Grammar heroes are now `hero hero-compact` with the two approved lead lines verbatim, Arabic lines removed; stats unchanged; icon `?v=` bumped), `css/styles.css` (`.level-switch` is now `position: sticky` with safe-area top offset and `z-index: 50`, pill shape and shadow kept; lesson anchors `#lessonRoot,#grammarRoot,#writingRoot,.lesson-start` carry `scroll-margin-top: 96px`; compact-hero comment generalised), `sw.js` (`VERSION` bumped to `2026-12-12.1`, all seven precache icon URLs carry `?v=2026-12-12.1`), `manifest.webmanifest` (four icon `src` values carry `?v=2026-12-12.1`).
+- `python scripts/validate.py` prints PASS with unchanged counts: Reading 6 lessons / 48 words / 36 phrases / 24 questions; Writing 12 lessons / 70 steps / 120 questions; Grammar topics 1–3: 8 steps and 10 questions each, with 153, 151 and 115 example units.
+- Local HTTP: page, CSS, engine, manifest, `sw.js` and all seven versioned icons return 200; `index.json`, `reading.json`, all 12 Writing lessons and all 3 Grammar topics parse as valid JSON; both approved lead lines found verbatim; old long leads gone; `position:sticky` and `scroll-margin-top:96px` found; all three heroes contain no Arabic.
+- Live (after the Pages delay): `/index.html` serves the compact heroes and `.1` icon links, `/css/styles.css` serves the sticky bar, `/sw.js` serves `2026-12-12.1`, and the spot-checked live data files parse as JSON.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
