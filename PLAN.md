@@ -26,7 +26,7 @@
 - Icon reached the maskable safe zone (2026-12-11): Albert supplied a new `icon.png` (1024×1024, SHA-256 `2203e94583e2016d3e91cc86e013146ecdaa0bc1cf5de9a72c3283ff18113713`) whose visible content is 813×813 = 79.4% of the canvas, inside Android's 80% maskable safe zone; all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-11.9`, and the live site serves all seven versioned icons byte-identical. Code commit `2ea5b10`.
 - Icon widened to the Android visible window (2026-12-11): Albert supplied a new `icon.png` (1200×1200, SHA-256 `e62e3eb20c181959d1b9756ab58a39480a032357490308eaedaacabaf9928bf5`) whose visible content is 813×813 = 67.8% of the canvas and whose farthest corner is 85.0% of the half-width, just inside the ~86.7% visible window of Android's adaptive icon; all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-11.10`, and the live site serves all seven versioned icons byte-identical. Code commit `f6c4849`.
 - Icon replaced with a new 1254px master (2026-12-12): Albert supplied a new `icon.png` (1254×1254 RGBA, 1,762,896 bytes, SHA-256 `876571732e11e99f81fbffa232c1c7e0593a6683e1024de703860e11171ad480`); all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-12`, and the live site serves all seven versioned icons byte-identical. Code commit `9c7873f`.
-- Next: none — await Albert's next stage.
+- Next: Stage 6 — sticky section bar and compact heroes (APPROVED 2026-12-12, not started).
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -576,6 +576,32 @@ changing any lesson content or any count.
 - On an installed phone: uninstall the app, clear Chrome site data for the
   site, reopen https://samor123.github.io/english-upgrade/ and install again to
   see the new icon immediately.
+
+## Stage 6 — Sticky section bar and compact heroes (APPROVED 2026-12-12, not started)
+
+Albert approved two shell-only UI tweaks. Do NOT start them until Albert gives the execution order. When executed, do both in one stage with a single shell `VERSION` bump.
+
+### 6.1 Sticky section bar
+- Make the top section bar (`Reading / Writing / Grammar`, `.level-switch`) stay visible during scroll in all three tabs: `position: sticky` pinned to the top with the safe-area inset, above the content, keeping the current pill shape and shadow.
+- Adjust `scroll-margin-top` on lesson anchors so the sticky bar never covers a lesson heading when jumping to it.
+- No text change, no count change, no lesson JSON change. Expected shell files: `css/styles.css` and possibly `index.html` (no lesson content). Bump the `sw.js` shell `VERSION` once for the whole stage.
+
+### 6.2 Compact heroes like Writing
+- Give the Reading and Grammar top cards the exact same compact form and size as the Writing card (`hero-compact`): small padding and radius, 1.32rem heading, one short English lead line, inline stats. No Arabic line in either card.
+- Approved hero texts, verbatim (British English, no Arabic):
+  - Reading keeps `Reading · Levels B1 & B2` and `English you can actually speak.` with the new lead:
+    `Six lessons across B1 and B2 — real texts with vocabulary, grammar, phrases, dialogues and checked practice.`
+  - Grammar keeps `Grammar · Your Topics Only` and `Grammar, explained properly.` with the new lead:
+    `Three topics so far — every use from easiest to hardest, with examples to copy and say aloud.`
+- Stats keep their verified numbers unchanged (Reading 6 / 48 / 36 / 24; Grammar 3 / 8 / 70+ / 10); only the compact inline styling applies. The Reading `How` strip stays as is outside the hero. No lesson JSON change.
+- Expected shell files: `index.html` (compact class plus the two approved lead lines, Arabic lines removed) and possibly `css/styles.css` to generalise the compact rule. Bump the `sw.js` shell `VERSION` once for the whole stage (shared with 6.1).
+
+### 6.3 Verification (when executed)
+- `python scripts/validate.py` prints PASS with unchanged Reading/Writing/Grammar counts.
+- Local HTTP: page, CSS, engine, manifest, `sw.js` and all versioned icons return 200; all 16 data files parse as JSON.
+- Sticky: the bar stays visible while scrolling on desktop and mobile widths, in light and dark mode, and lesson jumps land below it.
+- Heroes: Reading and Grammar cards match the Writing card size and form, carry the two approved lead lines verbatim, and contain no Arabic; stats numbers unchanged.
+- Push to `main`, verify the live Pages URL the same way, then update this plan (mark Stage 6 done with date, code SHA and live link) and STOP.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
