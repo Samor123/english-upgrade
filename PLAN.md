@@ -25,6 +25,7 @@
 - Icon margins increased again (2026-12-11): Albert supplied a new `icon.png` (1120×1120, SHA-256 `d909adb4a6aaafc3f30d956b236ff3e33e6c231c2a49e16a90db9934b7651494`) with even wider margins (opaque content 952×952 = 85.0% of the canvas; 381,559 non-opaque pixels, 30.42%); the artwork itself is pixel-identical to the previous master. All seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-11.8`, and the live site serves all seven versioned icons byte-identical. Code commit `e867239`.
 - Icon reached the maskable safe zone (2026-12-11): Albert supplied a new `icon.png` (1024×1024, SHA-256 `2203e94583e2016d3e91cc86e013146ecdaa0bc1cf5de9a72c3283ff18113713`) whose visible content is 813×813 = 79.4% of the canvas, inside Android's 80% maskable safe zone; all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-11.9`, and the live site serves all seven versioned icons byte-identical. Code commit `2ea5b10`.
 - Icon widened to the Android visible window (2026-12-11): Albert supplied a new `icon.png` (1200×1200, SHA-256 `e62e3eb20c181959d1b9756ab58a39480a032357490308eaedaacabaf9928bf5`) whose visible content is 813×813 = 67.8% of the canvas and whose farthest corner is 85.0% of the half-width, just inside the ~86.7% visible window of Android's adaptive icon; all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-11.10`, and the live site serves all seven versioned icons byte-identical. Code commit `f6c4849`.
+- Icon replaced with a new 1254px master (2026-12-12): Albert supplied a new `icon.png` (1254×1254 RGBA, 1,762,896 bytes, SHA-256 `876571732e11e99f81fbffa232c1c7e0593a6683e1024de703860e11171ad480`); all seven icons were regenerated as exact LANCZOS downscales, the service-worker cache and every icon URL carry `2026-12-12`, and the live site serves all seven versioned icons byte-identical. Code commit `9c7873f`.
 - Next: none — await Albert's next stage.
 
 ## Goal
@@ -541,6 +542,40 @@ changing any lesson content or any count.
   `apple-touch-icon` is masked and transparency is filled), the durable fix is
   a separate full-bleed maskable icon with the background reaching all four
   edges, not more transparent padding. That needs Albert's approval.
+
+### 5.12 New 1254px icon master (2026-12-12)
+- Albert supplied another new `icon.png`: 1254×1254 RGBA, 1,762,896 bytes,
+  SHA-256 `876571732e11e99f81fbffa232c1c7e0593a6683e1024de703860e11171ad480`.
+  The previous master was 1200x1200 RGBA, 807,041 bytes, SHA-256
+  `e62e3eb20c181959d1b9756ab58a39480a032357490308eaedaacabaf9928bf5`.
+  The new master keeps transparent corners but its alpha bounding box is the
+  full canvas (0, 0, 1254, 1254): at least one edge pixel on every side is
+  non-zero, so there is no full transparent margin. Fully transparent pixels:
+  193,618 = 12.31%; fully opaque pixels: 346; semi-transparent (1-254):
+  1,378,552. Non-opaque pixels (alpha below 255): 1,572,170 = 99.98%
+  (up from 805,519 = 55.94%), because even the solid centre is alpha 253,
+  not 255.
+- All seven icons were regenerated as exact single-pass LANCZOS proportional
+  downscales and each output was verified pixel-for-pixel against a fresh
+  resize (all seven MATCH). No crop, recolour, retouch or re-centring.
+  Outputs: `icon-192.png` and `icon-maskable-192.png` 192×192 (62,257 bytes
+  each), `icon-512.png` and `icon-maskable-512.png` 512×512 (331,091 bytes
+  each), `apple-touch-icon.png` 180×180 (56,109 bytes), `favicon-32.png`
+  32×32 (2,946 bytes), `favicon-16.png` 16×16 (930 bytes).
+- `VERSION` bumped to `2026-12-12`; all fourteen icon URLs (7 `sw.js`
+  precache, 4 manifest sources, 3 page links) carry `?v=2026-12-12`, so the
+  launcher fetches the new bytes instead of its cached copy. `validate.py`
+  prints PASS with zero warnings in the own code.
+- Local verification: all seven versioned icon URLs returned HTTP 200 and were
+  byte-identical; the manifest, page and `sw.js` all served the new version;
+  all 16 data files parsed as JSON.
+- Code commit `9c7873f` pushed to `main`. Live (after the Pages delay):
+  `sw.js` serves `2026-12-12`, the manifest lists the four new sources and
+  the page the three new links, all seven live versioned icons are
+  byte-identical to the local files, and all 16 live data files are valid JSON.
+- On an installed phone: uninstall the app, clear Chrome site data for the
+  site, reopen https://samor123.github.io/english-upgrade/ and install again to
+  see the new icon immediately.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
