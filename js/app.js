@@ -549,6 +549,34 @@
     });
   }
 
+  /* ============ BACK TO LESSONS (floating button) ============ */
+  var PICKER_FOR_TAB = { reading: "lessonPicker", writing: "writingPicker", grammar: "grammarPicker" };
+
+  function updateToPicker() {
+    var btn = el("toPicker");
+    if (!btn) return;
+    btn.classList.toggle("show", window.scrollY > 500);
+  }
+
+  function bindToPicker() {
+    var btn = el("toPicker");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      scrollToId(PICKER_FOR_TAB[state.tab] || "lessonPicker");
+    });
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      (window.requestAnimationFrame || function (fn) { fn(); })(function () {
+        ticking = false;
+        updateToPicker();
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateToPicker();
+  }
+
   /* ============ INSTALLABLE APP (PWA) ============ */
   function registerServiceWorker() {
     if (!("serviceWorker" in navigator) || location.protocol === "file:") return;
@@ -562,6 +590,7 @@
 
   async function init() {
     bindTabs();
+    bindToPicker();
     try {
       state.index = await getJSON(DATA_ROOT + "index.json");
       await activateTab("reading", true);

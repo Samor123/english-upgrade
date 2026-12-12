@@ -50,6 +50,13 @@ a{min-height:36px;display:inline-flex;align-items:center}
 #writingView .lesson-card[data-target]:hover{border-color:var(--primary)}
 /* Lesson anchors sit below the sticky section bar when jumped to */
 #lessonRoot,#grammarRoot,#writingRoot,.lesson-start{scroll-margin-top:96px}
+/* Lesson pickers sit below the sticky section bar when the floating button jumps to them */
+#lessonPicker,#writingPicker,#grammarPicker{scroll-margin-top:96px}
+
+/* Floating back-to-lessons button — hidden near the top, appears after scrolling into a lesson */
+.to-picker{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(18px + env(safe-area-inset-right,0px));z-index:60;display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:var(--primary-ink);border:none;border-radius:999px;padding:12px 20px;font-weight:800;font-size:.95rem;box-shadow:0 10px 30px rgba(22,26,46,.25);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s;pointer-events:none}
+.to-picker.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.to-picker{transition:none}}
 
 /* Level switcher — full-width rectangular section bar, stuck to the top while scrolling in all tabs. Opaque and edge-to-edge inside the page gutter, so scrolled content disappears underneath instead of showing through rounded corners or a top gap. */
 .level-switch{position:sticky;top:0;z-index:50;display:flex;gap:8px;background:var(--surface);border:none;border-bottom:1px solid var(--line);border-radius:0;padding:calc(10px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px));margin:0 calc(-1 * max(18px,env(safe-area-inset-right,0px))) 0 calc(-1 * max(18px,env(safe-area-inset-left,0px)));box-shadow:var(--shadow)}
