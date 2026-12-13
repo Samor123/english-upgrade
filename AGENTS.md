@@ -30,6 +30,7 @@ Standing contract for the OpenCode agent working on this project. Read this file
 
 ## 5. Git and publishing
 - Work on the main branch. Commit with a clear message. Push to the `english-upgrade` repository only.
+- `main` requires green CI: pull-request merges need the `validate` check green (branch protection ordered by Albert 2026-12-13, applied in Stage 13). Direct pushes are admin/agent-only; after every push watch the run green, and on any red run stop, fix forward immediately, re-verify, and report — publishing on red is forbidden.
 - After pushing, verify the live GitHub Pages link with the same checks used locally.
 - Never force-push. Never rewrite history.
 
@@ -244,7 +245,7 @@ the PWA files: the manifest fields, every icon's existence and pixel size, the
 service worker's precache list and the service worker registration in
 `js/app.js`. Icon URLs in the manifest, in `index.html` and in the service
 worker precache carry a cache-busting `?v=` query; the validator strips the
-query to check the file and requires the query on every icon URL. Publishing is forbidden if it fails.
+query to check the file and requires the query on every icon URL. Publishing is forbidden if it fails. CI runs the same checks on every push and pull request to `main`; merges require the `validate` check green, and any red run forbids further publishing until green.
 
 ## 11. Installable app (PWA)
 
