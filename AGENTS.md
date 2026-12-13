@@ -9,9 +9,9 @@ Standing contract for the OpenCode agent working on this project. Read this file
 - Never start a stage Albert did not ask for. One stage per run.
 
 ## 2. Scope — local files only
-- Work only in this folder and its `english-upgrade` subfolder. Do not touch any other folder, repository, or project.
+- The repository root is the working folder. Work only here. Do not touch any other folder, repository, or project.
 - There is no Google Drive on this machine. Albert transfers files manually. The remote for this project is GitHub (the `english-upgrade` repository); never push to any other repository.
-- Do not modify the downloaded source files (index.html and any accompanying files in this folder). They are the reference. Build in the `english-upgrade` subfolder.
+- Do not modify the downloaded source files (index.html and any accompanying files in this folder). They are the reference. Build in this repository root.
 
 ## 3. Project rules
 - Static project only: plain HTML/CSS/JS. No framework, no build step, no server, no database, no Workers/R2 — unless Albert explicitly orders it.
@@ -30,7 +30,9 @@ Standing contract for the OpenCode agent working on this project. Read this file
 
 ## 5. Git and publishing
 - Work on the main branch. Commit with a clear message. Push to the `english-upgrade` repository only.
-- `main` requires green CI: pull-request merges need the `validate` check green (branch protection ordered by Albert 2026-12-13, applied in Stage 13). Direct pushes are admin/agent-only; after every push watch the run green, and on any red run stop, fix forward immediately, re-verify, and report — publishing on red is forbidden.
+- CI signal: `.github/workflows/validate.yml` runs on every push to `main` and every pull request targeting `main` — nothing else triggers it. One job (`validate`, `runs-on: ubuntu-24.04`) runs `python scripts/validate.py` (must print PASS), `node --check js/app.js` and `node --check sw.js`. No build, no deploy, no secret, no third-party action. `.github/` ships as inert static content with the site and has no runtime effect.
+- Branch protection: `main` requires the green `validate` context for pull-request merges (`strict: true`; `enforce_admins: false` so the agent's direct-push-to-`main` flow keeps working). Direct pushes stay admin/agent-only: after every push watch the run green with `gh run watch <run-id> --exit-status`, and on any red run stop, fix forward immediately, re-verify, and report. Publishing on red is forbidden.
+- How to read a failed run: open the run URL from the push output or `gh run list`, expand the failed step (`validate data`, `check app.js`, or `check sw.js`); `validate.py` prints `FAIL — N error(s)` with one line per error naming the file and rule. Fix the named cause, run `python scripts/validate.py` locally to PASS, then push again.
 - After pushing, verify the live GitHub Pages link with the same checks used locally.
 - Never force-push. Never rewrite history.
 
@@ -43,7 +45,7 @@ Standing contract for the OpenCode agent working on this project. Read this file
 
 ## 8. Project structure
 
-Note: this repository is the `english-upgrade` subfolder named in section 2, so
+Note: the repository root is the working folder named in section 2, so
 every path below is relative to the repository root. PLAN.md is the task
 authority; the repository also holds a copy of the current plan at its root,
 which is a record and is not used by the published site.

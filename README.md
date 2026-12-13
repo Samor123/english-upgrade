@@ -96,7 +96,25 @@ repository on GitHub Pages:
 <https://samor123.github.io/english-upgrade/>
 
 Run `python scripts/validate.py`, check the page locally lesson by lesson,
-commit and push. Then verify the live link with the same checks.
+commit and push. Then verify the live link with the same checks. A red CI run
+forbids further publishing until green.
+
+## Continuous integration
+
+Every push to `main` and every pull request targeting `main` triggers the
+`validate` workflow (`.github/workflows/validate.yml`): one job (`validate`,
+`runs-on: ubuntu-24.04`) runs `python scripts/validate.py` (must print PASS),
+`node --check js/app.js` and `node --check sw.js`. No build, no deploy, no
+secret, no third-party action. `.github/` ships as inert static content with
+the site and has no runtime effect.
+
+Branch protection requires the green `validate` check for pull-request merges.
+Direct pushes stay admin/agent-only: after every push watch the run green
+(`gh run watch <run-id> --exit-status`).
+
+To read a failed run, open its URL, expand the failed step, and fix the named
+cause — `validate.py` prints `FAIL` with one line per error — then re-run
+locally to PASS and push again.
 
 When a shell file changes, bump `VERSION` in `sw.js` so installed copies
 replace their old cache. Lesson data needs no bump: it is fetched
