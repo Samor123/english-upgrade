@@ -28,7 +28,7 @@
       function go() {
         var m = /^writing-lesson-(\d+)$/.exec(card.getAttribute("data-target") || "");
         if (!m) return;
-        selectWritingLesson(parseInt(m[1], 10), true);
+        window.location.hash = "#/writing/" + parseInt(m[1], 10);
       }
       card.addEventListener("click", go);
       card.addEventListener("keydown", function (e) {
@@ -51,7 +51,7 @@
     }).join("\n");
     picker.querySelectorAll(".lesson-card[data-wlesson]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        selectWritingLesson(parseInt(btn.getAttribute("data-wlesson"), 10), true);
+        window.location.hash = "#/writing/" + parseInt(btn.getAttribute("data-wlesson"), 10);
       });
     });
   }
@@ -91,7 +91,7 @@
     var root = EU.el("writingRoot");
     if (!root) return;
     var html = '<div id="writing-block-' + lesson.number + '">' +
-      '<h2 class="section-title lesson-start" id="writing-lesson-' + lesson.number + '">' + lesson.heading + "</h2>\n" +
+      '<h2 class="section-title lesson-start" id="writing-lesson-' + lesson.number + '" tabindex="-1">' + lesson.heading + "</h2>\n" +
       '<p class="section-sub">' + lesson.subtitle + "</p>\n" +
       '<section class="panel">' + lesson.overview + "</section>\n" +
       lesson.steps.map(function (s) { return '<section class="panel">' + s.html + "</section>"; }).join("\n") + "\n" +

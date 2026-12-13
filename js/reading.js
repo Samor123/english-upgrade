@@ -14,7 +14,10 @@
         "</button>";
     }).join("");
     picker.querySelectorAll(".lesson-card").forEach(function (card, idx) {
-      card.addEventListener("click", function () { selectReadingLesson(idx, true); });
+      var entry = EU.state.index.reading.lessons[idx];
+      card.addEventListener("click", function () {
+        if (entry) window.location.hash = "#/reading/" + entry.id;
+      });
     });
   }
 
@@ -57,7 +60,7 @@
     var html = "";
 
     /* Reading passage */
-    html += '<section class="panel"><div class="panel-head"><div><h2>📖 Reading — ' + L.passageTitle + '</h2>' +
+    html += '<section class="panel"><div class="panel-head"><div><h2 id="reading-lesson" tabindex="-1">📖 Reading — ' + L.passageTitle + '</h2>' +
       '<p class="sub">' + L.passageSub + ' Press listen and follow the text with your eyes.</p></div>' +
       '<button class="listen-btn" type="button"' + (L.audioPassage ? ' data-audio="' + EU.escAttr(L.audioPassage) + '"' : '') + ' data-speak="' + EU.escAttr(L.passage.map(EU.stripTags).join(" ")) + '">🔊 Listen</button></div>' +
       '<div class="passage">' + L.passage.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +

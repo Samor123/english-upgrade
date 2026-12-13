@@ -3,10 +3,17 @@
 
   async function init() {
     EU.bindTabs();
-    EU.bindToPicker();
+    window.addEventListener("hashchange", function () {
+      EU.renderRoute().catch(function (err) {
+        EU.showError(err, EU.state.tab || "reading");
+      });
+    });
     try {
       EU.state.index = await EU.getJSON(EU.DATA_ROOT + "index.json");
-      await EU.activateTab("reading", true);
+      if (!window.location.hash) {
+        window.location.replace("#/reading");
+      }
+      await EU.renderRoute();
     } catch (err) {
       EU.showError(err, "reading");
     }

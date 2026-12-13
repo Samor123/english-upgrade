@@ -18,7 +18,7 @@
     }).join("\n");
     picker.querySelectorAll(".lesson-card[data-glesson]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        selectGrammarLesson(parseInt(btn.getAttribute("data-glesson"), 10), true);
+        window.location.hash = "#/grammar/" + parseInt(btn.getAttribute("data-glesson"), 10);
       });
     });
   }
@@ -54,7 +54,7 @@
   function renderGrammarLesson(lesson) {
     var root = EU.el("grammarRoot");
     if (!root) return;
-    var html = '<h2 class="section-title lesson-start" id="grammar-lesson-' + lesson.number + '">' + lesson.heading + "</h2>\n" +
+    var html = '<h2 class="section-title lesson-start" id="grammar-lesson-' + lesson.number + '" tabindex="-1">' + lesson.heading + "</h2>\n" +
       '<p class="section-sub">' + lesson.subtitle + "</p>\n" +
       '<section class="panel">' + lesson.overview + "</section>\n" +
       lesson.steps.map(function (s) { return '<section class="panel">' + s.html + "</section>"; }).join("\n") + "\n" +

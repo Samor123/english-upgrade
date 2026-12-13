@@ -1212,6 +1212,59 @@ def main() -> int:
                 fail(f"file must be js/data/reading/lesson-{i:02d}.json", ec)
 
     # ------------------------------------------------------------------
+    # Routes + shell guards (Stage 17: list-to-detail hash navigation)
+    # ------------------------------------------------------------------
+    route_id_re = re.compile(r"^[a-z0-9-]+$")
+    for entry in reading_entries_early:
+        if not isinstance(entry, dict):
+            continue
+        rid = entry.get("id")
+        expected = f"#/reading/{rid}"
+        if not isinstance(rid, str) or not route_id_re.match(rid):
+            fail(f"route mismatch for reading entry {rid}: expected {expected}", "routes")
+    for entry in writing_entries:
+        if not isinstance(entry, dict):
+            continue
+        wn = entry.get("number")
+        expected = f"#/writing/{wn}"
+        if isinstance(wn, bool) or not isinstance(wn, int):
+            fail(f"route mismatch for writing entry {wn}: expected {expected}", "routes")
+    for entry in grammar_entries:
+        if not isinstance(entry, dict):
+            continue
+        gn = entry.get("number")
+        expected = f"#/grammar/{gn}"
+        if isinstance(gn, bool) or not isinstance(gn, int):
+            fail(f"route mismatch for grammar entry {gn}: expected {expected}", "routes")
+
+    html_files = sorted(
+        p.relative_to(ROOT).as_posix()
+        for p in ROOT.rglob("*.html")
+        if ".git" not in p.parts
+    )
+    if html_files != ["index.html"]:
+        fail(f"repo HTML files must be exactly ['index.html'] (found {html_files})", "shell")
+
+    legacy_literals = ["toPicker", "PICKER_FOR_TAB", "updateToPicker", "bindToPicker", ".to-picker"]
+    for p in ROOT.rglob("*"):
+        if not p.is_file():
+            continue
+        try:
+            rel = p.relative_to(ROOT).as_posix()
+        except ValueError:
+            continue
+        if rel.startswith(".git/") or rel == "PLAN.md" or rel == "scripts/validate.py":
+            continue
+        try:
+            text = p.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for lit in legacy_literals:
+            if lit in text:
+                fail(f"legacy literal '{lit}' found in {rel}", "legacy")
+                break
+
+    # ------------------------------------------------------------------
     # Report
     # ------------------------------------------------------------------
     for name in ("writing", "grammar"):

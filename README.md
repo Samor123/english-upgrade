@@ -13,6 +13,13 @@ question prompts.
 The site is a standards-based PWA: it has its own icon, opens in a standalone
 window, and keeps the shell and every lesson already opened available offline.
 
+Each tab is a list view plus a detail view. The list shows its cards in one
+vertical column; choosing a card opens its lesson as an independent view with
+a back bar (`← Lessons`) that returns to the list. Deep links use hash routes:
+`#/reading`, `#/writing`, `#/grammar` for lists and `#/reading/<id>`,
+`#/writing/<number>`, `#/grammar/<number>` for lessons. An invalid link falls
+back to its tab list.
+
 ## Structure
 
 ```

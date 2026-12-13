@@ -84,6 +84,17 @@ english-upgrade/
   `speaking.json` loads with the tab.
   Writing loads `writing/lesson-XX.json` only when that lesson is selected.
   Grammar loads `grammar/topic-XX.json` only when that topic is selected.
+- Navigation is list-to-detail with hash routes: `#/reading`, `#/writing`,
+  `#/grammar` are the lists (single-column vertical pickers at all widths);
+  `#/reading/<id>`, `#/writing/<number>`, `#/grammar/<number>` are the details.
+  Only the detail route fetches its lesson file; lists never fetch lessons.
+  The detail view shows a back bar (`← Lessons`, aria-label Back to lessons)
+  inserted at the top of the lesson container; activating it returns to its tab
+  list and scrolls the opened card into view. Browser back and forward move
+  through hash history. An invalid hash falls back to its tab list (or the
+  Reading list) and the fallback writes the resolved list hash. The old
+  floating back-to-lessons control is gone; the scroll listener that revealed
+  it is gone with it.
 - A new Writing lesson = one JSON file plus one entry in
   `js/data/index.json`. A new Reading lesson = one JSON file in `js/data/reading/`
   plus one index entry. A new Grammar topic = one JSON file in
@@ -267,7 +278,10 @@ query to check the file and requires the query on every icon URL. Single-source 
   in the `index.html` icon links and in the `sw.js` precache list, so a new icon
   forces Android/Chrome to fetch it and rebuild the installed app icon instead
   of reusing the launcher's cached copy. Every `?v=` must string-equal `VERSION` (validator-enforced, no hardcoded count). The query never changes the file bytes;
-  the artwork stays an unedited proportional downscale of `icon.png`.
+  the artwork stays an unedited proportional downscale of `icon.png`. It also checks
+  the hash routes (every Reading id is lower-case letters, digits or dashes and
+  every index entry resolves to its list/detail route), that the only HTML file
+  in the repo is `index.html`, and that no legacy floating-button code remains.
 - Offline: the app opens, the three tabs and their pickers work, the speaking
   cards and challenges work, and each Reading lesson works offline after its
   first online open, like Writing/Grammar. Recorded Reading audio is cached the first time it is played and
