@@ -60,8 +60,69 @@
     target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
   }
 
-  /* ============ SPEECH ============ */
-  function speak(text) {
+  /* ============ PLAYBACK (recorded audio first, speech synthesis fallback) ============
+     A listen button carries data-speak (always) and, for the Reading passage
+     and the Reading dialogue, data-audio (the lesson's recorded MP3, wired
+     from the data). Pressing a button plays its sound; pressing the same
+     button again stops it. Starting any sound stops the previous one. */
+  var audioEl = null;
+  var audioFallback = null;
+  var audioToken = -1;
+  var currentBtn = null;
+  var playToken = 0;
+
+  function ensureAudio() {
+    if (!audioEl) {
+      audioEl = new Audio();
+      audioEl.preload = "none";
+      audioEl.addEventListener("ended", function () {
+        if (audioToken === playToken) resetPlaying();
+      });
+      audioEl.addEventListener("error", function () {
+        if (audioToken !== playToken) return;
+        var text = audioFallback;
+        audioFallback = null;
+        if (text) speakText(text, currentBtn, playToken);
+        else resetPlaying();
+      });
+    }
+    return audioEl;
+  }
+
+  function markPlaying(btn) {
+    currentBtn = btn;
+    if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.innerHTML);
+    btn.classList.add("playing");
+    btn.setAttribute("aria-pressed", "true");
+    btn.innerHTML = btn.classList.contains("icon-btn") ? "⏹" : "⏹ Stop";
+    var aria = btn.getAttribute("aria-label");
+    if (aria && aria.indexOf("(stop)") === -1) btn.setAttribute("aria-label", aria + " (stop)");
+  }
+
+  function resetPlaying() {
+    if (!currentBtn) return;
+    currentBtn.classList.remove("playing");
+    currentBtn.setAttribute("aria-pressed", "false");
+    var label = currentBtn.getAttribute("data-label");
+    if (label !== null) currentBtn.innerHTML = label;
+    var aria = currentBtn.getAttribute("aria-label");
+    if (aria) currentBtn.setAttribute("aria-label", aria.replace(/ \(stop\)$/, ""));
+    currentBtn = null;
+  }
+
+  function stopPlayback() {
+    playToken++;
+    audioFallback = null;
+    if (audioEl) {
+      try { audioEl.pause(); } catch (e) { /* never block the page */ }
+    }
+    try {
+      if (window.speechSynthesis) speechSynthesis.cancel();
+    } catch (e) { /* speech is an enhancement, never a blocker */ }
+    resetPlaying();
+  }
+
+  function speakText(text, btn, token) {
     try {
       var u = new SpeechSynthesisUtterance(text);
       u.lang = "en-GB";
@@ -73,10 +134,35 @@
           break;
         }
       }
+      u.onend = u.onerror = function () {
+        if (token === playToken) resetPlaying();
+      };
       speechSynthesis.cancel();
       speechSynthesis.speak(u);
-    } catch (e) { /* speech is an enhancement, never a blocker */ }
+    } catch (e) {
+      if (token === playToken) resetPlaying();
+    }
   }
+
+  function playRecording(url, fallbackText, btn, token) {
+    try {
+      var a = ensureAudio();
+      audioToken = token;
+      audioFallback = fallbackText || null;
+      a.src = url;
+      var played = a.play();
+      if (played && played.catch) played.catch(function () {
+        audioFallback = null;
+        if (token !== playToken) return;
+        if (fallbackText) speakText(fallbackText, btn, token);
+        else resetPlaying();
+      });
+    } catch (e) {
+      if (fallbackText) speakText(fallbackText, btn, token);
+      else resetPlaying();
+    }
+  }
+
   if (window.speechSynthesis) {
     speechSynthesis.onvoiceschanged = function () {};
   }
@@ -84,8 +170,20 @@
   /* One delegated listener covers every listen button, including the buttons
      stored inside the Writing and Grammar lesson HTML. */
   document.addEventListener("click", function (e) {
-    var btn = e.target && e.target.closest ? e.target.closest("[data-speak]") : null;
-    if (btn) speak(btn.getAttribute("data-speak"));
+    var btn = e.target && e.target.closest ? e.target.closest("[data-audio],[data-speak]") : null;
+    if (!btn) return;
+    if (btn === currentBtn) {
+      stopPlayback();
+      return;
+    }
+    stopPlayback();
+    var token = playToken;
+    var url = btn.getAttribute("data-audio");
+    var text = btn.getAttribute("data-speak") || "";
+    markPlaying(btn);
+    if (url) playRecording(url, text, btn, token);
+    else if (text) speakText(text, btn, token);
+    else resetPlaying();
   });
 
   /* ============ READING ============ */
@@ -113,6 +211,7 @@
 
   function selectReadingLesson(idx, scroll) {
     if (!state.reading || !state.reading.lessons[idx]) return;
+    stopPlayback();
     state.readingLesson = idx;
     var picker = el("lessonPicker");
     if (picker) {
@@ -132,7 +231,7 @@
     /* Reading passage */
     html += '<section class="panel"><div class="panel-head"><div><h2>📖 Reading — ' + L.passageTitle + '</h2>' +
       '<p class="sub">' + L.passageSub + ' Press listen and follow the text with your eyes.</p></div>' +
-      '<button class="listen-btn" type="button" data-speak="' + escAttr(L.passage.map(stripTags).join(" ")) + '">🔊 Listen</button></div>' +
+      '<button class="listen-btn" type="button"' + (L.audioPassage ? ' data-audio="' + escAttr(L.audioPassage) + '"' : '') + ' data-speak="' + escAttr(L.passage.map(stripTags).join(" ")) + '">🔊 Listen</button></div>' +
       '<div class="passage">' + L.passage.map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>" +
       '<div class="check"><b>Check yourself:</b><p>' + L.checkQ + '</p><p style="margin-top:8px"><b style="display:inline">Answer:</b> ' + L.checkA + "</p></div></section>";
 
@@ -170,7 +269,7 @@
 
     /* Dialogue */
     html += '<section class="panel"><div class="panel-head"><div><h2>Dialogue</h2><p class="sub">' + L.dialogueTitle + "</p></div>" +
-      '<button class="listen-btn secondary" type="button" data-speak="' + escAttr(L.dialogue.map(function (t) { return t.text; }).join(" ")) + '">🔊 Play all</button></div><div class="dialogue">';
+      '<button class="listen-btn secondary" type="button"' + (L.audioDialogue ? ' data-audio="' + escAttr(L.audioDialogue) + '"' : '') + ' data-speak="' + escAttr(L.dialogue.map(function (t) { return t.text; }).join(" ")) + '">🔊 Play all</button></div><div class="dialogue">';
     L.dialogue.forEach(function (t) {
       html += '<div class="turn"><div class="avatar ' + t.cls + '">' + t.init + '</div><div class="bubble"><div class="who">' + t.who + '</div><p>' + t.text + "</p></div>" +
         '<button class="icon-btn" type="button" aria-label="Listen to this line" data-speak="' + escAttr(t.text) + '">🔊</button></div>';
@@ -275,6 +374,7 @@
   async function selectWritingLesson(n, scroll) {
     var entry = writingEntry(n);
     if (!entry) return;
+    stopPlayback();
     var token = ++state.writingToken;
     var lesson = state.writing[n];
     if (!lesson) {
@@ -394,6 +494,7 @@
   async function selectGrammarLesson(n, scroll) {
     var entry = grammarEntry(n);
     if (!entry) return;
+    stopPlayback();
     var token = ++state.grammarToken;
     var lesson = state.grammar[n];
     if (!lesson) {

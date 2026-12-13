@@ -3,6 +3,8 @@
   "lessons": [
     {
       "id": "meet",
+      "audioPassage": "js/data/audio/meet-passage.mp3",
+      "audioDialogue": "js/data/audio/meet-dialogue.mp3",
       "level": "B1",
       "tag": "Everyday life",
       "tagClass": "t1",
@@ -235,6 +237,8 @@
     },
     {
       "id": "travel",
+      "audioPassage": "js/data/audio/travel-passage.mp3",
+      "audioDialogue": "js/data/audio/travel-dialogue.mp3",
       "level": "B1",
       "tag": "Travel",
       "tagClass": "t2",
@@ -467,6 +471,8 @@
     },
     {
       "id": "daily",
+      "audioPassage": "js/data/audio/daily-passage.mp3",
+      "audioDialogue": "js/data/audio/daily-dialogue.mp3",
       "level": "B1",
       "tag": "Daily life & work",
       "tagClass": "t3",
@@ -711,6 +717,8 @@
     },
     {
       "id": "interview",
+      "audioPassage": "js/data/audio/interview-passage.mp3",
+      "audioDialogue": "js/data/audio/interview-dialogue.mp3",
       "level": "B2",
       "tag": "Work & careers",
       "tagClass": "t1",
@@ -955,6 +963,8 @@
     },
     {
       "id": "health",
+      "audioPassage": "js/data/audio/health-passage.mp3",
+      "audioDialogue": "js/data/audio/health-dialogue.mp3",
       "level": "B2",
       "tag": "Health & lifestyle",
       "tagClass": "t2",
@@ -1196,6 +1206,8 @@
     },
     {
       "id": "tech",
+      "audioPassage": "js/data/audio/tech-passage.mp3",
+      "audioDialogue": "js/data/audio/tech-dialogue.mp3",
       "level": "B2",
       "tag": "Technology & opinions",
       "tagClass": "t3",
@@ -1436,6 +1448,8 @@
     },
     {
       "id": "bounce",
+      "audioPassage": "js/data/audio/bounce-passage.mp3",
+      "audioDialogue": "js/data/audio/bounce-dialogue.mp3",
       "level": "B2",
       "tag": "Science & the universe",
       "tagClass": "t1",

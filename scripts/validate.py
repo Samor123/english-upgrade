@@ -62,6 +62,7 @@ READING_VOCAB = {
 
 errors: list[str] = []
 grammar_topic_stats: list[tuple[int, int, int, int]] = []
+reading_audio: dict[str, int] = {"passage": 0, "dialogue": 0}
 
 
 def fail(message: str, context: str = "") -> None:
@@ -461,6 +462,33 @@ def main() -> int:
             fail("'passage' must be a non-empty list", ctx)
         elif not all(isinstance(p, str) and p.strip() for p in passage):
             fail("every passage paragraph must be a non-empty string", ctx)
+
+        for key, kind in (("audioPassage", "passage"), ("audioDialogue", "dialogue")):
+            audio_rel = L.get(key)
+            if audio_rel is None:
+                continue
+            if not isinstance(audio_rel, str) or not audio_rel.strip():
+                fail(f"'{key}' must be a non-empty string", ctx)
+                continue
+            if not audio_rel.endswith(".mp3"):
+                fail(f"'{key}' must point to an .mp3 file", ctx)
+                continue
+            audio_path = ROOT / audio_rel
+            if not audio_path.is_file():
+                fail(f"missing audio file {audio_rel}", ctx)
+                continue
+            try:
+                size = audio_path.stat().st_size
+                head = audio_path.read_bytes()[:3]
+            except OSError:
+                fail(f"cannot read audio file {audio_rel}", ctx)
+                continue
+            if size == 0:
+                fail(f"audio file is empty: {audio_rel}", ctx)
+            elif not (head[:3] == b"ID3" or (len(head) == 3 and head[0] == 0xFF and head[1] & 0xE0 == 0xE0)):
+                fail(f"audio file is not a valid MP3: {audio_rel}", ctx)
+            else:
+                reading_audio[kind] += 1
 
         vocab = L.get("vocab")
         if not isinstance(vocab, list):
@@ -911,6 +939,7 @@ def report() -> None:
     else:
         print("English Upgrade \u2014 validation")
         print("  Reading: 7 lessons \u00b7 64 words \u00b7 42 phrases \u00b7 28 questions")
+        print(f"  Audio: {reading_audio['passage']} passage + {reading_audio['dialogue']} dialogue recordings, all present")
         print("  Writing: 12 lessons \u00b7 70 steps \u00b7 120 questions")
         count = len(grammar_topic_stats)
         print(f"  Grammar: {count} topic" + ("" if count == 1 else "s"))

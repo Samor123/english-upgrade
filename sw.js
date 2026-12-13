@@ -4,6 +4,7 @@
    - the app shell (page, CSS, engine, index and the default Reading data) is
      precached on install;
    - lesson data loads on demand and is cached as it is used;
+   - recorded Reading audio loads on demand and is cached after its first play;
    - navigation is network-first, so a new deployment appears immediately;
    - every data file is network-first with an offline cache fallback;
    - CSS, JS, icons and Google Fonts are stale-while-revalidate.
@@ -12,12 +13,13 @@
    ========================================================================== */
 "use strict";
 
-var VERSION = "2026-12-13.2";
+var VERSION = "2026-12-13.3";
 var PREFIX = "english-upgrade-";
 var SHELL_CACHE = PREFIX + "shell-" + VERSION;
 var DATA_CACHE = PREFIX + "data-" + VERSION;
+var AUDIO_CACHE = PREFIX + "audio-" + VERSION;
 var FONT_CACHE = PREFIX + "fonts-" + VERSION;
-var CURRENT_CACHES = [SHELL_CACHE, DATA_CACHE, FONT_CACHE];
+var CURRENT_CACHES = [SHELL_CACHE, DATA_CACHE, AUDIO_CACHE, FONT_CACHE];
 var INDEX_URL = new URL("index.html", self.location.href).href;
 
 var PRECACHE = [
@@ -28,13 +30,13 @@ var PRECACHE = [
   "./js/data/index.json",
   "./js/data/reading.json",
   "./manifest.webmanifest",
-  "./icons/icon-192.png?v=2026-12-13.2",
-  "./icons/icon-512.png?v=2026-12-13.2",
-  "./icons/icon-maskable-192.png?v=2026-12-13.2",
-  "./icons/icon-maskable-512.png?v=2026-12-13.2",
-  "./icons/apple-touch-icon.png?v=2026-12-13.2",
-  "./icons/favicon-32.png?v=2026-12-13.2",
-  "./icons/favicon-16.png?v=2026-12-13.2"
+  "./icons/icon-192.png?v=2026-12-13.3",
+  "./icons/icon-512.png?v=2026-12-13.3",
+  "./icons/icon-maskable-192.png?v=2026-12-13.3",
+  "./icons/icon-maskable-512.png?v=2026-12-13.3",
+  "./icons/apple-touch-icon.png?v=2026-12-13.3",
+  "./icons/favicon-32.png?v=2026-12-13.3",
+  "./icons/favicon-16.png?v=2026-12-13.3"
 ];
 
 self.addEventListener("install", function (event) {
@@ -147,6 +149,18 @@ self.addEventListener("fetch", function (event) {
     /* index.json and reading.json are precached in the shell; lesson data is
        cached here as it is used. Check both, so the app also starts offline. */
     event.respondWith(networkFirst(request, [DATA_CACHE, SHELL_CACHE]));
+    return;
+  }
+
+  if (/\.mp3$/i.test(url.pathname)) {
+    /* Recorded Reading audio: fetched on demand and cached after the first
+       play, so it works offline. Range requests (seeking and streaming)
+       bypass the cache: a 206 partial response must never be stored. */
+    if (request.headers.has("range")) {
+      event.respondWith(fetch(request).catch(function () { return offlineResponse(); }));
+      return;
+    }
+    event.respondWith(networkFirst(request, [AUDIO_CACHE]));
     return;
   }
 

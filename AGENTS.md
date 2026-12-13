@@ -58,6 +58,7 @@ english-upgrade/
   js/app.js                  One generic engine: rendering, quizzes, speech
   js/data/index.json         Index of lessons/topics, roadmap, stats helpers
   js/data/reading.json       7 Reading lessons + speaking toolkit + challenges
+  js/data/audio/             Recorded Reading audio: one passage + one dialogue MP3 per lesson
   js/data/grammar/           One file per Grammar topic (topic-01 …)
   js/data/writing/           One file per Writing lesson (lesson-01 … lesson-12)
   scripts/validate.py        Schema, counts, Arabic and PWA checks (stdlib only)
@@ -70,7 +71,11 @@ english-upgrade/
   stats, section headings, empty pickers and empty lesson containers. It holds
   no lesson content.
 - `js/app.js` holds no lesson content and no per-lesson code. It renders every
-  tab from the JSON files and wires the quiz and listen behaviour.
+  tab from the JSON files and wires the quiz and listen behaviour. A listen
+  button plays the lesson's recorded MP3 when the data wires one
+  (`audioPassage`/`audioDialogue`); otherwise it uses device speech synthesis
+  with an en-GB preference. Pressing the playing button again stops playback,
+  and starting any sound stops the previous one.
 - The Reading tab loads `reading.json` once and shows one lesson at a time.
   Writing loads `writing/lesson-XX.json` only when that lesson is selected.
   Grammar loads `grammar/topic-XX.json` only when that topic is selected.
@@ -144,6 +149,11 @@ A Reading lesson object has:
   `cls` is `av-a` or `av-b`
 - `quiz` (array of 4 question objects)
 - `speakPrompt`
+- `audioPassage`, `audioDialogue` (optional): relative paths to the lesson's
+  recorded MP3s (for example `js/data/audio/meet-passage.mp3`). When present,
+  the passage Listen button and the dialogue Play-all button play the recording;
+  when absent, they fall back to speech synthesis. Every other listen button
+  (words, phrases, dialogue lines, toolkit) always uses speech synthesis.
 
 `speakingToolkit` items: `{ "title", "description", "prompt", "speech" }`.
 `challenges` items: `{ "title", "intro", "days": [ { "label", "text" } ] }`.
@@ -224,6 +234,8 @@ It must print `PASS` and exit with code 0. It checks required fields, the
 Reading/Writing counts and every Grammar topic's counts (topics 1–4: 8 steps
 and 10 questions each; 153, 151, 115 and 135 example units), every quiz's single correct
 answer, and that Writing and Grammar contain no Arabic character. It also checks
+that every wired Reading recording (`audioPassage`/`audioDialogue`) exists and
+is a valid non-empty MP3. It also checks
 the PWA files: the manifest fields, every icon's existence and pixel size, the
 service worker's precache list and the service worker registration in
 `js/app.js`. Icon URLs in the manifest, in `index.html` and in the service
@@ -250,7 +262,8 @@ query to check the file and requires the query on every icon URL. Publishing is 
   the artwork stays an unedited proportional downscale of `icon.png`.
 - Offline: the app opens, the three tabs and their pickers work, all seven
   Reading lessons work, and every Writing/Grammar lesson opened before is
-  available. A lesson never opened offline shows the existing load error.
+  available. Recorded Reading audio is cached the first time it is played and
+  then works offline. A lesson never opened offline shows the existing load error.
 - The generated icons come from `icon.png`: `icon-192.png`,
   `icon-512.png`, `icon-maskable-192.png`, `icon-maskable-512.png`,
   `apple-touch-icon.png` (180×180), `favicon-32.png` and `favicon-16.png`.
