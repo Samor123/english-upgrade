@@ -38,7 +38,8 @@
 - Professionalization track added (2026-12-13) at Albert's order, hostile-reviewed by two independent agents (both returned FAIL on the first draft — 8 blockers + 13 should-fixes on Stages 13–14; 15 blockers + 12 should-fixes on Stages 15–16 — every one fixed directly, plus one reviewer factual correction from my own final verification: git blobs store LF, CRLF lives only in the working tree via autocrlf) and final-reviewed before approval: Stages 13–16 below — CI signal, VERSION single-source, modular engine, data + audio integrity, list-to-detail navigation
 (Stage 17, queued below — APPROVED 2026-12-13 after hostile review (FAIL on the draft: 15 + 12 blockers, every one fixed directly) plus final review with character-level checks, per Albert's condition). Each stage executes alone in its own run on Albert's trigger phrase; no stage starts until ordered.
 - Branch protection ordered (2026-12-13): Albert requires CI green — no red main, permission granted (resolves the AGENTS.md §6 reservation for this purpose). Stage 13 spec now includes the branch-protection step; AGENTS.md documents the rule.
-- Next: Stage 13 — CI signal and branch protection. Execute only this stage, then update this plan and STOP.
+- Stage 13 done (2026-12-13): CI signal and branch protection — new `validate` workflow runs on push/PR to `main` (Python 3.15 + Node 26, PASS + two `node --check`), first green run watched, branch protection requiring `validate` applied and verified. Code commit `3447152`; live at https://samor123.github.io/english-upgrade/.
+- Next: Stage 14 — VERSION single-source (no more manual `?v=` drift). Execute only this stage, then update this plan and STOP.
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -1000,7 +1001,7 @@ order (list views + detail views with hash routes). After Stage 17, "Next"
 returns to none until Albert orders more (content additions follow the
 AGENTS.md contract: one JSON file + one index entry, then validate, publish, verify live).
 
-## Stage 13 — CI signal and branch protection
+## Stage 13 — CI signal and branch protection (done 2026-12-13)
 
 ### Why
 Quality today depends on a human remembering to run the checks. One forgotten
@@ -1094,6 +1095,15 @@ direct pushes — both mechanisms specified exactly below.)
   URL, the branch-protection GET output, the exact pinned refs + resolved
   SHAs + interpreter versions, the live link, and the exact handover list. Then mark Stage 13 done, set `Next:
   Stage 14`, commit the plan on its own, push, and STOP.
+
+### 13.5 Outcome (2026-12-13)
+- Code commit `3447152` (`34471523be705156922cef067d7f32be23d28549`, "Stage 13: CI signal (validate workflow on push and PR to main)") pushed to `main`; live at https://samor123.github.io/english-upgrade/.
+- New file `.github/workflows/validate.yml`: `on: push branches [main]` + `pull_request branches [main]` only; one job `validate` on `runs-on: ubuntu-24.04`; pinned refs `actions/checkout@v7`, `actions/setup-python@v7` (`python-version: "3.15"`), `actions/setup-node@v7` (`node-version: "26"`); exactly three run steps — `python scripts/validate.py`, `node --check js/app.js`, `node --check sw.js`. No build, no deploy, no secret, no third-party action. `AGENTS.md` (§2 scope fix + §5 CI/protection/failed-run docs) and `README.md` (Publish + new Continuous integration section) replaced; no lesson JSON, no engine, no content, no VERSION bump.
+- Pinned refs resolved at execution time (from the run log, confirmed via `gh api` tag refs): `actions/checkout@v7` → `3d3c42e5aac5ba805825da76410c181273ba90b1`; `actions/setup-python@v7` → `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`; `actions/setup-node@v7` → `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`. Interpreter versions from the run log: CPython `3.15.2` (`Successfully set up CPython (3.15.2)`), Node `v26.13.1` (`Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64`; `node: v26.13.1`). Runner `ubuntu-24.04` (runner version `2.338.2`).
+- CI run `49151705348` watched to green with `gh run watch --exit-status`: conclusion `success`, head SHA `34471523be705156922cef067d7f32be23d28549`. Run URL: https://github.com/Samor123/english-upgrade/actions/runs/49151705348.
+- Branch protection applied only after the green run via `gh api -X PUT repos/Samor123/english-upgrade/branches/main/protection` with exact input `{"required_status_checks":{"strict":true,"contexts":["validate"]},"enforce_admins":false,"required_pull_request_reviews":null,"restrictions":null}`. Verified via `gh api repos/Samor123/english-upgrade/branches/main/protection`: `required_status_checks.contexts` = `["validate"]`, `strict` = `true`, `enforce_admins.enabled` = `false`. The plan-commit push below passing through proves the direct-push flow intact; no PR-merge block is claimed (not testable without a real PR).
+- `python scripts/validate.py` prints PASS locally before pushing (Reading 7/64/42/28, Audio 7+7, Writing 12/70/120, Grammar 1–4: 8 steps + 10 questions each, 153/151/115/135); `node --check` clean on `js/app.js` and `sw.js`.
+- Live spot-check: `/` returns 200 with the Seven-lessons / Four-topics heroes; `/sw.js` still serves `VERSION "2026-12-13.4"` — site byte-identical by design.
 
 ## Stage 14 — VERSION single-source (no more manual `?v=` drift)
 
