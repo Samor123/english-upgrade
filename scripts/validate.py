@@ -60,6 +60,58 @@ READING_VOCAB = {
     "bounce": 16,
 }
 
+# Committed size budgets per data and audio file: (minBytes, maxBytes).
+# Same discipline as GRAMMAR_TOPICS / READING_VOCAB: each row was measured
+# from its own committed file at execution time and added here; the validator
+# fails when a file in scope has no row, so a bound is never invented.
+# Initial bounds rule (explicit policy): [floor(0.5 x measured),
+# ceil(2 x measured)]. Scope, exhaustively: every lesson/topic file,
+# speaking.json, index.json and all 14 MP3s. Engine, CSS, HTML and icons are
+# excluded (review-covered, not byte-budgeted). A lawful larger lesson
+# updates its own row in its own content commit with recount proof in that
+# stage's outcome; budgets never block lawful growth.
+SIZE_BUDGETS = {
+    "js/data/reading/lesson-01.json": (4076, 16304),
+    "js/data/reading/lesson-02.json": (4233, 16934),
+    "js/data/reading/lesson-03.json": (4132, 16528),
+    "js/data/reading/lesson-04.json": (5224, 20896),
+    "js/data/reading/lesson-05.json": (4874, 19498),
+    "js/data/reading/lesson-06.json": (5061, 20244),
+    "js/data/reading/lesson-07.json": (6905, 27620),
+    "js/data/reading/speaking.json": (2385, 9540),
+    "js/data/writing/lesson-01.json": (11377, 45510),
+    "js/data/writing/lesson-02.json": (18402, 73608),
+    "js/data/writing/lesson-03.json": (16351, 65406),
+    "js/data/writing/lesson-04.json": (18373, 73494),
+    "js/data/writing/lesson-05.json": (18373, 73492),
+    "js/data/writing/lesson-06.json": (18664, 74656),
+    "js/data/writing/lesson-07.json": (19795, 79180),
+    "js/data/writing/lesson-08.json": (20825, 83302),
+    "js/data/writing/lesson-09.json": (20925, 83700),
+    "js/data/writing/lesson-10.json": (21948, 87794),
+    "js/data/writing/lesson-11.json": (19481, 77924),
+    "js/data/writing/lesson-12.json": (20442, 81770),
+    "js/data/grammar/topic-01.json": (20707, 82830),
+    "js/data/grammar/topic-02.json": (24699, 98796),
+    "js/data/grammar/topic-03.json": (20732, 82930),
+    "js/data/grammar/topic-04.json": (22874, 91496),
+    "js/data/index.json": (7882, 31530),
+    "js/data/audio/bounce-dialogue.mp3": (422198, 1688794),
+    "js/data/audio/bounce-passage.mp3": (1785398, 7141594),
+    "js/data/audio/daily-dialogue.mp3": (202598, 810394),
+    "js/data/audio/daily-passage.mp3": (599558, 2398234),
+    "js/data/audio/health-dialogue.mp3": (341318, 1365274),
+    "js/data/audio/health-passage.mp3": (786278, 3145114),
+    "js/data/audio/interview-dialogue.mp3": (395318, 1581274),
+    "js/data/audio/interview-passage.mp3": (867878, 3471514),
+    "js/data/audio/meet-dialogue.mp3": (237398, 949594),
+    "js/data/audio/meet-passage.mp3": (564518, 2258074),
+    "js/data/audio/tech-dialogue.mp3": (373478, 1493914),
+    "js/data/audio/tech-passage.mp3": (819638, 3278554),
+    "js/data/audio/travel-dialogue.mp3": (269318, 1077274),
+    "js/data/audio/travel-passage.mp3": (621398, 2485594),
+}
+
 errors: list[str] = []
 grammar_topic_stats: list[tuple[int, int, int, int]] = []
 reading_audio: dict[str, int] = {"passage": 0, "dialogue": 0}
@@ -1001,6 +1053,131 @@ def main() -> int:
     uncovered = sorted(set(GRAMMAR_TOPICS) - grammar_numbers)
     if uncovered:
         fail(f"GRAMMAR_TOPICS lists topic(s) {uncovered} that are not in the index", "index grammar")
+
+    # ------------------------------------------------------------------
+    # Data + audio integrity (growth hygiene)
+    # ------------------------------------------------------------------
+    # Orphan detection, both directions with distinct messages: every
+    # lesson/topic file on disk must have exactly one index entry carrying
+    # that exact file value, and every index entry's file must resolve to an
+    # existing file. Audio: every MP3 under js/data/audio/ must be referenced
+    # by some lesson's audioPassage/audioDialogue, and every referenced MP3
+    # must exist. Dotfiles (any path part starting with ".") and non-audio
+    # helper files (anything not ending in .mp3, such as .DS_Store) are
+    # ignored by name and never fail the build. Stray guard: any *.json
+    # directly under js/data/reading/ other than lesson-*.json plus
+    # speaking.json fails; the old combined-file guard above is kept
+    # as its own explicit check. Audio integrity keeps the existing
+    # existence/non-empty/MP3-signature check and adds the per-file byte-size
+    # bounds from SIZE_BUDGETS; frame-walking duration estimation is
+    # deliberately rejected as too brittle for stdlib MPEG parsing of the
+    # ID3v2.4 + VBR headers this repo's real files carry.
+    reading_index_files = [
+        e.get("file") for e in reading_entries_early
+        if isinstance(e, dict) and isinstance(e.get("file"), str)
+    ]
+    writing_index_files = [
+        e.get("file") for e in writing_entries
+        if isinstance(e, dict) and isinstance(e.get("file"), str)
+    ]
+    grammar_index_files = [
+        e.get("file") for e in grammar_entries
+        if isinstance(e, dict) and isinstance(e.get("file"), str)
+    ]
+
+    def check_disk_against_index(pattern_dir: Path, pattern: str, index_files: list, label: str) -> None:
+        disk_rels = sorted(
+            p.relative_to(ROOT).as_posix()
+            for p in pattern_dir.glob(pattern)
+            if p.is_file()
+        )
+        index_set = set(index_files)
+        disk_set = set(disk_rels)
+        for rel in sorted(disk_set - index_set):
+            fail(f"orphan data file {rel} has no index entry", label)
+        for rel in sorted(index_set - disk_set):
+            if not (ROOT / rel).is_file():
+                fail(f"index entry points to missing file {rel}", label)
+        if len(index_files) != len(index_set):
+            seen_counts: dict[str, int] = {}
+            for rel in index_files:
+                seen_counts[rel] = seen_counts.get(rel, 0) + 1
+            for rel in sorted(seen_counts):
+                if seen_counts[rel] > 1:
+                    fail(f"index file {rel} has {seen_counts[rel]} entries, expected exactly one", label)
+
+    check_disk_against_index(DATA / "reading", "lesson-*.json", reading_index_files, "reading orphan")
+    check_disk_against_index(DATA / "writing", "lesson-*.json", writing_index_files, "writing orphan")
+    check_disk_against_index(DATA / "grammar", "topic-*.json", grammar_index_files, "grammar orphan")
+
+    referenced_audio: set[str] = set()
+    for lesson_obj in reading_lessons:
+        if not isinstance(lesson_obj, dict):
+            continue
+        for audio_key in ("audioPassage", "audioDialogue"):
+            audio_value = lesson_obj.get(audio_key)
+            if isinstance(audio_value, str) and audio_value.strip():
+                referenced_audio.add(audio_value.strip())
+
+    audio_dir = ROOT / "js" / "data" / "audio"
+    disk_audio: set[str] = set()
+    if audio_dir.is_dir():
+        for audio_path in sorted(audio_dir.rglob("*.mp3")):
+            try:
+                rel_parts = audio_path.relative_to(ROOT).parts
+            except ValueError:
+                continue
+            if any(part.startswith(".") for part in rel_parts):
+                continue
+            if not audio_path.is_file():
+                continue
+            disk_audio.add(audio_path.relative_to(ROOT).as_posix())
+    for rel in sorted(disk_audio - referenced_audio):
+        fail(f"unreferenced audio file {rel} has no lesson wiring", "audio orphan")
+    for rel in sorted(referenced_audio - disk_audio):
+        if not (ROOT / rel).is_file():
+            fail(f"referenced audio file {rel} is missing", "audio orphan")
+
+    reading_json_dir = DATA / "reading"
+    if reading_json_dir.is_dir():
+        for stray_path in sorted(reading_json_dir.glob("*.json")):
+            if not stray_path.is_file():
+                continue
+            stray_name = stray_path.name
+            if stray_name == "speaking.json":
+                continue
+            if stray_name.startswith("lesson-") and stray_name.endswith(".json"):
+                continue
+            stray_rel = stray_path.relative_to(ROOT).as_posix()
+            fail(f"stray file {stray_rel} is not a lesson file or speaking.json", "reading")
+
+    for budget_rel, (budget_lo, budget_hi) in SIZE_BUDGETS.items():
+        budget_target = ROOT / budget_rel
+        if not budget_target.is_file():
+            fail(f"budgeted file is missing: {budget_rel}", "budget")
+            continue
+        try:
+            budget_size = budget_target.stat().st_size
+        except OSError:
+            fail(f"cannot read file {budget_rel} for budget check", "budget")
+            continue
+        if not (budget_lo <= budget_size <= budget_hi):
+            fail(f"{budget_rel} size {budget_size} bytes is outside the committed budget [{budget_lo}, {budget_hi}]", "budget")
+
+    expected_budget_keys = (
+        set(reading_index_files)
+        | set(writing_index_files)
+        | set(grammar_index_files)
+        | {speaking_file, "js/data/index.json"}
+        | referenced_audio
+        | disk_audio
+    )
+    for scope_rel in sorted(expected_budget_keys):
+        if scope_rel not in SIZE_BUDGETS:
+            fail(f"no size budget recorded for {scope_rel}; add it to SIZE_BUDGETS", "budget")
+    for budget_rel in sorted(SIZE_BUDGETS):
+        if budget_rel not in expected_budget_keys:
+            fail(f"SIZE_BUDGETS lists {budget_rel} which is not a data or audio file", "budget")
 
     # ------------------------------------------------------------------
     # Index consistency
