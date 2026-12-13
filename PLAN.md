@@ -40,7 +40,8 @@
 - Branch protection ordered (2026-12-13): Albert requires CI green — no red main, permission granted (resolves the AGENTS.md §6 reservation for this purpose). Stage 13 spec now includes the branch-protection step; AGENTS.md documents the rule.
 - Stage 13 done (2026-12-13): CI signal and branch protection — new `validate` workflow runs on push/PR to `main` (Python 3.15 + Node 26, PASS + two `node --check`), first green run watched, branch protection requiring `validate` applied and verified. Code commit `3447152`; live at https://samor123.github.io/english-upgrade/.
 - Stage 14 done (2026-12-13): VERSION single-source — new `scripts/bump_version.py` computes the shell VERSION from the UTC date and rewrites every `?v=` in lockstep; the validator enforces every discovered `?v=` equals `var VERSION` with no hardcoded count; one shell bump `2026-12-13.4` → `2026-12-13.5` performed through the script. Code commit `8793cbe`; live at https://samor123.github.io/english-upgrade/.
-- Next: Stage 15 — Modular engine (same behaviour, maintainable code). Execute only this stage, then update this plan and STOP.
+- Stage 15 done (2026-12-13): modular engine — `js/app.js` split into 9 files (`js/core.js` … `js/init.js`, same behaviour); validator + workflow enforce the split; shell VERSION `2026-12-13.6`. Code commit `b3ac772`; live at https://samor123.github.io/english-upgrade/.
+- Next: Stage 16 — Data + audio integrity checks (growth hygiene). Execute only this stage, then update this plan and STOP.
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -1186,7 +1187,7 @@ mismatch ships silently and installed apps keep stale icons.
 - Local HTTP: `/`, `sw.js`, `manifest.webmanifest`, `index.html`, `index.json`, `speaking.json` 200; `sw.js` serves `2026-12-13.5`; sampled versioned icons 200 with expected bytes; all 7 `lesson-0N.json` files 200 with correct ids; CRLF/trailing-newline preserved with identical byte sizes.
 - CI run `49153072656` watched green (`validate data`, `check app.js`, `check sw.js` all pass). Run URL: https://github.com/Samor123/english-upgrade/actions/runs/49153072656. Pages deploy `49153071092` succeeded (deploy 5m22s); live (after deploy + propagation) serves `sw.js` `2026-12-13.5`, manifest four `.5` sources, page three `.5` links, `index.json` with 7 lessons + `speakingFile`.
 
-## Stage 15 — Modular engine (same behaviour, maintainable code)
+## Stage 15 — Modular engine (same behaviour, maintainable code) (done 2026-12-13)
 
 ### Why
 `js/app.js` is one ~700-line IIFE holding playback, quiz, three tabs and PWA
@@ -1270,6 +1271,16 @@ replacing `<script src="js/app.js" defer>` (`index.html` line 23):
 - Push, verify live (new `sw.js` VERSION, one lesson per tab, `js/app.js`
   404), then mark Stage 15 done, set `Next: Stage 16`, commit the plan on
   its own, push, and STOP.
+
+### 15.4 Outcome (2026-12-13)
+- Code commit `b3ac772` (`b3ac77248717f6518aefddbf180e6768fcbd3609`, "Stage 15: modular engine (same behaviour, maintainable code)") pushed to `main`; live at https://samor123.github.io/english-upgrade/.
+- Split exactly as specified: 9 `defer` scripts in order (`core, audio, quiz, reading, writing, grammar, tabs, pwa, init`) replacing `js/app.js` in `index.html`; `sw.js` precache lists the 9 engine files instead of `js/app.js`; `js/app.js` deleted in the same commit. Move was surgical only (outer IIFE removed, symbols moved to home files, cross-file refs via `EU.*`, every string/id/class/token-guard/error-path/listener/ordering identical). `js/pwa.js` is the only engine file containing `serviceWorker.register`. AGENTS.md + README.md minimally updated to name the 9 engine files and the new CI loop (required for truthfulness and the zero-reference check; no lesson content touched).
+- Shell VERSION bumped through the Stage-14 script only: `2026-12-13.5` → `2026-12-13.6`; all 14 discovered `?v=` equal the new VERSION (`bump_version --check` clean). JS stays unversioned by design.
+- Validator PASS (Reading 7/64/42/28, Audio 7+7, Writing 12/70/120, Grammar 1–4: 8 steps + 10 questions each, 153/151/115/135). `node --check` clean on all 9 engine files + `sw.js`. `git status` showed the deletion + 9 additions + shell/docs/workflow edits, nothing else. Zero-reference: `js/app.js` hits only plan history + the validator guard line. New guard bite proofs (worktree-style mutations with restore): `js/app.js` restored → FAIL; bare `var state` → FAIL; precache missing one engine → FAIL; stray `serviceWorker.register` → FAIL; each restored to PASS.
+- A/B smoke PASS (parent worktree vs new tree, identical checklist, identical results): all 7 reading lessons identical (bounce 16 words, audio MP3s, 4 questions), toolkit 8 + challenges 2, writing 02 + grammar 04 parse with valid 10/10 keys and §10.5 spot-checks (Q1 `once`, Q6 `once in a blue moon`, Q10 `once removed`), `pm` injection + `aria-pressed` + `PICKER_FOR_TAB`/`toPicker` + `data-audio`/`data-speak` + error path present in both engines, new tree 9×200 + `app.js` 404 vs old tree `app.js` 200, VERSIONs `.6` vs `.5`, page script lists as specified.
+- Local HTTP (new tree): all 9 engine files 200, `js/app.js` 404.
+- CI run `49155257029` watched green (`validate data`, `check engine JS` loop over all 9, `check sw.js`). Run URL: https://github.com/Samor123/english-upgrade/actions/runs/49155257029. Pages deploy `49155255897` first attempt failed transiently at the Deploy step (`syncing_files` → "Deployment failed, try again later", build 22s fine — infra, not code); rerun succeeded (deploy 5m57s).
+- Live (after rerun + propagation): `/sw.js` serves `2026-12-13.6` with the 9-engine precache; `/` serves heroes + floating button; `index.json` serves 7 reading + `speakingFile` + 4 grammar; `js/core.js`/`js/init.js` 200 with modular content; `js/app.js` 404; `lesson-07.json` (bounce, 16 words), `writing/lesson-02.json` and `grammar/topic-04.json` 200.
 
 ## Stage 16 — Data + audio integrity checks (growth hygiene)
 
