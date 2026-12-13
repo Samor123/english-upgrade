@@ -57,6 +57,7 @@ english-upgrade/
   sw.js                      Service worker: app-shell precache and offline cache
   icons/                     Generated app icons (192, 512, maskable, Apple, favicons)
   icon.png                   Master app artwork (source for icons/)
+  fonts/                     Self-hosted fonts: 14 WOFF2 + 3 OFL licences (Lexend, Manrope, Noto Sans Arabic)
   css/styles.css             All styling, moved verbatim from the original page
   js/core.js … js/init.js    Modular engine (9 files): rendering, quizzes, speech, progress
   js/data/index.json         Index of lessons/topics, roadmap, stats helpers
@@ -106,9 +107,11 @@ english-upgrade/
   no per-lesson edit. A lesson with no verified-count or budget row still fails.
 - `manifest.webmanifest`, `sw.js` and `icons/` make the app installable. The
   service worker precaches the shell (page, CSS, engine, index, speaking data,
-  manifest and icons) and caches lesson files as they are opened; it never
+  manifest, icons and the 14 self-hosted font files) and caches lesson files as they are opened; it never
   precaches every lesson. `icon.png` is the master artwork and `icons/` holds
-  the generated sizes; never edit the generated icons by hand.
+  the generated sizes; never edit the generated icons by hand. `fonts/` holds
+  the unedited WOFF2 downloads (Lexend, Manrope, Noto Sans Arabic) plus their
+  three OFL licences; there is no third-party runtime request.
 
 ## 9. Data schema (version 1)
 
@@ -268,7 +271,7 @@ the PWA files: the manifest fields, every icon's existence and pixel size, the
 service worker's precache list and the service worker registration in
 `js/pwa.js`. Icon URLs in the manifest, in `index.html` and in the service
 worker precache carry a cache-busting `?v=` query; the validator strips the
-query to check the file and requires the query on every icon URL. Single-source rule: `var VERSION` in `sw.js` is the source of truth; every discovered `?v=` value (PRECACHE list in `sw.js`, `src` values in the manifest, `href` values in `index.html`) must string-equal it, zero discovered is FAIL, and no count is hardcoded so a future icon is covered automatically. Growth hygiene: every `js/data/reading/lesson-*.json`, `js/data/grammar/topic-*.json` and `js/data/writing/lesson-*.json` file must have exactly one index entry carrying that exact `file` value and every index entry's `file` must resolve to an existing file (each direction fails with its own message); `speaking.json` must equal `speakingFile`; every `*.mp3` under `js/data/audio/` must be wired from some lesson's `audioPassage`/`audioDialogue` and every wired MP3 must exist (dotfiles and non-MP3 helpers such as `.DS_Store` are ignored by name and never fail the build); any other `*.json` directly under `js/data/reading/` fails while the old combined-file guard is kept as its own explicit check; sizes are bounded by the `SIZE_BUDGETS` table (`[floor(0.5 × measured), ceil(2 × measured)]` from the committed sizes, same verified-count discipline as `GRAMMAR_TOPICS`/`READING_VOCAB`, so a lawful larger lesson updates its own row with recount proof in its own content commit and budgets never block lawful growth); duration is deliberately not estimated because stdlib MPEG frame-walking is too brittle for this repo's ID3v2.4 + VBR headers, so the byte-size bounds are the check rather than a best-effort estimator. Publishing is forbidden if it fails. CI runs the same checks on every push and pull request to `main`; merges require the `validate` check green, and any red run forbids further publishing until green.
+query to check the file and requires the query on every icon URL. Single-source rule: `var VERSION` in `sw.js` is the source of truth; every discovered `?v=` value (PRECACHE list in `sw.js`, `src` values in the manifest, `href` values in `index.html`) must string-equal it, zero discovered is FAIL, and no count is hardcoded so a future icon is covered automatically. Growth hygiene: every `js/data/reading/lesson-*.json`, `js/data/grammar/topic-*.json` and `js/data/writing/lesson-*.json` file must have exactly one index entry carrying that exact `file` value and every index entry's `file` must resolve to an existing file (each direction fails with its own message); `speaking.json` must equal `speakingFile`; every `*.mp3` under `js/data/audio/` must be wired from some lesson's `audioPassage`/`audioDialogue` and every wired MP3 must exist (dotfiles and non-MP3 helpers such as `.DS_Store` are ignored by name and never fail the build); any other `*.json` directly under `js/data/reading/` fails while the old combined-file guard is kept as its own explicit check; sizes are bounded by the `SIZE_BUDGETS` table (`[floor(0.5 × measured), ceil(2 × measured)]` from the committed sizes, same verified-count discipline as `GRAMMAR_TOPICS`/`READING_VOCAB`, so a lawful larger lesson updates its own row with recount proof in its own content commit and budgets never block lawful growth); duration is deliberately not estimated because stdlib MPEG frame-walking is too brittle for this repo's ID3v2.4 + VBR headers, so the byte-size bounds are the check rather than a best-effort estimator. Font checks: every `@font-face` `src` in `css/styles.css` resolves to a file under `fonts/` and every `.woff2` is referenced (both directions); every referenced font is in the `sw.js` precache and every precached `fonts/` file exists; every font is a non-empty WOFF2 and the three OFL licences exist non-empty; the summed WOFF2 bytes stay within `FONTS_TOTAL_BUDGET`; no `?v=` in a font URL and no remote font URL, `@import`, `fonts.googleapis.com` or `fonts.gstatic.com` in `index.html`, `css/styles.css` or `sw.js`. Publishing is forbidden if it fails. CI runs the same checks on every push and pull request to `main`; merges require the `validate` check green, and any red run forbids further publishing until green.
 
 ## 11. Installable app (PWA)
 
@@ -279,10 +282,10 @@ query to check the file and requires the query on every icon URL. Single-source 
   It declares 192×192 and 512×512 `any` icons plus a 512×512 `maskable` icon.
   `index.html` links the manifest, the 180×180 Apple touch icon, the favicons,
   `theme-color` and the Apple standalone meta tags.
-- `sw.js` precaches the app shell and the speaking data; lesson data is
+- `sw.js` precaches the app shell, the speaking data and the local fonts; lesson data is
   network-first with a cache fallback and is cached as it is opened. Navigation
-  is network-first so a new deployment appears immediately. Google Fonts are
-  cached separately. The Stage 8 floating control is gone; the detail-only `#detailBackFloat` (with `#backToPicker` back bars) is current. `VERSION` in `sw.js` is the single source of truth and is bumped only through `python scripts/bump_version.py` whenever a shell file changes (never hand-edited): UTC date `YYYY-MM-DD` for the first bump of the day, `YYYY-MM-DD.N` one past the highest taken suffix when the current day lineage is taken; rerunning when the files already equal the computed VERSION writes nothing; `--check` verifies without writing. The bump rotates the version-named `AUDIO_CACHE`, so recorded audio (about 16.5 MB total) re-downloads on next play — accepted, not hidden.
+  is network-first so a new deployment appears immediately. Local fonts are
+  precached with the shell. The Stage 8 floating control is gone; the detail-only `#detailBackFloat` (with `#backToPicker` back bars) is current. `VERSION` in `sw.js` is the single source of truth and is bumped only through `python scripts/bump_version.py` whenever a shell file changes (never hand-edited): UTC date `YYYY-MM-DD` for the first bump of the day, `YYYY-MM-DD.N` one past the highest taken suffix when the current day lineage is taken; rerunning when the files already equal the computed VERSION writes nothing; `--check` verifies without writing. The bump rotates the version-named `AUDIO_CACHE`, so recorded audio (about 16.5 MB total) re-downloads on next play — accepted, not hidden.
 - Icon URLs carry a cache-busting `?v=VERSION` query in `manifest.webmanifest`,
   in the `index.html` icon links and in the `sw.js` precache list, so a new icon
   forces Android/Chrome to fetch it and rebuild the installed app icon instead

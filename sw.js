@@ -13,13 +13,12 @@
    ========================================================================== */
 "use strict";
 
-var VERSION = "2026-12-13.9";
+var VERSION = "2026-12-13.10";
 var PREFIX = "english-upgrade-";
 var SHELL_CACHE = PREFIX + "shell-" + VERSION;
 var DATA_CACHE = PREFIX + "data-" + VERSION;
 var AUDIO_CACHE = PREFIX + "audio-" + VERSION;
-var FONT_CACHE = PREFIX + "fonts-" + VERSION;
-var CURRENT_CACHES = [SHELL_CACHE, DATA_CACHE, AUDIO_CACHE, FONT_CACHE];
+var CURRENT_CACHES = [SHELL_CACHE, DATA_CACHE, AUDIO_CACHE];
 var INDEX_URL = new URL("index.html", self.location.href).href;
 
 var PRECACHE = [
@@ -38,13 +37,27 @@ var PRECACHE = [
   "./js/data/index.json",
   "./js/data/reading/speaking.json",
   "./manifest.webmanifest",
-  "./icons/icon-192.png?v=2026-12-13.9",
-  "./icons/icon-512.png?v=2026-12-13.9",
-  "./icons/icon-maskable-192.png?v=2026-12-13.9",
-  "./icons/icon-maskable-512.png?v=2026-12-13.9",
-  "./icons/apple-touch-icon.png?v=2026-12-13.9",
-  "./icons/favicon-32.png?v=2026-12-13.9",
-  "./icons/favicon-16.png?v=2026-12-13.9"
+  "./fonts/lexend-latin.woff2",
+  "./fonts/lexend-latin-ext.woff2",
+  "./fonts/lexend-vietnamese.woff2",
+  "./fonts/manrope-latin.woff2",
+  "./fonts/manrope-latin-ext.woff2",
+  "./fonts/manrope-cyrillic.woff2",
+  "./fonts/manrope-cyrillic-ext.woff2",
+  "./fonts/manrope-greek.woff2",
+  "./fonts/manrope-vietnamese.woff2",
+  "./fonts/notosansarabic-arabic.woff2",
+  "./fonts/notosansarabic-latin.woff2",
+  "./fonts/notosansarabic-latin-ext.woff2",
+  "./fonts/notosansarabic-math.woff2",
+  "./fonts/notosansarabic-symbols.woff2",
+  "./icons/icon-192.png?v=2026-12-13.10",
+  "./icons/icon-512.png?v=2026-12-13.10",
+  "./icons/icon-maskable-192.png?v=2026-12-13.10",
+  "./icons/icon-maskable-512.png?v=2026-12-13.10",
+  "./icons/apple-touch-icon.png?v=2026-12-13.10",
+  "./icons/favicon-32.png?v=2026-12-13.10",
+  "./icons/favicon-16.png?v=2026-12-13.10"
 ];
 
 self.addEventListener("install", function (event) {
@@ -113,11 +126,11 @@ function networkFirst(request, cacheNames, fallbackUrl) {
   });
 }
 
-function staleWhileRevalidate(request, cacheName, allowOpaque) {
+function staleWhileRevalidate(request, cacheName) {
   return caches.open(cacheName).then(function (cache) {
     return cache.match(request).then(function (cached) {
       var network = fetch(request).then(function (response) {
-        if (response && (response.ok || (allowOpaque && response.type === "opaque"))) {
+        if (response && response.ok) {
           var copy = response.clone();
           cache.put(request, copy).catch(function () { /* keep the cached copy */ });
         }
@@ -138,11 +151,6 @@ self.addEventListener("fetch", function (event) {
   try {
     url = new URL(request.url);
   } catch (err) {
-    return;
-  }
-
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    event.respondWith(staleWhileRevalidate(request, FONT_CACHE, true));
     return;
   }
 
@@ -172,5 +180,5 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  event.respondWith(staleWhileRevalidate(request, SHELL_CACHE, false));
+  event.respondWith(staleWhileRevalidate(request, SHELL_CACHE));
 });

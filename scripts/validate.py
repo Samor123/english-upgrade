@@ -126,6 +126,12 @@ SIZE_BUDGETS = {
     "js/data/audio/travel-passage.mp3": (621398, 2485594),
 }
 
+# Total byte budget for self-hosted fonts (WOFF2 sum): [floor(0.5 x measured),
+# ceil(2 x measured)]. Measured 2026-12-13: 413,776 bytes across 14 files,
+# so today's cap is [206888, 827552]. Later lawful font changes re-measure
+# in their own stage with recount proof.
+FONTS_TOTAL_BUDGET = (206888, 827552)
+
 errors: list[str] = []
 grammar_topic_stats: list[tuple[int, int, int, int]] = []
 reading_audio: dict[str, int] = {"passage": 0, "dialogue": 0}
@@ -503,6 +509,7 @@ def check_pwa() -> None:
             fail(f"bare top-level declaration of '{m.group(1)}' is forbidden in the modular engine (found in {rel})", "PWA")
 
     check_version_single_source()
+    check_fonts()
 
 
 def check_version_single_source() -> None:
@@ -560,6 +567,122 @@ def check_version_single_source() -> None:
     for location, value in found:
         if value != version:
             fail(f"{location} has ?v={value}, expected ?v={version}", "PWA version")
+
+
+def check_fonts() -> None:
+    """Self-hosted font checks (Stage 20).
+
+    - every @font-face src URL in css/styles.css resolves relative to that
+      file to a file under fonts/, and every .woff2 under fonts/ is
+      referenced by the CSS (both directions);
+    - every referenced font is in the sw.js PRECACHE, and every precached
+      fonts/ file exists;
+    - every font is non-empty and starts with wOF2; the three OFL licence
+      files exist and are non-empty;
+    - the summed WOFF2 bytes lie within FONTS_TOTAL_BUDGET;
+    - no ?v= in a font URL; no remote font URL or @import in
+      index.html/css/styles.css/sw.js; no fonts.googleapis.com or
+      fonts.gstatic.com anywhere in those three files.
+    """
+    try:
+        css_text = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+    except OSError:
+        fail("cannot read css/styles.css for font check", "fonts")
+        return
+    try:
+        sw_text = (ROOT / "sw.js").read_text(encoding="utf-8")
+    except OSError:
+        fail("cannot read sw.js for font check", "fonts")
+        return
+    try:
+        html_text = (ROOT / "index.html").read_text(encoding="utf-8")
+    except OSError:
+        fail("cannot read index.html for font check", "fonts")
+        return
+    for rel, text in (("css/styles.css", css_text), ("sw.js", sw_text), ("index.html", html_text)):
+        if "fonts.googleapis.com" in text or "fonts.gstatic.com" in text:
+            fail(f"{rel} must not reference Google Fonts", "fonts")
+        if "@import" in text:
+            fail(f"{rel} must not contain @import", "fonts")
+    if re.search(r"https?://", css_text) and "url(https://" in css_text.replace(" ", ""):
+        fail("css/styles.css must not contain a remote font URL", "fonts")
+    # @font-face src URLs: CSS-relative resolution (css/ + ../fonts/ -> fonts/).
+    src_urls = re.findall(r"url\(\s*[\"']?([^\"')]+)[\"']?\s*\)", css_text)
+    font_srcs = [u for u in src_urls if u.endswith(".woff2") or "fonts/" in u]
+    referenced: set[str] = set()
+    for url in font_srcs:
+        if "?v=" in url:
+            fail(f"font URL must not carry ?v=: {url}", "fonts")
+        if url.startswith("http://") or url.startswith("https://") or url.startswith("data:"):
+            fail(f"font URL must be local: {url}", "fonts")
+            continue
+        resolved = (ROOT / "css" / url.split("?", 1)[0]).resolve()
+        try:
+            rel = resolved.relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            fail(f"font URL escapes the repo: {url}", "fonts")
+            continue
+        if not rel.startswith("fonts/"):
+            fail(f"font URL must resolve under fonts/: {url} -> {rel}", "fonts")
+            continue
+        if not rel.endswith(".woff2"):
+            fail(f"font file must be .woff2: {url}", "fonts")
+            continue
+        referenced.add(rel)
+    disk_fonts = set(
+        p.relative_to(ROOT).as_posix()
+        for p in (ROOT / "fonts").rglob("*.woff2")
+        if p.is_file()
+    )
+    for rel in sorted(disk_fonts - referenced):
+        fail(f"unreferenced font file {rel} is not used by css/styles.css", "fonts")
+    for rel in sorted(referenced - disk_fonts):
+        fail(f"referenced font file {rel} is missing", "fonts")
+    # PRECACHE coverage both directions.
+    precache = re.search(r"var PRECACHE = \[(.*?)\];", sw_text, re.S)
+    precached_fonts: set[str] = set()
+    if precache is None:
+        fail("sw.js must declare its PRECACHE list", "fonts")
+    else:
+        for rel in re.findall(r'"\./([^"]*)"', precache.group(1)):
+            file_part = rel.split("?", 1)[0]
+            if file_part.startswith("fonts/"):
+                if "?v=" in rel:
+                    fail(f"font precache entry must not carry ?v=: {rel}", "fonts")
+                precached_fonts.add(file_part)
+                if not (ROOT / file_part).is_file():
+                    fail(f"precached font file is missing: {rel}", "fonts")
+        for rel in sorted(referenced - precached_fonts):
+            fail(f"referenced font {rel} is not in PRECACHE", "fonts")
+        for rel in sorted(precached_fonts - referenced - disk_fonts):
+            # A precached fonts/ file that is neither referenced nor on disk.
+            fail(f"precached font {rel} is not a referenced font file", "fonts")
+    # Signatures, licences and total budget.
+    total = 0
+    for rel in sorted(disk_fonts):
+        try:
+            data = (ROOT / rel).read_bytes()
+        except OSError:
+            fail(f"cannot read font file {rel}", "fonts")
+            continue
+        if not data:
+            fail(f"font file is empty: {rel}", "fonts")
+        elif data[:4] != b"wOF2":
+            fail(f"font file is not a valid WOFF2: {rel}", "fonts")
+        total += len(data)
+    for licence in ("fonts/Lexend-OFL.txt", "fonts/Manrope-OFL.txt", "fonts/NotoSansArabic-OFL.txt"):
+        path = ROOT / licence
+        if not path.is_file():
+            fail(f"missing licence file {licence}", "fonts")
+        else:
+            try:
+                if not path.read_bytes():
+                    fail(f"licence file is empty: {licence}", "fonts")
+            except OSError:
+                fail(f"cannot read licence file {licence}", "fonts")
+    lo, hi = FONTS_TOTAL_BUDGET
+    if not (lo <= total <= hi):
+        fail(f"fonts total {total} bytes is outside the budget [{lo}, {hi}]", "fonts")
 
 
 def check_hero(reading_entries, writing_entries, grammar_entries) -> None:

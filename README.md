@@ -3,7 +3,8 @@
 A static, installable English-learning app: Reading (B1 & B2), Writing
 (a phased course, twelve lessons today), and Grammar (the topics listed
 on the site, four today). Everything is plain HTML,
-CSS and JavaScript — no framework, no build step, no dependencies.
+CSS and JavaScript — no framework, no build step, no dependencies, no
+third-party runtime request (fonts are self-hosted).
 
 The content is data, not code. The page shell loads first; lesson content is
 fetched from JSON files only when a lesson is chosen. Writing and Grammar are
@@ -31,6 +32,7 @@ manifest.webmanifest    Web app manifest: name, icons, colours, standalone displ
 sw.js                   Service worker: app-shell precache and offline caching
 icons/                  App icons: 192, 512, maskable, Apple touch and favicons
 icon.png                Master artwork (source for icons/)
+fonts/                  Self-hosted fonts: 14 WOFF2 + 3 OFL licences (Lexend, Manrope, Noto Sans Arabic)
 css/styles.css          All styling
 js/core.js … js/init.js   Modular engine: rendering, quizzes, speech, progress
 js/data/index.json      Index of lessons, roadmap and tab footers
@@ -66,7 +68,7 @@ and no packaging step:
   address bar.
 
 After installation the app opens in its own window with the English Upgrade
-icon. The shell, the speaking data and the app icons are cached during
+icon. The shell, the speaking data, the self-hosted fonts and the app icons are cached during
 install, so the app starts offline; each Reading lesson is cached when first
 opened, like each Writing lesson and Grammar topic. The recorded Reading audio (one passage
 and one dialogue MP3 per lesson) is cached the first time it is played and
@@ -83,7 +85,7 @@ today's content totals (Reading 7 lessons / 64 words / 42 phrases / 28 questions
 Writing 12 lessons / 70 steps / 120 questions today; Grammar topics 1–4 today:
 8 steps and 10 questions each with 153 example units in topic 1, 151 in topic 2, 115 in topic 3, 135 in topic 4), the nine hero `data-stat` values and labels plus the three static Grammar figures, the rule that
 Writing and Grammar contain no Arabic characters, the wired Reading audio
-files (each must exist and be a valid non-empty MP3), and the PWA files: the
+files (each must exist and be a valid non-empty MP3), the self-hosted fonts (14 WOFF2 + 3 OFL licences for Lexend, Manrope and Noto Sans Arabic: every `@font-face` resolves under `fonts/` and back, every font is precached, valid WOFF2 and within the total-byte budget, with no remote URL), and the PWA files: the
 manifest fields, every icon's existence and pixel size (icon URLs carry a
 cache-busting `?v=` query that the check strips before reading the file, and every discovered `?v=` (manifest `src`, page `href`, `sw.js` precache) must string-equal `var VERSION` in `sw.js` with zero discovered a FAIL and no hardcoded count),
 the service-worker precache list and the service-worker registration in `js/pwa.js`.
