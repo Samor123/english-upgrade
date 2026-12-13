@@ -43,6 +43,7 @@
 - Stage 15 done (2026-12-13): modular engine — `js/app.js` split into 9 files (`js/core.js` … `js/init.js`, same behaviour); validator + workflow enforce the split; shell VERSION `2026-12-13.6`. Code commit `b3ac772`; live at https://samor123.github.io/english-upgrade/.
 - Stage 16 done (2026-12-13): data + audio integrity checks — orphan/missing guards both directions, stray-file guard, per-file size budgets from committed sizes, MP3 signature kept with no duration estimation; validator + AGENTS.md only, no content or shell change. Code commit `9d638d5`; live at https://samor123.github.io/english-upgrade/.
 - Stage 17 done (2026-12-13): list-to-detail navigation — single-column pickers, hash routes (`#/reading`, `#/writing`, `#/grammar` + details), back bar with card scroll-back, invalid-hash fallback to lists; shell VERSION `2026-12-13.7`. Code commit `c30083d`; live at https://samor123.github.io/english-upgrade/.
+- Stage 18 done (2026-12-13): writing single list — removed the duplicated flat picker, kept the phased roadmap (12 cards); shell VERSION `2026-12-13.8`. Code commit `5b10166`; live at https://samor123.github.io/english-upgrade/.
 - Next: none — future stages will be added when Albert asks (see "Future stages").
 
 ## Goal
@@ -1520,3 +1521,30 @@ this machine-checked, not just stated.)
 - Local smoke (in-app Chromium over the local server, zero console errors throughout): list routes render 7/12/4 cards vertically (every card `offsetTop` strictly increasing), lesson roots empty with no quiz/audio nodes; card click changes only the hash (pathname `/` unchanged, single navigation entry); detail probes read JSON at test time (reading bounce heading verbatim + quiz 4, writing 02 heading verbatim + quiz 10 with `<span class="pm">` injection intact, grammar 04 heading verbatim + quiz 10 with Q1 `once` / Q6 `once in a blue moon` / Q10 `once removed` answer keys); `document.activeElement` is the heading target with `tabindex="-1"`; titles update (`<entry title/heading> — English Upgrade`, lists restore `English Upgrade`); browser-back returns to the list with the opened card at viewport top (bounding rect top 0 bottom 160); direct loads `#/grammar/4`, `#/reading/bounce`, `#/writing/2`; every invalid-hash table row falls back to the correct list with the resolved hash written (`#/reading/nope`→`#/reading`, `#/writing/99`→`#/writing`, `#/writing/0`→`#/writing`, `#/writing/abc`→`#/writing`, `#/grammar/4extra`→`#/grammar`, `#/reading/`→`#/reading`, `#/foo`→`#/reading`, bare `#`→`#/reading`, empty→`#/reading`, `#/Reading/meet`→`#/reading`); audio play/stop toggles the label to `⏹ Stop` and back, and starting audio then navigating leaves no `.playing` node; `#toPicker` absent from the DOM on all views.
 - CI run `49159605049` watched green (`validate data`, `check engine JS`, `check sw.js`). Run URL: https://github.com/Samor123/english-upgrade/actions/runs/49159605049. Pages deploy `49159603940` first attempt failed transiently at the Deploy step (`Deployment failed, try again later`, build fine — infra, not code, same signature as Stage 15); rerun succeeded (deploy 6m29s).
 - Live (after rerun + propagation): `/sw.js` serves `2026-12-13.7`; `/` serves the lists; `#/reading` shows 7 cards with an empty lesson root; `#/reading/bounce` renders quiz 4 with the back bar; `#/grammar/4` and `#/writing/2` render quiz 10 each with correct titles; `#/reading/nope` falls back to `#/reading`.
+
+## Stage 18 — Writing single list (done 2026-12-13)
+
+Albert reported duplicated cards in the Writing section. Investigation (live DOM over the local server): the Writing list renders 12 roadmap cards plus 12 flat-picker cards with identical titles — 24 cards, each lesson twice. This duplication predates Stage 17 (the source page always carried both a phased roadmap and a flat picker; the source's own picker sub admits "the roadmap cards above do the same thing"); Stage 17's single-column layout only made it more visible. Counts were correct (12 + 12, no double-render bug), so this is a design wart, not a data bug. Albert delegated the professional choice ("choose what should be chosen — a professional app, not patchwork").
+
+Professional choice: keep the phased roadmap, remove the flat picker. The roadmap carries the same 12 lessons with fuller descriptions plus the pedagogical order (foundations first, professional last); the picker adds no information. One list of 12 grouped in three phases replaces two identical lists of 12.
+
+### 18.1 What changes (shell + engine only, no lesson content, no index, no validator change)
+- `index.html` (replacement): removed the picker heading, its sub and the `#writingPicker` container; the roadmap heading, sub and `#writingRoadmap` stay.
+- `js/writing.js` (replacement): removed `renderWritingPicker` and its export; `markWritingSelection` marks roadmap cards only.
+- `js/tabs.js` (replacement): `showWriting` renders the roadmap only; list hide/show covers `writingRoadmap` only; back-scroll targets the Nth roadmap card (DOM order across phases is lessons 1–12, so the existing index still applies).
+- `css/styles.css` (replacement): removed the dead `#writingPicker` from the scroll-margin rule.
+- `sw.js`, `manifest.webmanifest` (replacements): shell `VERSION` bumped `2026-12-13.7` → `2026-12-13.8` through the Stage-14 script; all 14 `?v=` equal the new `VERSION`. Precache list unchanged.
+- `AGENTS.md`, `README.md` (replacements): writing list documented as the phased roadmap; no route, count or audio change.
+- No data file, index entry, quiz key or audio wiring touched. No new files, no deleted files.
+
+### 18.2 Verification (mandatory)
+- `python scripts/validate.py` prints PASS with unchanged totals; `bump_version --check` clean; `node --check` clean on all 9 engine files + `sw.js`; `git status --porcelain` shows modifications only (8 `M` entries, no new files, no deletions).
+- Local smoke (in-app Chromium, zero console errors): writing list shows 12 roadmap cards vertically (strictly increasing `offsetTop`), `#writingPicker` is `null`, lesson root empty with no quiz nodes; roadmap card click opens `#/writing/2` with heading verbatim from JSON, quiz 10, back bar and hidden roadmap; browser-back returns to the list with the opened roadmap card at viewport top (rect 0–186); Reading (7 cards) and Grammar (`#/grammar/4`, quiz 10) regression clean.
+- Push, verify live the same (new `sw.js` VERSION, 12 roadmap cards, no picker container, one detail), then mark Stage 18 done, set `Next: none`, commit the plan on its own, push, and STOP.
+
+### 18.3 Outcome (2026-12-13)
+- Code commit `5b10166` ("Stage 18: writing single list (remove duplicated picker, keep phased roadmap)") pushed to `main`; live at https://samor123.github.io/english-upgrade/.
+- `python scripts/validate.py` prints PASS: Reading 7/64/42/28, Audio 7+7, Writing 12/70/120, Grammar 1–4: 8 steps + 10 questions each (153/151/115/135). `node --check` clean on all 9 engine files + `sw.js`. `git status --porcelain` showed 8 `M` entries only.
+- Local smoke passed as specified in §18.2 (12 roadmap cards single-column, picker container absent, detail heading/quiz/back correct, back-scroll rect 0–186, Reading/Grammar regression clean, zero console errors).
+- CI run `49161701205` watched green. Run URL: https://github.com/Samor123/english-upgrade/actions/runs/49161701205. Pages deploy `49161700440` succeeded first attempt (deploy 3m37s).
+- Live: `/sw.js` serves `2026-12-13.8`; `#/writing` shows 12 roadmap cards with no picker container and an empty lesson root; `#/writing/5` renders quiz 10 with the back bar and the correct title.
