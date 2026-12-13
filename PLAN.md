@@ -34,7 +34,7 @@
 - Stage 9 done (2026-12-13): Reading Lesson 7 (The Big Bounce) merged verbatim as the seventh lesson in `js/data/reading.json` (16 words, 6 phrases, 4 questions; SHA-256 verified), index entry added, hero/stats/docs updated, shell VERSION `2026-12-13.1`. Code commit `426ac9c`; live at https://samor123.github.io/english-upgrade/.
 - Stage 10 done (2026-12-13): Grammar Topic 4 (Once) is in the repo as `js/data/grammar/topic-04.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 135 example units, 10 questions). Code commit `882f35d`; live at https://samor123.github.io/english-upgrade/.
 - Stage 11 done (2026-12-13): Reading audio — Albert's 14 recorded MP3s (one passage + one dialogue per lesson) adopted as the Reading listen source with a play/stop toggle: audio-first with speech-synthesis fallback, on-demand offline caching, and a validator audio check. Code commit `4bbd82f`; live at https://samor123.github.io/english-upgrade/.
-- Next: none — future stages will be added when Albert asks (see "Future stages").
+- Next: Stage 12 — Split Reading into one file per lesson. Execute only this stage, then update this plan and STOP.
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -783,6 +783,193 @@ Albert's direct order (2026-12-13): he placed 14 recorded MP3 files in `js/data/
 - `node --check` on `js/app.js` and `sw.js`: clean, no output, exit 0.
 - Local HTTP: `/`, `reading.json`, `app.js`, `sw.js` return 200; `reading.json` parses with 7 lessons and 14/14 audio fields wired; both sampled MP3s serve 200 as `audio/mpeg`; `sw.js` serves `2026-12-13.3` with `AUDIO_CACHE` and the Range bypass.
 - Live (after one Pages propagation retry): `/` returns 200; `sw.js` serves `2026-12-13.3`; both sampled MP3s return 200 as audio; live `reading.json` serves 7 lessons with 14/14 audio fields wired.
+
+## Stage 12 — Split Reading into one file per lesson
+
+Albert's direct order (2026-12-13): all 7 Reading lessons living in one
+`js/data/reading.json` does not please him; Grammar and Writing each keep one
+file per topic/lesson in their own folder, and Reading must match. This stage
+is a pure restructure: **no lesson content, count, hero or footer changes by a
+single character** — only where the data lives and how it is loaded. The one
+behaviour change is the offline rule in §12.5, stated there plainly.
+
+### 12.1 Target structure
+
+- New folder `js/data/reading/` holding:
+  - `lesson-01.json` … `lesson-07.json` — one file per Reading lesson, in
+    index order (01 meet, 02 travel, 03 daily, 04 interview, 05 health,
+    06 tech, 07 bounce), mirroring `js/data/writing/lesson-01.json` naming.
+  - `speaking.json` — the speaking toolkit and the challenges (both live
+    here, despite the name; do not split or rename it), which are not lessons
+    and belong to no single lesson.
+- `js/data/reading.json` is deleted in the same commit. Nothing may reference
+  it afterwards (engine, index, service worker, validator, AGENTS.md,
+  README.md — historical mentions inside this plan's completed-stage sections
+  stay untouched, and the validator's new guard in §12.6 is the one allowed
+  remaining mention).
+
+### 12.2 Data files — verbatim move
+
+- Before touching anything, keep a copy of the current `js/data/reading.json`
+  in the working folder **outside** the `english-upgrade` subfolder (so it is
+  never committed) as the equality reference.
+- Each `lesson-0N.json` is `{ "schemaVersion": 1, … }` followed by that
+  lesson's object **verbatim**: every key, in the same order, with the same
+  value, including `audioPassage`/`audioDialogue`. The only addition is the
+  leading `schemaVersion` (AGENTS.md §9: every data file carries it).
+- `speaking.json` is `{ "schemaVersion": 1, "speakingToolkit": […],
+  "challenges": […] }` with both arrays verbatim.
+- JSON formatting matches the existing data files: indent 2, Arabic unescaped
+  (never `\uXXXX`), exactly one trailing newline.
+- **Equality proof (mandatory, before commit; the proof script itself is not
+  committed):** compare recursively — key lists equal **in order** at every
+  level (plain dict equality ignores key order and is not enough), values
+  deep-equal — for each lesson file minus `schemaVersion` against the
+  reference copy's `lessons[N-1]`, and for `speaking.json` minus
+  `schemaVersion` against the reference `speakingToolkit`/`challenges`.
+  Additionally assert on the raw bytes of each new file: no `\u` escape
+  sequences, indent 2, exactly one trailing newline. Any difference is a
+  STOP: fix the move, never edit content to match.
+
+### 12.3 Index (`js/data/index.json`)
+
+- `reading` loses its tab-level `file` and gains
+  `"speakingFile": "js/data/reading/speaking.json"` **in the same first key
+  position**, so it becomes `{ "speakingFile", "lessons": [ … ] }` — like
+  Grammar, there is no tab-level lesson file; each entry carries its own.
+- Each of the 7 lesson entries keeps every field unchanged except `file`,
+  which becomes `js/data/reading/lesson-0N.json` for its order N.
+- No other index change: tabs, footers, writing, grammar untouched.
+
+### 12.4 Engine (`js/app.js`)
+
+- State: `state.reading` is replaced by `state.speaking` (the `speaking.json`
+  object, `null` until loaded) and `state.readingLessons` (object keyed by
+  index position, like `state.writing`); add `readingToken: 0` to state,
+  beside `writingToken`/`grammarToken`. `renderSpeakGrid`/`renderChallenges`
+  read `state.speaking` with the same null guard they have today.
+- `selectReadingLesson(idx, scroll)` becomes async, mirroring
+  `selectWritingLesson`: `stopPlayback()` and the picker's `aria-pressed`
+  update happen immediately on click (preserving today's Reading behaviour);
+  the lesson is fetched through the existing `getJSON` cache from the index
+  entry's own `file` and stored in `state.readingLessons[idx]`; a
+  `readingToken` race guard ensures a slow fetch never overwrites a newer
+  selection — including on failure: in the catch, `if (token !==
+  state.readingToken) return;` **before** `showError(err, "reading")`.
+  Scroll only `if (scroll && state.tab === "reading")`.
+- `showReading` loads `index.reading.speakingFile` once (cached) into
+  `state.speaking`, renders the picker, toolkit and challenges, then
+  `await selectReadingLesson(0, false)`. Sequential loading (speaking file,
+  then lesson 1) is accepted; if the speaking fetch fails, the existing
+  all-or-nothing error shows, exactly as today's combined load behaves.
+- No rendering change: same HTML, same classes, same quiz/listen wiring; the
+  Stage 11 audio controller, listen buttons and fallbacks are untouched.
+  `node --check js/app.js` clean.
+
+### 12.5 Service worker (`sw.js`)
+
+- PRECACHE: replace `./js/data/reading.json` with
+  `./js/data/reading/speaking.json`. Lesson files are **not** precached —
+  like Writing/Grammar lessons they are cached as opened (AGENTS.md: the
+  service worker never precaches every lesson). Stated plainly: after a
+  fresh install, an unopened Reading lesson needs one online open before it
+  works offline, exactly as Grammar/Writing lessons do today.
+- Bump `VERSION` by the execution-date rule (today's date; if a version with
+  today's date already exists, increment its suffix), and update all 14 icon
+  `?v=` URLs (7 in `sw.js` precache, 4 in `manifest.webmanifest`, 3 in
+  `index.html`) to match. `node --check sw.js` clean.
+- Known consequences, not bugs: the version-named `AUDIO_CACHE` is replaced,
+  so recorded audio re-downloads on next play (Stage 11 behaviour, triggered
+  again here); and during the update itself an old cached shell meeting the
+  new `index.json` may error once until the new service worker activates —
+  network-first navigation plus `skipWaiting` keeps this brief.
+
+### 12.6 Validator (`scripts/validate.py`)
+
+- Remove the tab-level `reading.file` requirement and its
+  `js/data/reading.json` fallback; instead require `reading.speakingFile` to
+  equal `js/data/reading/speaking.json` exactly.
+- Load the 7 lessons **in index order**, each from its entry's `file`, with
+  `schemaVersion` 1 required in every lesson file and in `speaking.json`;
+  toolkit/challenges load from `speakingFile`. Every existing check and total
+  is unchanged: Reading 7 lessons / 64 words / 42 phrases / 28 questions,
+  per-lesson vocab counts, audio check (7 passage + 7 dialogue), speaking
+  toolkit 8, challenges 2.
+- Index consistency: each entry's `file` must equal
+  `js/data/reading/lesson-0{order}.json` exactly (this also makes duplicate
+  or orphaned lesson files impossible; no extra mechanism needed).
+- The PWA precache requirement list replaces `js/data/reading.json` with
+  `js/data/reading/speaking.json`.
+- New guard: fail if `js/data/reading.json` still exists, so the old combined
+  file can never creep back.
+- `python scripts/validate.py` prints PASS and exits 0.
+
+### 12.7 Documentation
+
+- `AGENTS.md`: structure tree (replace the `reading.json` line with
+  `js/data/reading/           One file per Reading lesson (lesson-01 … lesson-07) plus speaking.json`,
+  aligned like the grammar/writing lines), the loading paragraph (Reading
+  loads each lesson's own file when selected, like Writing/Grammar;
+  `speaking.json` loads with the tab), the adding-a-lesson rule (new Reading
+  lesson = one JSON file in `js/data/reading/` plus one index entry), the
+  precache sentence (shell = page, CSS, engine, index, speaking data,
+  manifest, icons), §9.2 heading and opening (one file per lesson in
+  `js/data/reading/`; `speaking.json` holds toolkit + challenges; the
+  lesson-object field list gains `schemaVersion` as first key, and
+  `speaking.json`'s three keys are named), §9.5 `reading` shape
+  (`{ "speakingFile", "lessons": [ … ] }`, no tab-level file), §11 bullet 3
+  (`sw.js` precaches the app shell and the speaking data — not "the Reading
+  data"), and the §11 Offline bullet (shell, pickers, speaking cards and
+  challenges work offline; each Reading lesson works offline after its first
+  online open, like Writing/Grammar — not "all seven Reading lessons work").
+- `README.md`: the structure line (mirroring its own tree alignment and the
+  grammar/writing lines' style, e.g.
+  `js/data/reading/       lesson-01.json … lesson-07.json + speaking.json`),
+  the adding-a-lesson sentence, and the offline paragraph ("The shell, all
+  seven Reading lessons and the app icons are cached during install" becomes:
+  shell, speaking data and icons cached during install; each Reading lesson
+  cached when first opened, like Writing/Grammar).
+
+### 12.8 Verification and publish
+
+- Expected file list — new: `js/data/reading/lesson-01.json` …
+  `lesson-07.json`, `js/data/reading/speaking.json`; deleted:
+  `js/data/reading.json`; replacements: `js/app.js`, `js/data/index.json`,
+  `sw.js`, `manifest.webmanifest`, `index.html`, `scripts/validate.py`,
+  `AGENTS.md`, `README.md`. `git status` must show the deletion staged before
+  committing — additions committed while `reading.json` survives is the
+  classic way this stage half-lands.
+- Equality proof (§12.2) passes for all 7 lessons and `speaking.json`.
+- Validator PASS with unchanged totals; `node --check` clean on `js/app.js`
+  and `sw.js`. Count all 14 icon `?v=` URLs and confirm each equals the new
+  VERSION (the validator checks presence only, not the value).
+- Zero-reference check: grep the repo for `reading.json` — zero hits outside
+  `js/data/reading/` paths, this plan's historical sections, and the
+  validator's one guard line.
+- Local HTTP, lesson by lesson: all 7 Reading lessons open from their own
+  files (passage, vocab, phrases, dialogue, quiz, audio buttons wired),
+  toolkit (8 cards) and challenges (2) render, picker order/badges unchanged;
+  Writing and Grammar spot-checked for regression; no console errors.
+- Offline check (AGENTS.md §11): open one Reading lesson online, stop the
+  server, reload — shell, picker, speaking cards, challenges and the opened
+  lesson work; an unopened lesson shows the existing load error.
+- Commit message: `Stage 12: split Reading into one file per lesson`.
+  Push to `main`, then verify live (allow for Pages propagation delay and
+  retry before reporting failure): `/` 200; `sw.js` serves the new VERSION;
+  all 7 `js/data/reading/lesson-0N.json` files and
+  `js/data/reading/speaking.json` serve 200; `js/data/reading.json` returns
+  404; live `index.json` carries the 7 new file paths and `speakingFile`;
+  live `index.html` and `manifest.webmanifest` carry the new `?v=`.
+- Then update this plan as every completed stage does: rename the heading to
+  `## Stage 12 — Split Reading into one file per lesson (done DATE)`, add a
+  `### 12.9 Outcome (DATE)` subsection at the end of the Stage 12 section
+  recording the code commit SHA, the equality-proof result, the verification
+  results and the live link, and in Current status replace the
+  `Next: Stage 12` pointer with a Stage 12 done line (date, what changed,
+  code SHA, live link) followed by `Next: none — future stages will be added
+  when Albert asks (see "Future stages").` Commit the plan on its own
+  (message like `Update PLAN.md: mark Stage 12 done`), push, and STOP.
+  Report in Arabic with the handover list and both SHAs.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
