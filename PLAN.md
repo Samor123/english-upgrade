@@ -36,7 +36,8 @@
 - Stage 11 done (2026-12-13): Reading audio — Albert's 14 recorded MP3s (one passage + one dialogue per lesson) adopted as the Reading listen source with a play/stop toggle: audio-first with speech-synthesis fallback, on-demand offline caching, and a validator audio check. Code commit `4bbd82f`; live at https://samor123.github.io/english-upgrade/.
 - Stage 12 done (2026-12-13): Reading split into one file per lesson (`js/data/reading/lesson-01.json` … `lesson-07.json` plus `speaking.json`); `js/data/reading.json` deleted; engine, validator, docs and VERSION updated. Code commit `d697faa`; live at https://samor123.github.io/english-upgrade/.
 - Professionalization track added (2026-12-13) at Albert's order, hostile-reviewed by two independent agents (both returned FAIL on the first draft — 8 blockers + 13 should-fixes on Stages 13–14; 15 blockers + 12 should-fixes on Stages 15–16 — every one fixed directly, plus one reviewer factual correction from my own final verification: git blobs store LF, CRLF lives only in the working tree via autocrlf) and final-reviewed before approval: Stages 13–16 below — CI signal, VERSION single-source, modular engine, data + audio integrity. Each stage executes alone in its own run on Albert's trigger phrase; no stage starts until ordered.
-- Next: Stage 13 — CI signal (automatic checks on every push). Execute only this stage, then update this plan and STOP.
+- Branch protection ordered (2026-12-13): Albert requires CI green — no red main, permission granted (resolves the AGENTS.md §6 reservation for this purpose). Stage 13 spec now includes the branch-protection step; AGENTS.md documents the rule.
+- Next: Stage 13 — CI signal and branch protection. Execute only this stage, then update this plan and STOP.
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -996,16 +997,20 @@ stage; where unstated, stages are independent. After Stage 16, "Next" returns
 to none until Albert orders more (content additions follow the AGENTS.md
 contract: one JSON file + one index entry, then validate, publish, verify live).
 
-## Stage 13 — CI signal (automatic checks on every push)
+## Stage 13 — CI signal and branch protection
 
 ### Why
 Quality today depends on a human remembering to run the checks. One forgotten
 run = a broken site published live. A CI workflow runs the checks
 automatically on every push to `main` and records green/red publicly; the
-plan contract then forbids publishing on red. (Deliberately "signal", not
-"gate": this stage orders no branch protection or ruleset — repo/hosting
-decisions need Albert per AGENTS.md §6 — so enforcement is executor
-discipline plus the plan's mandatory verification, stated honestly here.)
+plan contract then forbids publishing on red. (Albert's order,
+2026-12-13: the check must be green — permission granted for branch
+protection, resolving the AGENTS.md reservation for this purpose.
+Deliberately "signal", not
+"gate": this stage orders branch protection (specified in the new
+fourth step below) — repo/hosting
+decisions need Albert per AGENTS.md §6 — so merges require green while the plan's mandatory watch-green gates
+direct pushes — both mechanisms specified exactly below.)
 
 ### 13.1 What changes
 - New `.github/workflows/validate.yml` (repo config, not site code), exact
@@ -1020,9 +1025,9 @@ discipline plus the plan's mandatory verification, stated honestly here.)
     `python-version`: current 3.x stable at execution time (floor 3.9 —
     `validate.py` uses `set[str]` annotations); `node-version`: current active
     LTS at execution time (floor 20).
-  - Steps, exactly three: (1) `python scripts/validate.py` (must print PASS,
-    exit 0); (2) `node --check js/app.js`; (3) `node --check sw.js`. NOTHING
-    else — in particular no separate "JSON-parse pass" (`validate.py`'s
+  - Steps, exactly three for CI: (1) `python scripts/validate.py` (must
+    print PASS, exit 0); (2) `node --check js/app.js`; (3) `node --check
+    sw.js`. NOTHING else in the workflow — in particular no separate "JSON-parse pass" (`validate.py`'s
     `load()` already parses every data file and FAILs on bad JSON, so a
     second loop would be redundant-or-vapor) and no inline `?v=`-equality
     step (the validator checks presence today; Stage 14 upgrades the
@@ -1032,11 +1037,28 @@ discipline plus the plan's mandatory verification, stated honestly here.)
   - No build, no deploy, no secret, no third-party action. `.github/` ships
     as inert static content with the site and has no runtime effect (stated
     so no future executor "cleans it up").
+  - Branch protection (repo config, applied only AFTER the workflow's first
+    green run on `main` — never before, so the required context exists):
+    classic branch protection on `main` requiring the `validate` context,
+    applied with `gh api` (if `gh` is unauthenticated at execution time,
+    STOP and report instead of asking for credentials — same rule as §1.7).
+    Write `protection.json` first (exact bytes):
+    `{"required_status_checks":{"strict":true,"contexts":["validate"]},"enforce_admins":false,"required_pull_request_reviews":null,"restrictions":null}`
+    then `gh api -X PUT repos/Samor123/english-upgrade/branches/main/protection --input protection.json`.
+    Rationale, stated so no future executor "fixes" it:
+    `enforce_admins:false` keeps the agent's direct-push-to-`main` flow
+    working (the executor's own pushes are the proof); PR merges from anyone
+    require green `validate`. `strict:true` keeps PRs up to date before
+    merging. This gates merges; direct pushes stay gated by the plan's
+    mandatory watch-green (§13.3) — both halves documented, neither
+    oversold.
 - `README.md` + `AGENTS.md` (replacements): document that CI *runs* on every
-  push/PR to `main` (never "protected by CI"), how to read a failed run, and
-  the contract rule (red run = publishing forbidden until green). The same
-  edit fixes the legacy AGENTS.md §2 wording ("this folder and its
-  `english-upgrade` subfolder") to state the repo root IS the working folder.
+  push/PR to `main`, that PR merges require green `validate` (branch
+  protection), that direct pushes stay admin/agent-only with mandatory
+  watch-green, how to read a failed run, and the contract rule (red run =
+  publishing forbidden until green). The same edit fixes the legacy
+  AGENTS.md §2 wording ("this folder and its `english-upgrade` subfolder")
+  to state the repo root IS the working folder.
 - No lesson JSON, no engine, no content, no VERSION bump (a workflow file is
   not a shell file; `sw.js` precache untouched).
 
@@ -1052,6 +1074,13 @@ discipline plus the plan's mandatory verification, stated honestly here.)
   to green with `gh run watch <run-id> --exit-status` (timeout ~10 minutes,
   same retry discipline as the Pages checks); the run must conclude
   `success`. Record the run URL in the outcome.
+- Only then, apply the branch protection (§13.1) and verify with `gh api
+  repos/Samor123/english-upgrade/branches/main/protection`: the returned
+  `required_status_checks.contexts` must equal `["validate"]`. Record the
+  output in the outcome. The stage's own subsequent pushes (plan commit)
+  going through prove the direct-push flow intact; a PR-merge block is NOT
+  testable without a real PR and is therefore NOT claimed — the GET output
+  plus the green run are the proof.
 - Live spot-check: `/` returns 200 and `sw.js` still serves the previous
   VERSION (site byte-identical by design).
 - Then mark Stage 13 done, set `Next: Stage 14`, commit the plan on its own,
@@ -1059,8 +1088,8 @@ discipline plus the plan's mandatory verification, stated honestly here.)
 
 ### 13.4 Report
 - Report in Arabic with both SHAs (code commit and plan commit), the CI run
-  URL, the exact pinned refs + resolved SHAs + interpreter versions, the live
-  link, and the exact handover list. Then mark Stage 13 done, set `Next:
+  URL, the branch-protection GET output, the exact pinned refs + resolved
+  SHAs + interpreter versions, the live link, and the exact handover list. Then mark Stage 13 done, set `Next:
   Stage 14`, commit the plan on its own, push, and STOP.
 
 ## Stage 14 — VERSION single-source (no more manual `?v=` drift)
