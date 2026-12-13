@@ -34,7 +34,8 @@
 - Stage 9 done (2026-12-13): Reading Lesson 7 (The Big Bounce) merged verbatim as the seventh lesson in `js/data/reading.json` (16 words, 6 phrases, 4 questions; SHA-256 verified), index entry added, hero/stats/docs updated, shell VERSION `2026-12-13.1`. Code commit `426ac9c`; live at https://samor123.github.io/english-upgrade/.
 - Stage 10 done (2026-12-13): Grammar Topic 4 (Once) is in the repo as `js/data/grammar/topic-04.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 135 example units, 10 questions). Code commit `882f35d`; live at https://samor123.github.io/english-upgrade/.
 - Stage 11 done (2026-12-13): Reading audio — Albert's 14 recorded MP3s (one passage + one dialogue per lesson) adopted as the Reading listen source with a play/stop toggle: audio-first with speech-synthesis fallback, on-demand offline caching, and a validator audio check. Code commit `4bbd82f`; live at https://samor123.github.io/english-upgrade/.
-- Next: Stage 12 — Split Reading into one file per lesson. Execute only this stage, then update this plan and STOP.
+- Stage 12 done (2026-12-13): Reading split into one file per lesson (`js/data/reading/lesson-01.json` … `lesson-07.json` plus `speaking.json`); `js/data/reading.json` deleted; engine, validator, docs and VERSION updated. Code commit `d697faa`; live at https://samor123.github.io/english-upgrade/.
+- Next: none — future stages will be added when Albert asks (see "Future stages").
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -784,7 +785,7 @@ Albert's direct order (2026-12-13): he placed 14 recorded MP3 files in `js/data/
 - Local HTTP: `/`, `reading.json`, `app.js`, `sw.js` return 200; `reading.json` parses with 7 lessons and 14/14 audio fields wired; both sampled MP3s serve 200 as `audio/mpeg`; `sw.js` serves `2026-12-13.3` with `AUDIO_CACHE` and the Range bypass.
 - Live (after one Pages propagation retry): `/` returns 200; `sw.js` serves `2026-12-13.3`; both sampled MP3s return 200 as audio; live `reading.json` serves 7 lessons with 14/14 audio fields wired.
 
-## Stage 12 — Split Reading into one file per lesson
+## Stage 12 — Split Reading into one file per lesson (done 2026-12-13)
 
 Albert's direct order (2026-12-13): all 7 Reading lessons living in one
 `js/data/reading.json` does not please him; Grammar and Writing each keep one
@@ -970,6 +971,15 @@ behaviour change is the offline rule in §12.5, stated there plainly.
   when Albert asks (see "Future stages").` Commit the plan on its own
   (message like `Update PLAN.md: mark Stage 12 done`), push, and STOP.
   Report in Arabic with the handover list and both SHAs.
+
+### 12.9 Outcome (2026-12-13)
+- Code commit `d697faa` ("Stage 12: split Reading into one file per lesson") pushed to `main`; live at https://samor123.github.io/english-upgrade/.
+- Equality proof PASSED for all 7 lessons and `speaking.json`: key lists equal in order at every level, values deep-equal against the reference copy (kept outside the repo, never committed); raw-bytes asserts (no `\u` escapes, indent 2, exactly one trailing newline) passed for every new file.
+- `python scripts/validate.py` prints PASS: Reading 7 lessons / 64 words / 42 phrases / 28 questions; Audio: 7 passage + 7 dialogue recordings, all present; Writing 12 / 70 / 120; Grammar topics 1-4: 8 steps and 10 questions each (153, 151, 115, 135). `node --check` clean on `js/app.js` and `sw.js`. All 14 icon `?v=` URLs (7 sw.js + 4 manifest + 3 index.html) equal `2026-12-13.4`.
+- Zero-reference check: no `reading.json` hit outside `js/data/reading/` paths, this plan's sections, and the validator's one guard line.
+- Local HTTP: shell assets, `index.json`, `speaking.json` and all 7 lesson files return 200 and parse; all 7 lessons render fields (passage, vocab, 6 phrases, dialogue, 4-question quiz, audio buttons wired); toolkit 8 cards and 2 challenges render; Writing/Grammar spot-checked; old `js/data/reading.json` returns 404; `sw.js` serves `2026-12-13.4` with the `speaking.json` precache.
+- Offline rule (new behaviour, §12.5): speaking data precached; each Reading lesson cached when first opened like Writing/Grammar (code-reviewed in `sw.js` network-first `[DATA_CACHE, SHELL_CACHE]` + engine per-lesson cache; unopened lesson shows the existing load error).
+- Live (after Pages propagation delay + retry): `/sw.js` serves `2026-12-13.4` with the `speaking.json` precache; live `index.json` carries `speakingFile` + 7 `lesson-0N.json` paths; `speaking.json`, `lesson-01.json` and `lesson-07.json` return 200; `reading.json` returns 404; live `manifest.webmanifest` carries the four `.4` icon sources.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
