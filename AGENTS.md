@@ -30,7 +30,7 @@ Standing contract for the OpenCode agent working on this project. Read this file
 
 ## 5. Git and publishing
 - Work on the main branch. Commit with a clear message. Push to the `english-upgrade` repository only.
-- CI signal: `.github/workflows/validate.yml` runs on every push to `main` and every pull request targeting `main` — nothing else triggers it. One job (`validate`, `runs-on: ubuntu-24.04`) runs `python scripts/validate.py` (must print PASS), `node --check js/app.js` and `node --check sw.js`. No build, no deploy, no secret, no third-party action. `.github/` ships as inert static content with the site and has no runtime effect.
+- CI signal: `.github/workflows/validate.yml` runs on every push to `main` and every pull request targeting `main` — nothing else triggers it. One job (`validate`, `runs-on: ubuntu-24.04`) runs `python scripts/validate.py` (must print PASS), `node --check` on all 9 engine files (`js/core.js` … `js/init.js`) and `node --check sw.js`. No build, no deploy, no secret, no third-party action. `.github/` ships as inert static content with the site and has no runtime effect.
 - Branch protection: `main` requires the green `validate` context for pull-request merges (`strict: true`; `enforce_admins: false` so the agent's direct-push-to-`main` flow keeps working). Direct pushes stay admin/agent-only: after every push watch the run green with `gh run watch <run-id> --exit-status`, and on any red run stop, fix forward immediately, re-verify, and report. Publishing on red is forbidden.
 - How to read a failed run: open the run URL from the push output or `gh run list`, expand the failed step (`validate data`, `check app.js`, or `check sw.js`); `validate.py` prints `FAIL — N error(s)` with one line per error naming the file and rule. Fix the named cause, run `python scripts/validate.py` locally to PASS, then push again.
 - After pushing, verify the live GitHub Pages link with the same checks used locally.
@@ -58,7 +58,7 @@ english-upgrade/
   icons/                     Generated app icons (192, 512, maskable, Apple, favicons)
   icon.png                   Master app artwork (source for icons/)
   css/styles.css             All styling, moved verbatim from the original page
-  js/app.js                  One generic engine: rendering, quizzes, speech
+  js/core.js … js/init.js    Modular engine (9 files): rendering, quizzes, speech
   js/data/index.json         Index of lessons/topics, roadmap, stats helpers
   js/data/reading/           One file per Reading lesson (lesson-01 … lesson-07) plus speaking.json
   js/data/audio/             Recorded Reading audio: one passage + one dialogue MP3 per lesson
@@ -74,7 +74,7 @@ english-upgrade/
 - `index.html` holds only static chrome: page title, tab labels, hero text and
   stats, section headings, empty pickers and empty lesson containers. It holds
   no lesson content.
-- `js/app.js` holds no lesson content and no per-lesson code. It renders every
+- The engine (`js/core.js` … `js/init.js`) holds no lesson content and no per-lesson code. It renders every
   tab from the JSON files and wires the quiz and listen behaviour. A listen
   button plays the lesson's recorded MP3 when the data wires one
   (`audioPassage`/`audioDialogue`); otherwise it uses device speech synthesis
@@ -246,7 +246,7 @@ that every wired Reading recording (`audioPassage`/`audioDialogue`) exists and
 is a valid non-empty MP3. It also checks
 the PWA files: the manifest fields, every icon's existence and pixel size, the
 service worker's precache list and the service worker registration in
-`js/app.js`. Icon URLs in the manifest, in `index.html` and in the service
+`js/pwa.js`. Icon URLs in the manifest, in `index.html` and in the service
 worker precache carry a cache-busting `?v=` query; the validator strips the
 query to check the file and requires the query on every icon URL. Single-source rule: `var VERSION` in `sw.js` is the source of truth; every discovered `?v=` value (PRECACHE list in `sw.js`, `src` values in the manifest, `href` values in `index.html`) must string-equal it, zero discovered is FAIL, and no count is hardcoded so a future icon is covered automatically. Publishing is forbidden if it fails. CI runs the same checks on every push and pull request to `main`; merges require the `validate` check green, and any red run forbids further publishing until green.
 

@@ -383,17 +383,56 @@ def check_pwa() -> None:
                     fail(f"precached file is missing: {rel or './'}", "PWA")
                 if file_part.startswith("icons/") and "?v=" not in rel:
                     fail(f"precached icon must carry a cache-busting '?v=' query: {rel}", "PWA")
-            for required in ("index.html", "css/styles.css", "js/app.js",
+            for required in ("index.html", "css/styles.css",
+                             "js/core.js", "js/audio.js", "js/quiz.js",
+                             "js/reading.js", "js/writing.js", "js/grammar.js",
+                             "js/tabs.js", "js/pwa.js", "js/init.js",
                              "js/data/index.json", "js/data/reading/speaking.json",
                              "manifest.webmanifest"):
                 if required not in assets:
                     fail(f"PRECACHE must include {required}", "PWA")
+            engine_in_precache = [a for a in assets if a.startswith("js/") and a.endswith(".js")]
+            expected_engine = ["js/core.js", "js/audio.js", "js/quiz.js",
+                               "js/reading.js", "js/writing.js", "js/grammar.js",
+                               "js/tabs.js", "js/pwa.js", "js/init.js"]
+            if engine_in_precache != expected_engine:
+                fail(f"PRECACHE engine files must be exactly {expected_engine} (found {engine_in_precache})", "PWA")
 
-    app_path = ROOT / "js" / "app.js"
-    if not app_path.is_file():
-        fail("missing js/app.js", "PWA")
-    elif "serviceWorker.register" not in app_path.read_text(encoding="utf-8"):
-        fail("js/app.js must register the service worker", "PWA")
+    if (ROOT / "js" / "app.js").exists():
+        fail("js/app.js must not exist; the engine lives in js/core.js … js/init.js", "PWA")
+
+    engine_files = ["js/core.js", "js/audio.js", "js/quiz.js",
+                    "js/reading.js", "js/writing.js", "js/grammar.js",
+                    "js/tabs.js", "js/pwa.js", "js/init.js"]
+    for rel in engine_files:
+        if not (ROOT / rel).is_file():
+            fail(f"missing {rel}", "PWA")
+    pwa_path = ROOT / "js" / "pwa.js"
+    pwa_text = ""
+    if pwa_path.is_file():
+        try:
+            pwa_text = pwa_path.read_text(encoding="utf-8")
+        except OSError:
+            fail("cannot read js/pwa.js", "PWA")
+            pwa_text = ""
+        if "serviceWorker.register" not in pwa_text:
+            fail("js/pwa.js must register the service worker", "PWA")
+        for rel in engine_files:
+            if rel == "js/pwa.js":
+                continue
+            try:
+                other_text = (ROOT / rel).read_text(encoding="utf-8")
+            except OSError:
+                continue
+            if "serviceWorker.register" in other_text:
+                fail(f"only js/pwa.js may contain serviceWorker.register (found in {rel})", "PWA")
+    for rel in engine_files:
+        try:
+            engine_text = (ROOT / rel).read_text(encoding="utf-8")
+        except OSError:
+            continue
+        for m in re.finditer(r"^(?:var|let|const|function)\s+(state|cache|el|getJSON|showError|scrollToId|READY_BADGE|DATA_ROOT)\b", engine_text, re.M):
+            fail(f"bare top-level declaration of '{m.group(1)}' is forbidden in the modular engine (found in {rel})", "PWA")
 
     check_version_single_source()
 

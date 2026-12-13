@@ -22,7 +22,7 @@ sw.js                   Service worker: app-shell precache and offline caching
 icons/                  App icons: 192, 512, maskable, Apple touch and favicons
 icon.png                Master artwork (source for icons/)
 css/styles.css          All styling
-js/app.js               Generic engine: rendering, quizzes, speech
+js/core.js … js/init.js   Modular engine: rendering, quizzes, speech
 js/data/index.json      Index of lessons, roadmap and tab footers
 js/data/reading/        lesson-01.json … lesson-07.json + speaking.json
 js/data/audio/          Recorded Reading audio: passage + dialogue MP3 per lesson
@@ -76,7 +76,7 @@ Writing and Grammar contain no Arabic characters, the wired Reading audio
 files (each must exist and be a valid non-empty MP3), and the PWA files: the
 manifest fields, every icon's existence and pixel size (icon URLs carry a
 cache-busting `?v=` query that the check strips before reading the file, and every discovered `?v=` (manifest `src`, page `href`, `sw.js` precache) must string-equal `var VERSION` in `sw.js` with zero discovered a FAIL and no hardcoded count),
-the service-worker precache list and the service-worker registration in `js/app.js`.
+the service-worker precache list and the service-worker registration in `js/pwa.js`.
 
 ## Editing content
 
@@ -105,7 +105,7 @@ forbids further publishing until green.
 Every push to `main` and every pull request targeting `main` triggers the
 `validate` workflow (`.github/workflows/validate.yml`): one job (`validate`,
 `runs-on: ubuntu-24.04`) runs `python scripts/validate.py` (must print PASS),
-`node --check js/app.js` and `node --check sw.js`. No build, no deploy, no
+`node --check` on all 9 engine files (`js/core.js` … `js/init.js`) and `node --check sw.js`. No build, no deploy, no
 secret, no third-party action. `.github/` ships as inert static content with
 the site and has no runtime effect.
 

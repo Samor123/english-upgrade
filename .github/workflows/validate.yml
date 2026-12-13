@@ -19,7 +19,10 @@ jobs:
           node-version: "26"
       - name: validate data
         run: python scripts/validate.py
-      - name: check app.js
-        run: node --check js/app.js
+      - name: check engine JS
+        run: |
+          for f in js/core.js js/audio.js js/quiz.js js/reading.js js/writing.js js/grammar.js js/tabs.js js/pwa.js js/init.js; do
+            node --check "$f"
+          done
       - name: check sw.js
         run: node --check sw.js

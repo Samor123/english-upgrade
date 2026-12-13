@@ -13,7 +13,7 @@
    ========================================================================== */
 "use strict";
 
-var VERSION = "2026-12-13.5";
+var VERSION = "2026-12-13.6";
 var PREFIX = "english-upgrade-";
 var SHELL_CACHE = PREFIX + "shell-" + VERSION;
 var DATA_CACHE = PREFIX + "data-" + VERSION;
@@ -26,17 +26,25 @@ var PRECACHE = [
   "./",
   "./index.html",
   "./css/styles.css",
-  "./js/app.js",
+  "./js/core.js",
+  "./js/audio.js",
+  "./js/quiz.js",
+  "./js/reading.js",
+  "./js/writing.js",
+  "./js/grammar.js",
+  "./js/tabs.js",
+  "./js/pwa.js",
+  "./js/init.js",
   "./js/data/index.json",
   "./js/data/reading/speaking.json",
   "./manifest.webmanifest",
-  "./icons/icon-192.png?v=2026-12-13.5",
-  "./icons/icon-512.png?v=2026-12-13.5",
-  "./icons/icon-maskable-192.png?v=2026-12-13.5",
-  "./icons/icon-maskable-512.png?v=2026-12-13.5",
-  "./icons/apple-touch-icon.png?v=2026-12-13.5",
-  "./icons/favicon-32.png?v=2026-12-13.5",
-  "./icons/favicon-16.png?v=2026-12-13.5"
+  "./icons/icon-192.png?v=2026-12-13.6",
+  "./icons/icon-512.png?v=2026-12-13.6",
+  "./icons/icon-maskable-192.png?v=2026-12-13.6",
+  "./icons/icon-maskable-512.png?v=2026-12-13.6",
+  "./icons/apple-touch-icon.png?v=2026-12-13.6",
+  "./icons/favicon-32.png?v=2026-12-13.6",
+  "./icons/favicon-16.png?v=2026-12-13.6"
 ];
 
 self.addEventListener("install", function (event) {
