@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "id": "interview",
+  "audioPassage": "js/data/audio/interview-passage.mp3",
+  "audioDialogue": "js/data/audio/interview-dialogue.mp3",
+  "level": "B2",
+  "tag": "Work & careers",
+  "tagClass": "t1",
+  "title": "Work & Job Interviews",
+  "arTitle": "العمل والمقابلات الوظيفية",
+  "meta": "Reading · Conditionals · 8 words & phrases",
+  "passageTitle": "The Interview",
+  "passageSub": "A reading about preparing for — and surviving — a job interview.",
+  "passage": [
+    "When Daniel saw the advertisement for the marketing job, he knew it was exactly what he had been looking for. The company was well known, the salary was <span class='hl'>competitive</span>, and the role would give him the chance to lead a small team. He spent the whole weekend preparing: he researched the company, practised his answers out loud, and chose his smartest suit. “If I <span class='hl'>make a good impression</span>,” he told himself, “I might finally get the job I really want.”",
+    "The interview itself was tougher than he had expected. The panel asked him about his experience, his <span class='hl'>strengths and weaknesses</span>, and how he would <span class='hl'>deal with</span> a difficult deadline. “If we offered you the job tomorrow, when could you start?” the manager asked. Daniel took a deep breath and answered calmly. He gave examples from his <span class='hl'>previous</span> job, where he had increased sales by twenty per cent in one year.",
+    "A week later, the phone rang. He had got the job. Looking back, Daniel believes the preparation <span class='hl'>made all the difference</span>. “If I hadn't prepared so carefully, I would probably have <span class='hl'>panicked</span>,” he says. His advice to anyone <span class='hl'>applying for</span> a job is simple: find out about the company, expect difficult questions, and above all, be yourself."
+  ],
+  "checkQ": "Why does Daniel believe he got the job?",
+  "checkA": "Because of his careful preparation — researching the company and practising his answers. As he says himself, if he hadn't prepared so carefully, he would probably have panicked.",
+  "vocab": [
+    {
+      "w": "competitive",
+      "pos": "adjective",
+      "def": "As good as, or better than, others of the same kind — a competitive salary matches what other companies pay.",
+      "ar": "تنافسي",
+      "ex": "They offered him a <b>competitive</b> salary and a company car."
+    },
+    {
+      "w": "make a good impression",
+      "pos": "collocation",
+      "def": "To make people think well of you when they first meet you.",
+      "ar": "يترك انطباعًا جيدًا",
+      "ex": "Arrive early and smile if you want to <b>make a good impression</b>."
+    },
+    {
+      "w": "strengths and weaknesses",
+      "pos": "phrase",
+      "def": "The things you are good at, and the things you find difficult.",
+      "ar": "نقاط القوة والضعف",
+      "ex": "In an interview, talk about your <b>strengths and weaknesses</b> honestly."
+    },
+    {
+      "w": "deal with",
+      "pos": "phrasal verb",
+      "def": "To manage or solve a problem or a difficult situation.",
+      "ar": "يتعامل مع / يعالج",
+      "ex": "She knows how to <b>deal with</b> difficult customers."
+    },
+    {
+      "w": "previous",
+      "pos": "adjective",
+      "def": "Happening or existing before the present one.",
+      "ar": "سابق",
+      "ex": "In my <b>previous</b> job, I worked in a bank."
+    },
+    {
+      "w": "make all the difference",
+      "pos": "idiom",
+      "def": "To have a very important, positive effect on a situation.",
+      "ar": "يُحدث كل الفرق",
+      "ex": "A good night's sleep can <b>make all the difference</b>."
+    },
+    {
+      "w": "panic",
+      "pos": "verb",
+      "def": "To suddenly feel so worried that you cannot think clearly.",
+      "ar": "يرتبك بشدة / يُصاب بالذعر",
+      "ex": "Don't <b>panic</b> if you don't know an answer — take a breath."
+    },
+    {
+      "w": "apply for",
+      "pos": "phrasal verb",
+      "def": "To ask formally for a job, a course, or something official.",
+      "ar": "يتقدّم بطلب للحصول على",
+      "ex": "She has <b>applied for</b> three jobs this week."
+    }
+  ],
+  "grammarTitle": "Conditionals — real and imaginary situations",
+  "grammarIntro": "Conditionals talk about results that depend on conditions. The tense pattern tells you whether the situation is a real possibility, an imaginary present, or an imaginary past.",
+  "grammar": [
+    {
+      "h": "First conditional — real possibility",
+      "p": "If + present simple, will / might + verb. Use it for things that may really happen in the future.",
+      "ex": [
+        "If I <b>make</b> a good impression, I <b>might get</b> the job. <span>(might = less certain than will)</span>",
+        "If you <b>prepare</b> well, you <b>will feel</b> calmer."
+      ]
+    },
+    {
+      "h": "Second conditional — imaginary present or future",
+      "p": "If + past simple, would + verb. Use it for situations that are not true now, or are unlikely. With 'be', use 'were' — especially in 'If I were you'.",
+      "ex": [
+        "If we <b>offered</b> you the job tomorrow, when <b>could</b> you start? <span>(from the interview)</span>",
+        "If I <b>were</b> you, I <b>would research</b> the company first."
+      ]
+    },
+    {
+      "h": "Third conditional — imaginary past",
+      "p": "If + had + past participle, would have + past participle. Use it to imagine a different past — often with regret or relief.",
+      "ex": [
+        "If I <b>hadn't prepared</b> so carefully, I <b>would have panicked</b>. <span>(Daniel — but he did prepare)</span>",
+        "If she <b>had left</b> earlier, she <b>would have caught</b> the train."
+      ]
+    }
+  ],
+  "compare": {
+    "head": [
+      "Conditional",
+      "Use",
+      "Example"
+    ],
+    "rows": [
+      [
+        "First",
+        "A real possibility in the future",
+        "If I prepare well, I will feel calm."
+      ],
+      [
+        "Second",
+        "An imaginary or unlikely situation",
+        "If I had more experience, I would apply."
+      ],
+      [
+        "Third",
+        "An imaginary, different past",
+        "If I had prepared, I wouldn't have panicked."
+      ]
+    ]
+  },
+  "phrases": [
+    {
+      "en": "I'm particularly interested in this role because…",
+      "ar": "أنا مهتم بهذا المنصب بشكل خاص لأن..."
+    },
+    {
+      "en": "In my previous role, I was responsible for…",
+      "ar": "في عملي السابق، كنت مسؤولًا عن..."
+    },
+    {
+      "en": "One of my main strengths is…",
+      "ar": "من أبرز نقاط قوتي..."
+    },
+    {
+      "en": "Could you tell me more about the team?",
+      "ar": "هل يمكنك إخباري المزيد عن الفريق؟"
+    },
+    {
+      "en": "I'm a fast learner, and I work well under pressure.",
+      "ar": "أتعلّم بسرعة، وأعمل جيدًا تحت الضغط"
+    },
+    {
+      "en": "Thank you for your time. I look forward to hearing from you.",
+      "ar": "شكرًا لوقتكم. أتطلّع إلى ردّكم"
+    }
+  ],
+  "dialogueTitle": "A job interview — listen, then play Daniel",
+  "dialogue": [
+    {
+      "who": "Interviewer",
+      "cls": "av-b",
+      "init": "I",
+      "text": "Good morning, Daniel. Please, take a seat. So — why do you want to work for us?"
+    },
+    {
+      "who": "Daniel",
+      "cls": "av-a",
+      "init": "D",
+      "text": "Good morning. I'm particularly interested in this role because your company is growing fast, and I'd love to be part of that."
+    },
+    {
+      "who": "Interviewer",
+      "cls": "av-b",
+      "init": "I",
+      "text": "Tell me about your experience in marketing."
+    },
+    {
+      "who": "Daniel",
+      "cls": "av-a",
+      "init": "D",
+      "text": "In my previous role, I was responsible for social media. In one year, we increased our followers by forty per cent."
+    },
+    {
+      "who": "Interviewer",
+      "cls": "av-b",
+      "init": "I",
+      "text": "Impressive. And how do you deal with a tight deadline?"
+    },
+    {
+      "who": "Daniel",
+      "cls": "av-a",
+      "init": "D",
+      "text": "I plan carefully and stay calm. If a problem comes up, I deal with it straight away rather than panicking."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "If I ___ more experience, I would apply for that job.",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "have",
+        "had",
+        "will have",
+        "am having"
+      ],
+      "a": 1,
+      "why": "Second conditional (imaginary): If + past simple, would + verb → had."
+    },
+    {
+      "q": "If it rains tomorrow, we ___ the meeting online instead.",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "would hold",
+        "will hold",
+        "would have held",
+        "held yesterday"
+      ],
+      "a": 1,
+      "why": "A real future possibility → first conditional: will hold."
+    },
+    {
+      "q": "The interviewer asks about your good qualities. The best answer is…",
+      "qar": "ما هي الإجابة الأفضل؟",
+      "opts": [
+        "I never make mistakes.",
+        "One of my main strengths is problem-solving.",
+        "My weakness is that I hate working.",
+        "Give me the job and you'll see."
+      ],
+      "a": 1,
+      "why": "Naming a real strength, calmly and specifically, is the professional answer."
+    },
+    {
+      "q": "“To deal with a problem” means…",
+      "qar": "ماذا تعني هذه العبارة؟",
+      "opts": [
+        "to run away from it",
+        "to manage or solve it",
+        "to make it bigger",
+        "to ignore it completely"
+      ],
+      "a": 1,
+      "why": "Deal with = handle, manage, solve."
+    }
+  ],
+  "speakPrompt": "Answer like a candidate: “Tell me about yourself.” Speak for one minute — your experience, two strengths, and why you want the job. Then answer: “If we offered you the job, when could you start?”"
+}

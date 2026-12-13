@@ -57,7 +57,7 @@ english-upgrade/
   css/styles.css             All styling, moved verbatim from the original page
   js/app.js                  One generic engine: rendering, quizzes, speech
   js/data/index.json         Index of lessons/topics, roadmap, stats helpers
-  js/data/reading.json       7 Reading lessons + speaking toolkit + challenges
+  js/data/reading/           One file per Reading lesson (lesson-01 … lesson-07) plus speaking.json
   js/data/audio/             Recorded Reading audio: one passage + one dialogue MP3 per lesson
   js/data/grammar/           One file per Grammar topic (topic-01 …)
   js/data/writing/           One file per Writing lesson (lesson-01 … lesson-12)
@@ -76,15 +76,16 @@ english-upgrade/
   (`audioPassage`/`audioDialogue`); otherwise it uses device speech synthesis
   with an en-GB preference. Pressing the playing button again stops playback,
   and starting any sound stops the previous one.
-- The Reading tab loads `reading.json` once and shows one lesson at a time.
+- The Reading tab loads each lesson's own file when selected, like Writing/Grammar;
+  `speaking.json` loads with the tab.
   Writing loads `writing/lesson-XX.json` only when that lesson is selected.
   Grammar loads `grammar/topic-XX.json` only when that topic is selected.
 - A new Writing lesson = one JSON file plus one entry in
-  `js/data/index.json`. A new Reading lesson = one lesson object in
-  `reading.json` plus one index entry. A new Grammar topic = one JSON file in
+  `js/data/index.json`. A new Reading lesson = one JSON file in `js/data/reading/`
+  plus one index entry. A new Grammar topic = one JSON file in
   `js/data/grammar/` plus one index entry. The engine never changes.
 - `manifest.webmanifest`, `sw.js` and `icons/` make the app installable. The
-  service worker precaches the shell (page, CSS, engine, index, Reading data,
+  service worker precaches the shell (page, CSS, engine, index, speaking data,
   manifest and icons) and caches lesson files as they are opened; it never
   precaches every lesson. `icon.png` is the master artwork and `icons/` holds
   the generated sizes; never edit the generated icons by hand.
@@ -130,10 +131,10 @@ A quiz object is:
 `note` is the small instruction used by Writing and Grammar questions that do
 not carry their own `qar`.
 
-### 9.2 Reading lesson (`reading.json`)
+### 9.2 Reading lesson (one file per lesson in `js/data/reading/`)
 
-`reading.json` has three blocks: `lessons` (7 objects), `speakingToolkit`
-(8 objects) and `challenges` (2 objects).
+Each `lesson-01.json` … `lesson-07.json` file holds one lesson object with
+`schemaVersion` as its first key, followed by:
 
 A Reading lesson object has:
 - `id`, `level` (`B1`/`B2`), `tag`, `tagClass` (`t1`/`t2`/`t3`), `title`
@@ -154,6 +155,9 @@ A Reading lesson object has:
   the passage Listen button and the dialogue Play-all button play the recording;
   when absent, they fall back to speech synthesis. Every other listen button
   (words, phrases, dialogue lines, toolkit) always uses speech synthesis.
+
+`speaking.json` holds the speaking data with three keys: `schemaVersion`,
+`speakingToolkit` (8 objects) and `challenges` (2 objects).
 
 `speakingToolkit` items: `{ "title", "description", "prompt", "speech" }`.
 `challenges` items: `{ "title", "intro", "days": [ { "label", "text" } ] }`.
@@ -215,7 +219,7 @@ topic is counted from its own source and added to that table, never invented.
 ### 9.5 Index (`index.json`)
 
 - `tabs`: `{ "reading": { "footer" }, "writing": { "footer" }, "grammar": { "footer" } }`
-- `reading`: `{ "file", "lessons": [ { "id", "order", "level", "tag", "tagClass", "title", "arTitle", "meta", "file" } ] }`
+- `reading`: `{ "speakingFile", "lessons": [ { "id", "order", "level", "tag", "tagClass", "title", "arTitle", "meta", "file" } ] }` — there is no tab-level lesson file; each entry carries its own `file` (for example `js/data/reading/lesson-01.json`), and `speakingFile` is `js/data/reading/speaking.json`
 - `writing`: `{ "phases": [ { "label", "title", "lessons": [numbers] } ], "lessons": [ { "number", "id", "file", "roadmapTag", "roadmapTagClass", "pickerTag", "pickerTagClass", "ready", "roadmapTitle", "roadmapDescription", "roadmapMeta", "pickerTitle", "pickerDescription", "pickerMeta" } ] }`
 - `grammar`: `{ "lessons": [ { "number", "id", "tag", "tagClass", "title", "description", "meta", "ready", "file" } ] }` — there is no tab-level `file`; each entry carries its own `file` (for example `js/data/grammar/topic-01.json`)
 
@@ -251,7 +255,7 @@ query to check the file and requires the query on every icon URL. Publishing is 
   It declares 192×192 and 512×512 `any` icons plus a 512×512 `maskable` icon.
   `index.html` links the manifest, the 180×180 Apple touch icon, the favicons,
   `theme-color` and the Apple standalone meta tags.
-- `sw.js` precaches the app shell and the Reading data; lesson data is
+- `sw.js` precaches the app shell and the speaking data; lesson data is
   network-first with a cache fallback and is cached as it is opened. Navigation
   is network-first so a new deployment appears immediately. Google Fonts are
   cached separately. `VERSION` is bumped whenever a shell file changes.
@@ -260,9 +264,9 @@ query to check the file and requires the query on every icon URL. Publishing is 
   forces Android/Chrome to fetch it and rebuild the installed app icon instead
   of reusing the launcher's cached copy. The query never changes the file bytes;
   the artwork stays an unedited proportional downscale of `icon.png`.
-- Offline: the app opens, the three tabs and their pickers work, all seven
-  Reading lessons work, and every Writing/Grammar lesson opened before is
-  available. Recorded Reading audio is cached the first time it is played and
+- Offline: the app opens, the three tabs and their pickers work, the speaking
+  cards and challenges work, and each Reading lesson works offline after its
+  first online open, like Writing/Grammar. Recorded Reading audio is cached the first time it is played and
   then works offline. A lesson never opened offline shows the existing load error.
 - The generated icons come from `icon.png`: `icon-192.png`,
   `icon-512.png`, `icon-maskable-192.png`, `icon-maskable-512.png`,

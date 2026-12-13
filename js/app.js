@@ -10,12 +10,14 @@
   var state = {
     index: null,
     tab: null,
-    reading: null,
+    speaking: null,
+    readingLessons: {},
     grammar: {},
     writing: {},
     readingLesson: 0,
     writingLesson: 1,
     grammarLesson: 1,
+    readingToken: 0,
     writingToken: 0,
     grammarToken: 0
   };
@@ -209,18 +211,37 @@
     });
   }
 
-  function selectReadingLesson(idx, scroll) {
-    if (!state.reading || !state.reading.lessons[idx]) return;
+  function readingEntry(idx) {
+    if (!state.index) return null;
+    return state.index.reading.lessons[idx] || null;
+  }
+
+  async function selectReadingLesson(idx, scroll) {
+    var entry = readingEntry(idx);
+    if (!entry) return;
     stopPlayback();
-    state.readingLesson = idx;
     var picker = el("lessonPicker");
     if (picker) {
       picker.querySelectorAll(".lesson-card").forEach(function (card, i) {
         card.setAttribute("aria-pressed", i === idx ? "true" : "false");
       });
     }
-    renderReadingLesson(state.reading.lessons[idx]);
-    if (scroll) scrollToId("lessonRoot");
+    var token = ++state.readingToken;
+    var lesson = state.readingLessons[idx];
+    if (!lesson) {
+      try {
+        lesson = await getJSON(entry.file);
+      } catch (err) {
+        if (token !== state.readingToken) return;
+        showError(err, "reading");
+        return;
+      }
+      state.readingLessons[idx] = lesson;
+    }
+    if (token !== state.readingToken) return;
+    state.readingLesson = idx;
+    renderReadingLesson(lesson);
+    if (scroll && state.tab === "reading") scrollToId("lessonRoot");
   }
 
   function renderReadingLesson(L) {
@@ -289,8 +310,8 @@
 
   function renderSpeakGrid() {
     var grid = el("speakGrid");
-    if (!grid || !state.reading) return;
-    grid.innerHTML = state.reading.speakingToolkit.map(function (c) {
+    if (!grid || !state.speaking) return;
+    grid.innerHTML = state.speaking.speakingToolkit.map(function (c) {
       return '<div class="speak-card"><h3>' + c.title + "</h3><p>" + c.description + "</p>" +
         '<div class="prompt">' + c.prompt + "</div>" +
         '<button class="listen-btn" type="button" data-speak="' + escAttr(c.speech) + '">🔊 Listen &amp; repeat</button></div>';
@@ -299,8 +320,8 @@
 
   function renderChallenges() {
     var box = el("challenges");
-    if (!box || !state.reading) return;
-    box.innerHTML = state.reading.challenges.map(function (c) {
+    if (!box || !state.speaking) return;
+    box.innerHTML = state.speaking.challenges.map(function (c) {
       return '<section class="challenge"><h2>' + c.title + "</h2>\n<p>" + c.intro + "</p>\n<ol>\n" +
         c.days.map(function (d) { return "<li><b>" + d.label + "</b> " + d.text + "</li>"; }).join("\n") +
         "\n</ol></section>";
@@ -599,11 +620,11 @@
   }
 
   async function showReading() {
-    if (!state.reading) state.reading = await getJSON(state.index.reading.file);
+    if (!state.speaking) state.speaking = await getJSON(state.index.reading.speakingFile);
     renderReadingPicker();
     renderSpeakGrid();
     renderChallenges();
-    selectReadingLesson(0, false);
+    await selectReadingLesson(0, false);
   }
 
   async function showWriting() {

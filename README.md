@@ -24,7 +24,7 @@ icon.png                Master artwork (source for icons/)
 css/styles.css          All styling
 js/app.js               Generic engine: rendering, quizzes, speech
 js/data/index.json      Index of lessons, roadmap and tab footers
-js/data/reading.json    7 Reading lessons + speaking toolkit + challenges
+js/data/reading/        lesson-01.json … lesson-07.json + speaking.json
 js/data/audio/          Recorded Reading audio: passage + dialogue MP3 per lesson
 js/data/grammar/        topic-01.json … one file per Grammar topic
 js/data/writing/        lesson-01.json … lesson-12.json
@@ -55,9 +55,9 @@ and no packaging step:
   address bar.
 
 After installation the app opens in its own window with the English Upgrade
-icon. The shell, all seven Reading lessons and the app icons are cached during
-install, so the app starts offline; each Writing lesson and Grammar topic is
-cached the first time it is opened. The recorded Reading audio (one passage
+icon. The shell, the speaking data and the app icons are cached during
+install, so the app starts offline; each Reading lesson is cached when first
+opened, like each Writing lesson and Grammar topic. The recorded Reading audio (one passage
 and one dialogue MP3 per lesson) is cached the first time it is played and
 then works offline too; pressing a listen button again stops playback.
 
@@ -81,7 +81,7 @@ the service-worker precache list and the service-worker registration in `js/app.
 
 - A Writing lesson is one file in `js/data/writing/` plus one entry in
   `js/data/index.json`.
-- A Reading lesson is one object in `js/data/reading.json` plus one entry in
+- A Reading lesson is one file in `js/data/reading/` plus one entry in
   the index.
 - A Grammar topic is one file in `js/data/grammar/` plus one index entry.
 

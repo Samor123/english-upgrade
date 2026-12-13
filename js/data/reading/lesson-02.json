@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "id": "travel",
+  "audioPassage": "js/data/audio/travel-passage.mp3",
+  "audioDialogue": "js/data/audio/travel-dialogue.mp3",
+  "level": "B1",
+  "tag": "Travel",
+  "tagClass": "t2",
+  "title": "Travel: Trains, Hotels & Asking the Way",
+  "arTitle": "السفر: القطارات والفنادق والسؤال عن الطريق",
+  "meta": "Reading · Past simple & present perfect · 8 words",
+  "passageTitle": "A Weekend in Edinburgh",
+  "passageSub": "A reading about a short trip — tickets, a hotel, and one small problem.",
+  "passage": [
+    "Last month, my friend and I took the train to Edinburgh for the weekend. We had booked our tickets online, so at the station we just found the right <span class='hl'>platform</span> and waited. The <span class='hl'>journey</span> took about four hours, and the views from the window were beautiful.",
+    "At the hotel, the woman at reception was very helpful. “Your room is on the third floor,” she said. “Breakfast is served from seven to ten.” We left our <span class='hl'>luggage</span> in the room and went out to explore the city straight away.",
+    "We had one small problem: we got lost near the castle. Luckily, a <span class='hl'>polite</span> man showed us the way on his map. “Have you visited the castle yet?” he asked. We hadn't — so we went there first. It was the best part of the whole trip. Have you ever travelled somewhere new for just one weekend? It is a wonderful way to rest without spending too much money."
+  ],
+  "checkQ": "Why was getting lost actually a good thing on this trip?",
+  "checkA": "Because the man who helped them asked about the castle — and visiting it became the best part of the trip.",
+  "vocab": [
+    {
+      "w": "journey",
+      "pos": "noun",
+      "def": "The act of travelling from one place to another, especially a long distance.",
+      "ar": "رحلة (الذهاب نفسه)",
+      "ex": "The <b>journey</b> took four hours."
+    },
+    {
+      "w": "platform",
+      "pos": "noun",
+      "def": "The part of a station where you get on a train.",
+      "ar": "رصيف المحطة",
+      "ex": "The train leaves from <b>platform</b> 6."
+    },
+    {
+      "w": "luggage",
+      "pos": "noun (uncountable)",
+      "def": "The bags and suitcases you take when you travel.",
+      "ar": "الأمتعة / الحقائب",
+      "ex": "Please take your <b>luggage</b> to your room."
+    },
+    {
+      "w": "book",
+      "pos": "verb",
+      "def": "To arrange to have something at a future time — a ticket, a room, a table.",
+      "ar": "يحجز",
+      "ex": "We <b>booked</b> a double room for two nights."
+    },
+    {
+      "w": "reception",
+      "pos": "noun",
+      "def": "The desk at a hotel where guests arrive and ask for help.",
+      "ar": "مكتب الاستقبال",
+      "ex": "Ask at <b>reception</b> if you need a taxi."
+    },
+    {
+      "w": "get lost",
+      "pos": "verb phrase",
+      "def": "To not know where you are or which way to go.",
+      "ar": "يضلّ الطريق / يتوه",
+      "ex": "We <b>got lost</b> in the old town."
+    },
+    {
+      "w": "straight away",
+      "pos": "phrase",
+      "def": "Immediately, without waiting.",
+      "ar": "فورًا / مباشرة",
+      "ex": "We went out <b>straight away</b>."
+    },
+    {
+      "w": "yet",
+      "pos": "adverb",
+      "def": "Used in questions and negatives about something expected before now.",
+      "ar": "بعدُ (حتى الآن)",
+      "ex": "Have you eaten <b>yet</b>?"
+    }
+  ],
+  "grammarTitle": "Past simple vs. present perfect",
+  "grammarIntro": "English separates finished time from unfinished time. Last month, yesterday, in 2022 = finished → past simple. Ever, yet, just, already = connected to now → present perfect (have / has + past participle).",
+  "grammar": [
+    {
+      "h": "Past simple — finished time",
+      "p": "Use it when the time is finished and often stated.",
+      "ex": [
+        "We <b>took</b> the train <b>last month</b>.",
+        "We <b>got lost</b> near the castle."
+      ]
+    },
+    {
+      "h": "Present perfect — experience & recent news",
+      "p": "Use it for life experience (ever / never) and recent actions with a result now (just / yet / already).",
+      "ex": [
+        "<b>Have</b> you <b>visited</b> the castle <b>yet</b>?",
+        "I'<b>ve just moved</b> in. <span>(recent — Lesson 1!)</span>"
+      ]
+    }
+  ],
+  "compare": {
+    "head": [
+      "Past simple",
+      "Present perfect"
+    ],
+    "rows": [
+      [
+        "last week · yesterday · in 2019",
+        "ever · never · just · yet · already"
+      ],
+      [
+        "I lost my passport yesterday.",
+        "I have lost my passport! (so I can't travel now)"
+      ],
+      [
+        "Did you see the film? (finished occasion)",
+        "Have you seen this film? (in your life, up to now)"
+      ]
+    ]
+  },
+  "phrases": [
+    {
+      "en": "Excuse me, how do I get to the station?",
+      "ar": "عفوًا، كيف أصل إلى المحطة؟"
+    },
+    {
+      "en": "A single ticket to Manchester, please.",
+      "ar": "تذكرة ذهاب فقط إلى مانشستر، من فضلك"
+    },
+    {
+      "en": "What time does the train leave?",
+      "ar": "في أي وقت يغادر القطار؟"
+    },
+    {
+      "en": "I have a reservation under the name Albert.",
+      "ar": "لديّ حجز باسم ألبرت"
+    },
+    {
+      "en": "Could I have a room with a view, please?",
+      "ar": "هل يمكنني الحصول على غرفة بإطلالة؟"
+    },
+    {
+      "en": "Is breakfast included?",
+      "ar": "هل الفطور مشمول؟"
+    }
+  ],
+  "dialogueTitle": "At the hotel reception — listen, then play the guest",
+  "dialogue": [
+    {
+      "who": "Guest",
+      "cls": "av-a",
+      "init": "G",
+      "text": "Good evening. I have a reservation under the name Albert."
+    },
+    {
+      "who": "Receptionist",
+      "cls": "av-b",
+      "init": "R",
+      "text": "Good evening! Yes — a double room for two nights. Could I see your passport, please?"
+    },
+    {
+      "who": "Guest",
+      "cls": "av-a",
+      "init": "G",
+      "text": "Of course. Is breakfast included?"
+    },
+    {
+      "who": "Receptionist",
+      "cls": "av-b",
+      "init": "R",
+      "text": "Yes, breakfast is served from seven to ten. Your room is on the third floor."
+    },
+    {
+      "who": "Guest",
+      "cls": "av-a",
+      "init": "G",
+      "text": "Thank you. And what time do we have to check out?"
+    },
+    {
+      "who": "Receptionist",
+      "cls": "av-b",
+      "init": "R",
+      "text": "Check-out is at eleven. Enjoy your stay!"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "We ___ the train last month.",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "have taken",
+        "took",
+        "take yesterday",
+        "are take"
+      ],
+      "a": 1,
+      "why": "“Last month” is finished time → past simple: took."
+    },
+    {
+      "q": "___ you ever ___ to Scotland?",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "Did / went yesterday",
+        "Have / been",
+        "Do / been last year",
+        "Has / go"
+      ],
+      "a": 1,
+      "why": "Life experience with “ever” → present perfect: Have you ever been…?"
+    },
+    {
+      "q": "At the station, you wait for your train on the ___.",
+      "qar": "أكمل بالكلمة الصحيحة",
+      "opts": [
+        "reception",
+        "luggage",
+        "platform",
+        "journey"
+      ],
+      "a": 2,
+      "why": "The platform is where you get on the train."
+    },
+    {
+      "q": "Which sentence is correct at a hotel?",
+      "qar": "أي جملة صحيحة في الفندق؟",
+      "opts": [
+        "I have a reservation under the name Albert.",
+        "I am reservation Albert name.",
+        "Give room me now.",
+        "Where breakfast is time?"
+      ],
+      "a": 0,
+      "why": "“I have a reservation under the name…” is the natural, polite formula."
+    }
+  ],
+  "speakPrompt": "You are at a station. Ask for a ticket, the platform, and the departure time — out loud, in full sentences."
+}

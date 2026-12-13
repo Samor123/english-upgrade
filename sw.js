@@ -13,7 +13,7 @@
    ========================================================================== */
 "use strict";
 
-var VERSION = "2026-12-13.3";
+var VERSION = "2026-12-13.4";
 var PREFIX = "english-upgrade-";
 var SHELL_CACHE = PREFIX + "shell-" + VERSION;
 var DATA_CACHE = PREFIX + "data-" + VERSION;
@@ -28,15 +28,15 @@ var PRECACHE = [
   "./css/styles.css",
   "./js/app.js",
   "./js/data/index.json",
-  "./js/data/reading.json",
+  "./js/data/reading/speaking.json",
   "./manifest.webmanifest",
-  "./icons/icon-192.png?v=2026-12-13.3",
-  "./icons/icon-512.png?v=2026-12-13.3",
-  "./icons/icon-maskable-192.png?v=2026-12-13.3",
-  "./icons/icon-maskable-512.png?v=2026-12-13.3",
-  "./icons/apple-touch-icon.png?v=2026-12-13.3",
-  "./icons/favicon-32.png?v=2026-12-13.3",
-  "./icons/favicon-16.png?v=2026-12-13.3"
+  "./icons/icon-192.png?v=2026-12-13.4",
+  "./icons/icon-512.png?v=2026-12-13.4",
+  "./icons/icon-maskable-192.png?v=2026-12-13.4",
+  "./icons/icon-maskable-512.png?v=2026-12-13.4",
+  "./icons/apple-touch-icon.png?v=2026-12-13.4",
+  "./icons/favicon-32.png?v=2026-12-13.4",
+  "./icons/favicon-16.png?v=2026-12-13.4"
 ];
 
 self.addEventListener("install", function (event) {
@@ -146,7 +146,7 @@ self.addEventListener("fetch", function (event) {
   }
 
   if (/\.json$/i.test(url.pathname)) {
-    /* index.json and reading.json are precached in the shell; lesson data is
+    /* index.json and speaking.json are precached in the shell; lesson data is
        cached here as it is used. Check both, so the app also starts offline. */
     event.respondWith(networkFirst(request, [DATA_CACHE, SHELL_CACHE]));
     return;

@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "id": "daily",
+  "audioPassage": "js/data/audio/daily-passage.mp3",
+  "audioDialogue": "js/data/audio/daily-dialogue.mp3",
+  "level": "B1",
+  "tag": "Daily life & work",
+  "tagClass": "t3",
+  "title": "Shopping, Routines & a Busy Day at Work",
+  "arTitle": "التسوّق والروتين اليومي ويوم عمل مزدحم",
+  "meta": "Reading · Can / must / should · 8 words",
+  "passageTitle": "Maya's Busy Tuesday",
+  "passageSub": "A reading about routines, errands, and one very full day.",
+  "passage": [
+    "Maya usually wakes up at half past six, but on Tuesdays she has to get up earlier because her first <span class='hl'>meeting</span> starts at eight. She works in a busy office with twelve <span class='hl'>colleagues</span>. “You should always check your emails before the meeting,” her manager says, “and you must finish the report by Friday — that's the <span class='hl'>deadline</span>.”",
+    "After work, Maya goes shopping. She needs some bread, cheese and fruit for dinner. At the shop, she looks at the <span class='hl'>prices</span> carefully because everything is getting more expensive. “Can I pay by card?” she asks. “Of course,” says the shop assistant, and gives her the <span class='hl'>receipt</span>.",
+    "In the evening, Maya is tired, but she feels happy. She has done everything on her list. “Tomorrow I can rest a little,” she thinks. A busy day is fine — as long as you can finish it with a smile."
+  ],
+  "checkQ": "Name two rules Maya's manager gives her.",
+  "checkA": "Check your emails before the meeting (should), and finish the report by Friday — the deadline (must).",
+  "vocab": [
+    {
+      "w": "meeting",
+      "pos": "noun",
+      "def": "A time when people come together to discuss work.",
+      "ar": "اجتماع",
+      "ex": "We have a <b>meeting</b> at ten o'clock."
+    },
+    {
+      "w": "colleague",
+      "pos": "noun",
+      "def": "A person you work with.",
+      "ar": "زميل في العمل",
+      "ex": "My <b>colleagues</b> are very helpful."
+    },
+    {
+      "w": "deadline",
+      "pos": "noun",
+      "def": "The latest time by which something must be finished.",
+      "ar": "الموعد النهائي",
+      "ex": "The <b>deadline</b> is Friday afternoon."
+    },
+    {
+      "w": "price",
+      "pos": "noun",
+      "def": "The amount of money you pay for something.",
+      "ar": "السعر",
+      "ex": "What is the <b>price</b> of this jacket?"
+    },
+    {
+      "w": "pay by card",
+      "pos": "verb phrase",
+      "def": "To pay using a bank card instead of cash.",
+      "ar": "يدفع بالبطاقة",
+      "ex": "Can I <b>pay by card</b>?"
+    },
+    {
+      "w": "receipt",
+      "pos": "noun",
+      "def": "The piece of paper (or email) that proves you paid.",
+      "ar": "إيصال / فاتورة الدفع",
+      "ex": "Keep your <b>receipt</b> in case you return it."
+    },
+    {
+      "w": "usually",
+      "pos": "adverb",
+      "def": "Most of the time; normally.",
+      "ar": "عادةً",
+      "ex": "I <b>usually</b> walk to work."
+    },
+    {
+      "w": "as long as",
+      "pos": "phrase",
+      "def": "Only if; on the condition that.",
+      "ar": "طالما / ما دام",
+      "ex": "You can go out <b>as long as</b> you finish your work."
+    }
+  ],
+  "grammarTitle": "Can, must & should — ability, obligation, advice",
+  "grammarIntro": "These three small words do three different jobs. Mixing them up changes the meaning completely — so learn them as a set.",
+  "grammar": [
+    {
+      "h": "can / can't — ability & permission",
+      "p": "What is possible, or what you are able to do.",
+      "ex": [
+        "Tomorrow I <b>can</b> rest a little. <span>(it is possible)</span>",
+        "<b>Can</b> I pay by card? <span>(asking permission, politely)</span>"
+      ]
+    },
+    {
+      "h": "must / mustn't — strong obligation",
+      "p": "A rule or something very necessary. Mustn't = it is forbidden.",
+      "ex": [
+        "You <b>must</b> finish the report by Friday.",
+        "You <b>mustn't</b> be late for the meeting."
+      ]
+    },
+    {
+      "h": "should / shouldn't — advice",
+      "p": "A good idea, but not a rule. Softer than must.",
+      "ex": [
+        "You <b>should</b> always check your emails first.",
+        "You <b>shouldn't</b> work all evening."
+      ]
+    }
+  ],
+  "compare": {
+    "head": [
+      "Word",
+      "Meaning",
+      "Example"
+    ],
+    "rows": [
+      [
+        "can",
+        "able to / allowed to",
+        "I can speak two languages."
+      ],
+      [
+        "must",
+        "necessary — a rule",
+        "You must wear a seatbelt."
+      ],
+      [
+        "should",
+        "a good idea — advice",
+        "You should drink more water."
+      ]
+    ]
+  },
+  "phrases": [
+    {
+      "en": "How much is this, please?",
+      "ar": "كم سعر هذا، من فضلك؟"
+    },
+    {
+      "en": "I'm just looking, thank you.",
+      "ar": "أنا أتفرّج فقط، شكرًا"
+    },
+    {
+      "en": "Do you have this in a smaller size?",
+      "ar": "هل يوجد هذا بمقاس أصغر؟"
+    },
+    {
+      "en": "Can we move the meeting to Thursday?",
+      "ar": "هل يمكننا تأجيل الاجتماع إلى الخميس؟"
+    },
+    {
+      "en": "I'm afraid I can't make it on Friday.",
+      "ar": "أخشى أنني لا أستطيع الحضور يوم الجمعة"
+    },
+    {
+      "en": "Let me check my schedule and get back to you.",
+      "ar": "دعني أراجع جدولي وأعود إليك"
+    }
+  ],
+  "dialogueTitle": "In a clothes shop — listen, then play the customer",
+  "dialogue": [
+    {
+      "who": "Assistant",
+      "cls": "av-b",
+      "init": "A",
+      "text": "Good morning! Can I help you?"
+    },
+    {
+      "who": "Customer",
+      "cls": "av-a",
+      "init": "C",
+      "text": "Yes, please. How much is this blue shirt?"
+    },
+    {
+      "who": "Assistant",
+      "cls": "av-b",
+      "init": "A",
+      "text": "It's twenty-five pounds. Would you like to try it on?"
+    },
+    {
+      "who": "Customer",
+      "cls": "av-a",
+      "init": "C",
+      "text": "Yes, please. Do you have it in a smaller size?"
+    },
+    {
+      "who": "Assistant",
+      "cls": "av-b",
+      "init": "A",
+      "text": "Of course. The changing rooms are over there."
+    },
+    {
+      "who": "Customer",
+      "cls": "av-a",
+      "init": "C",
+      "text": "It fits perfectly. Can I pay by card?"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "You ___ finish the report by Friday. It's the deadline!",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "should (only advice)",
+        "must",
+        "can yesterday",
+        "might to"
+      ],
+      "a": 1,
+      "why": "A deadline is a strong obligation → must."
+    },
+    {
+      "q": "You look tired. You ___ go to bed earlier.",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "mustn't",
+        "should",
+        "can't",
+        "are must"
+      ],
+      "a": 1,
+      "why": "Friendly advice, not a rule → should."
+    },
+    {
+      "q": "“Can I pay by card?” is asking about…",
+      "qar": "هذه الجملة تسأل عن…",
+      "opts": [
+        "the price",
+        "permission / possibility",
+        "the deadline",
+        "the receipt size"
+      ],
+      "a": 1,
+      "why": "“Can I…?” asks if something is possible or allowed."
+    },
+    {
+      "q": "Which word means the paper that proves you paid?",
+      "qar": "أي كلمة تعني الورقة التي تثبت أنك دفعت؟",
+      "opts": [
+        "price",
+        "receipt",
+        "deadline",
+        "schedule"
+      ],
+      "a": 1,
+      "why": "The receipt is your proof of payment — keep it for returns."
+    }
+  ],
+  "speakPrompt": "Describe your yesterday in five sentences: when you got up, one thing you had to do, one thing you bought, and how the day ended."
+}

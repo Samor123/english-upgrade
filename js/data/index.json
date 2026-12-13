@@ -12,7 +12,7 @@
     }
   },
   "reading": {
-    "file": "js/data/reading.json",
+    "speakingFile": "js/data/reading/speaking.json",
     "lessons": [
       {
         "id": "meet",
@@ -23,7 +23,7 @@
         "title": "Meeting People & Small Talk",
         "arTitle": "التعارف والمحادثة القصيرة",
         "meta": "Reading · Present simple & continuous · 8 words",
-        "file": "js/data/reading.json"
+        "file": "js/data/reading/lesson-01.json"
       },
       {
         "id": "travel",
@@ -34,7 +34,7 @@
         "title": "Travel: Trains, Hotels & Asking the Way",
         "arTitle": "السفر: القطارات والفنادق والسؤال عن الطريق",
         "meta": "Reading · Past simple & present perfect · 8 words",
-        "file": "js/data/reading.json"
+        "file": "js/data/reading/lesson-02.json"
       },
       {
         "id": "daily",
@@ -45,7 +45,7 @@
         "title": "Shopping, Routines & a Busy Day at Work",
         "arTitle": "التسوّق والروتين اليومي ويوم عمل مزدحم",
         "meta": "Reading · Can / must / should · 8 words",
-        "file": "js/data/reading.json"
+        "file": "js/data/reading/lesson-03.json"
       },
       {
         "id": "interview",
@@ -56,7 +56,7 @@
         "title": "Work & Job Interviews",
         "arTitle": "العمل والمقابلات الوظيفية",
         "meta": "Reading · Conditionals · 8 words & phrases",
-        "file": "js/data/reading.json"
+        "file": "js/data/reading/lesson-04.json"
       },
       {
         "id": "health",
@@ -67,7 +67,7 @@
         "title": "Health, Habits & Giving Advice",
         "arTitle": "الصحة والعادات وتقديم النصيحة",
         "meta": "Reading · The passive voice · 8 words & phrases",
-        "file": "js/data/reading.json"
+        "file": "js/data/reading/lesson-05.json"
       },
       {
         "id": "tech",
@@ -78,7 +78,7 @@
         "title": "Technology, Social Media & Expressing Opinions",
         "arTitle": "التكنولوجيا ووسائل التواصل والتعبير عن الرأي",
         "meta": "Reading · Reported speech & opinions · 8 words & phrases",
-        "file": "js/data/reading.json"
+        "file": "js/data/reading/lesson-06.json"
       },
       {
         "id": "bounce",
@@ -89,7 +89,7 @@
         "title": "The Big Bounce: A Universe Without a Singularity",
         "arTitle": "الارتداد الكبير: كون بلا مفردة",
         "meta": "Reading · Comparatives & superlatives · 16 words",
-        "file": "js/data/reading.json"
+        "file": "js/data/reading/lesson-07.json"
       }
     ]
   },

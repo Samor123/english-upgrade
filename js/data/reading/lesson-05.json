@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "id": "health",
+  "audioPassage": "js/data/audio/health-passage.mp3",
+  "audioDialogue": "js/data/audio/health-dialogue.mp3",
+  "level": "B2",
+  "tag": "Health & lifestyle",
+  "tagClass": "t2",
+  "title": "Health, Habits & Giving Advice",
+  "arTitle": "الصحة والعادات وتقديم النصيحة",
+  "meta": "Reading · The passive voice · 8 words & phrases",
+  "passageTitle": "Small Habits, Big Changes",
+  "passageSub": "A reading about how small daily habits change your health — and how to advise others.",
+  "passage": [
+    "When Sara turned forty, she was told by her doctor that her <span class='hl'>blood pressure</span> was too high. She wasn't surprised: for years, she had <span class='hl'>survived on</span> coffee, fast food and four hours of sleep a night. “You don't need to change your whole life in a week,” the doctor said. “Small habits are built one at a time — and it is the small ones that are kept.”",
+    "So Sara started small: she decided to <span class='hl'>cut down on</span> coffee, and a ten-minute walk was added to her morning. Vegetables were included in every lunch, and her phone was <span class='hl'>switched off</span> an hour before bed. Within three months, her blood pressure had dropped, and she had far more energy. Research shows that people are more <span class='hl'>likely to</span> <span class='hl'>stick to</span> a new habit when it is attached to something they already do — a walk after breakfast, for example.",
+    "Now friends ask Sara for advice all the time. Her answer is always the same: “Don't try to do everything <span class='hl'>at once</span>. If I were you, I'd choose one tiny change and repeat it until it feels <span class='hl'>automatic</span>. Habits are formed by repetition, not by motivation.”"
+  ],
+  "checkQ": "According to the reading, what makes a new habit easier to keep?",
+  "checkA": "Attaching it to something you already do — a walk after breakfast, for example — and starting with one tiny change, repeated until it feels automatic.",
+  "vocab": [
+    {
+      "w": "blood pressure",
+      "pos": "noun",
+      "def": "The force with which your blood moves around your body.",
+      "ar": "ضغط الدم",
+      "ex": "High <b>blood pressure</b> can be dangerous if it is ignored."
+    },
+    {
+      "w": "survive on",
+      "pos": "phrasal verb",
+      "def": "To manage to live with only a small amount of something.",
+      "ar": "يعيش على (القليل من)",
+      "ex": "At university, he <b>survived on</b> bread and tea."
+    },
+    {
+      "w": "cut down on",
+      "pos": "phrasal verb",
+      "def": "To reduce the amount of something you eat, drink or do.",
+      "ar": "يقلّل من",
+      "ex": "You should <b>cut down on</b> sugar and salt."
+    },
+    {
+      "w": "switch off",
+      "pos": "phrasal verb",
+      "def": "To stop a machine or device working by pressing a button.",
+      "ar": "يُطفئ / يُغلق",
+      "ex": "Please <b>switch off</b> your phone at night."
+    },
+    {
+      "w": "be likely to",
+      "pos": "phrase",
+      "def": "To probably do something, or probably happen.",
+      "ar": "من المرجّح أن",
+      "ex": "You are more <b>likely to</b> succeed if you start small."
+    },
+    {
+      "w": "stick to",
+      "pos": "phrasal verb",
+      "def": "To continue doing something and not give up, even when it is difficult.",
+      "ar": "يلتزم بـ / يواظب على",
+      "ex": "It's hard to <b>stick to</b> a new diet in December."
+    },
+    {
+      "w": "at once",
+      "pos": "phrase",
+      "def": "All at the same time; immediately.",
+      "ar": "دفعة واحدة / فورًا",
+      "ex": "Don't try to change everything <b>at once</b>."
+    },
+    {
+      "w": "automatic",
+      "pos": "adjective",
+      "def": "Done without thinking, because you have done it many times before.",
+      "ar": "تلقائي",
+      "ex": "After a month, the morning walk felt <b>automatic</b>."
+    }
+  ],
+  "grammarTitle": "The passive voice — when the action matters more than the doer",
+  "grammarIntro": "In the passive, the person or thing receiving the action becomes the subject: be + past participle. The passive is everywhere in health and science writing, because what happens matters more than who does it.",
+  "grammar": [
+    {
+      "h": "Forming the passive",
+      "p": "The tense sits on 'be', not on the main verb — the past participle never changes.",
+      "ex": [
+        "A ten-minute walk <b>was added</b> to her morning. <span>(past)</span>",
+        "Vegetables <b>are included</b> in every lunch. <span>(present)</span>",
+        "Small habits <b>are built</b> one at a time."
+      ]
+    },
+    {
+      "h": "When to use it",
+      "p": "Use the passive when the doer is unknown, obvious, or simply not important.",
+      "ex": [
+        "She <b>was told</b> her blood pressure was too high. <span>(by her doctor — obvious, so 'by' is optional)</span>",
+        "Habits <b>are formed</b> by repetition, not by motivation."
+      ]
+    },
+    {
+      "h": "The passive softens advice and rules",
+      "p": "Describing what is done sounds gentler than ordering someone directly — useful when you give advice.",
+      "ex": [
+        "Smoking <b>is not allowed</b> in the hospital. <span>(softer than: You must not smoke)</span>",
+        "Your blood pressure should <b>be checked</b> every year."
+      ]
+    }
+  ],
+  "compare": {
+    "head": [
+      "Active",
+      "Passive"
+    ],
+    "rows": [
+      [
+        "The doctor told Sara the news.",
+        "Sara was told the news (by the doctor)."
+      ],
+      [
+        "Someone switched off her phone.",
+        "Her phone was switched off."
+      ],
+      [
+        "People form habits by repetition.",
+        "Habits are formed by repetition."
+      ]
+    ]
+  },
+  "phrases": [
+    {
+      "en": "If I were you, I'd get more sleep.",
+      "ar": "لو كنت مكانك، لنمت أكثر"
+    },
+    {
+      "en": "You'd feel better if you walked every day.",
+      "ar": "ستشعر بتحسّن لو مشيت كل يوم"
+    },
+    {
+      "en": "Why don't you try going to bed earlier?",
+      "ar": "لماذا لا تحاول النوم مبكرًا؟"
+    },
+    {
+      "en": "It's worth cutting down on sugar.",
+      "ar": "يستحق الأمر تقليل السكّر"
+    },
+    {
+      "en": "You should have your blood pressure checked.",
+      "ar": "ينبغي أن يُفحص ضغط دمك"
+    },
+    {
+      "en": "Take it one step at a time.",
+      "ar": "خُذ الأمر خطوة بخطوة"
+    }
+  ],
+  "dialogueTitle": "Giving advice to a friend — listen, then play Sara",
+  "dialogue": [
+    {
+      "who": "Mark",
+      "cls": "av-a",
+      "init": "M",
+      "text": "Sara, you look great! But honestly, I'm exhausted all the time. What should I do?"
+    },
+    {
+      "who": "Sara",
+      "cls": "av-b",
+      "init": "S",
+      "text": "How much sleep are you getting?"
+    },
+    {
+      "who": "Mark",
+      "cls": "av-a",
+      "init": "M",
+      "text": "About five hours. I work late, then I'm on my phone until midnight."
+    },
+    {
+      "who": "Sara",
+      "cls": "av-b",
+      "init": "S",
+      "text": "If I were you, I'd switch the phone off an hour before bed. That's what I did."
+    },
+    {
+      "who": "Mark",
+      "cls": "av-a",
+      "init": "M",
+      "text": "And what about exercise? I have no time at all."
+    },
+    {
+      "who": "Sara",
+      "cls": "av-b",
+      "init": "S",
+      "text": "Start with a ten-minute walk after lunch. Small habits are kept — the big plans are usually forgotten!"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Her phone ___ an hour before bed.",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "switched off",
+        "was switched off",
+        "is switch off",
+        "switch off by her yesterday"
+      ],
+      "a": 1,
+      "why": "The phone receives the action → passive: was switched off (past simple)."
+    },
+    {
+      "q": "Which sentence gives advice most politely?",
+      "qar": "أي جملة تقدّم النصيحة بألطف طريقة؟",
+      "opts": [
+        "Stop drinking coffee. Now.",
+        "You must to stop coffee.",
+        "If I were you, I'd cut down on coffee.",
+        "Coffee is bad and you are silly."
+      ],
+      "a": 2,
+      "why": "“If I were you, I'd…” is the classic soft, friendly way to advise someone."
+    },
+    {
+      "q": "People are more likely to ___ a habit when it is attached to a routine.",
+      "qar": "أكمل بالعبارة الصحيحة",
+      "opts": [
+        "stick to",
+        "switch off",
+        "cut down",
+        "survive on"
+      ],
+      "a": 0,
+      "why": "Stick to = keep doing something without giving up."
+    },
+    {
+      "q": "“Habits are formed by repetition.” This sentence is…",
+      "qar": "هذه الجملة...",
+      "opts": [
+        "active, because habits do something",
+        "passive — the action matters more than the doer",
+        "a question about the future",
+        "in the present continuous"
+      ],
+      "a": 1,
+      "why": "are formed = be + past participle → passive voice."
+    }
+  ],
+  "speakPrompt": "A friend tells you: “I'm always tired and I can't sleep well.” Give them three pieces of advice out loud — use “If I were you, I'd…”, “Why don't you…?” and one passive sentence."
+}

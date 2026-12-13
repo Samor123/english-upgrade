@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "id": "meet",
+  "audioPassage": "js/data/audio/meet-passage.mp3",
+  "audioDialogue": "js/data/audio/meet-dialogue.mp3",
+  "level": "B1",
+  "tag": "Everyday life",
+  "tagClass": "t1",
+  "title": "Meeting People & Small Talk",
+  "arTitle": "التعارف والمحادثة القصيرة",
+  "meta": "Reading · Present simple & continuous · 8 words",
+  "passageTitle": "The New Neighbour",
+  "passageSub": "A reading about the first conversation with someone new.",
+  "passage": [
+    "Last Saturday, I was carrying my shopping bags up the stairs when a woman smiled at me. “Hello! I’m Sarah. I’ve just moved in next door,” she said. I <span class='hl'>introduced</span> myself and we started talking.",
+    "Sarah works in a hospital and she has lived in three different cities. “People here are very <span class='hl'>friendly</span>,” she told me. “In my old <span class='hl'>neighbourhood</span>, nobody talked to each other.” We talked about our jobs, our families, and our <span class='hl'>hobbies</span>. Sarah loves gardening, and at the moment she is growing tomatoes on her small balcony.",
+    "Before she went inside, she <span class='hl'>invited</span> me for coffee the next day. “It’s always good to know your <span class='hl'>neighbours</span>,” she said. I agreed. A short, <span class='hl'>polite</span> conversation can be the start of a good friendship — you just have to say hello first."
+  ],
+  "checkQ": "What makes Sarah's new neighbourhood different from her old one?",
+  "checkA": "People talk to each other here. In her old neighbourhood, nobody talked to each other — that is why a simple “hello” matters so much in the text.",
+  "vocab": [
+    {
+      "w": "neighbour",
+      "pos": "noun",
+      "def": "A person who lives next to you or near you.",
+      "ar": "جار",
+      "ex": "Our new <b>neighbour</b> is very quiet."
+    },
+    {
+      "w": "introduce yourself",
+      "pos": "verb phrase",
+      "def": "To tell someone your name when you meet them for the first time.",
+      "ar": "يُعرّف بنفسه",
+      "ex": "Let me <b>introduce myself</b> — I'm Omar."
+    },
+    {
+      "w": "friendly",
+      "pos": "adjective",
+      "def": "Kind and pleasant to other people.",
+      "ar": "ودود",
+      "ex": "The shop assistant was <b>friendly</b> and helpful."
+    },
+    {
+      "w": "neighbourhood",
+      "pos": "noun",
+      "def": "The area around your home.",
+      "ar": "الحيّ / المنطقة السكنية",
+      "ex": "There is a lovely park in our <b>neighbourhood</b>."
+    },
+    {
+      "w": "hobby",
+      "pos": "noun",
+      "def": "Something you enjoy doing in your free time.",
+      "ar": "هواية",
+      "ex": "My favourite <b>hobby</b> is photography."
+    },
+    {
+      "w": "invite",
+      "pos": "verb",
+      "def": "To ask someone to come to a place or an event.",
+      "ar": "يدعو",
+      "ex": "They <b>invited</b> us to dinner on Friday."
+    },
+    {
+      "w": "polite",
+      "pos": "adjective",
+      "def": "Behaving in a kind way that shows respect for others.",
+      "ar": "مهذّب / لطيف",
+      "ex": "It is <b>polite</b> to say thank you."
+    },
+    {
+      "w": "at the moment",
+      "pos": "phrase",
+      "def": "Now, at this time (not usually).",
+      "ar": "في الوقت الحالي",
+      "ex": "She is busy <b>at the moment</b>."
+    }
+  ],
+  "grammarTitle": "Present simple vs. present continuous",
+  "grammarIntro": "The reading uses both tenses. The difference is simple: routines and facts take the present simple; things happening now take the present continuous.",
+  "grammar": [
+    {
+      "h": "Present simple — routines & facts",
+      "p": "Use it for habits, jobs and things that are generally true.",
+      "ex": [
+        "Sarah <b>works</b> in a hospital. <span>(her job — always true)</span>",
+        "People here <b>are</b> very friendly. <span>(a general fact)</span>"
+      ]
+    },
+    {
+      "h": "Present continuous — happening now",
+      "p": "Use am / is / are + verb-ing for actions in progress at this moment, or temporary situations.",
+      "ex": [
+        "At the moment she <b>is growing</b> tomatoes on her balcony. <span>(temporary, now)</span>",
+        "I <b>am carrying</b> my shopping bags. <span>(in progress)</span>"
+      ]
+    }
+  ],
+  "compare": {
+    "head": [
+      "Present simple",
+      "Present continuous"
+    ],
+    "rows": [
+      [
+        "every day, usually, always, often",
+        "now, at the moment, today, right now"
+      ],
+      [
+        "She works in a hospital.",
+        "She is working from home today."
+      ],
+      [
+        "He plays football on Fridays.",
+        "He is playing football now."
+      ]
+    ]
+  },
+  "phrases": [
+    {
+      "en": "Nice to meet you.",
+      "ar": "سررت بلقائك"
+    },
+    {
+      "en": "Where are you from?",
+      "ar": "من أين أنت؟"
+    },
+    {
+      "en": "What do you do for a living?",
+      "ar": "ما هي مهنتك؟"
+    },
+    {
+      "en": "How long have you lived here?",
+      "ar": "منذ متى تعيش هنا؟"
+    },
+    {
+      "en": "What do you like doing in your free time?",
+      "ar": "ماذا تحب أن تفعل في وقت فراغك؟"
+    },
+    {
+      "en": "It was lovely talking to you.",
+      "ar": "كان من اللطيف التحدث معك"
+    }
+  ],
+  "dialogueTitle": "Copy this dialogue — then say Sarah's part yourself",
+  "dialogue": [
+    {
+      "who": "Tom",
+      "cls": "av-a",
+      "init": "T",
+      "text": "Hi, I don't think we've met. I'm Tom — I live in number 12."
+    },
+    {
+      "who": "Sarah",
+      "cls": "av-b",
+      "init": "S",
+      "text": "Nice to meet you, Tom. I'm Sarah. I've just moved in."
+    },
+    {
+      "who": "Tom",
+      "cls": "av-a",
+      "init": "T",
+      "text": "Welcome to the street! What do you do?"
+    },
+    {
+      "who": "Sarah",
+      "cls": "av-b",
+      "init": "S",
+      "text": "I work in a hospital. And you?"
+    },
+    {
+      "who": "Tom",
+      "cls": "av-a",
+      "init": "T",
+      "text": "I'm a teacher. If you need anything, just knock on my door."
+    },
+    {
+      "who": "Sarah",
+      "cls": "av-b",
+      "init": "S",
+      "text": "That's very kind of you. Thank you!"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Sarah ___ in a hospital.",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "works",
+        "is work",
+        "working",
+        "work yesterday"
+      ],
+      "a": 0,
+      "why": "A job is a fact → present simple: she works."
+    },
+    {
+      "q": "At the moment, she ___ tomatoes on her balcony.",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "grows",
+        "is growing",
+        "grow",
+        "grew every day"
+      ],
+      "a": 1,
+      "why": "“At the moment” = happening now → present continuous: is growing."
+    },
+    {
+      "q": "Which sentence is the best way to start small talk with a new neighbour?",
+      "qar": "أي جملة هي الأفضل لبدء محادثة؟",
+      "opts": [
+        "Give me your phone number.",
+        "Hi! I'm Alex, I've just moved in next door.",
+        "Why did you move here?",
+        "You look tired today."
+      ],
+      "a": 1,
+      "why": "Introducing yourself politely is the natural, friendly opener."
+    },
+    {
+      "q": "“I've just moved in” means…",
+      "qar": "ماذا تعني هذه العبارة؟",
+      "opts": [
+        "I moved a long time ago",
+        "I moved very recently",
+        "I am moving tomorrow",
+        "I never move"
+      ],
+      "a": 1,
+      "why": "“Just” with the present perfect means a very recent action."
+    }
+  ],
+  "speakPrompt": "Introduce yourself to an imaginary new neighbour: your name, your job, one hobby, and one question for them."
+}

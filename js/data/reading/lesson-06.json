@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "tech",
+  "audioPassage": "js/data/audio/tech-passage.mp3",
+  "audioDialogue": "js/data/audio/tech-dialogue.mp3",
+  "level": "B2",
+  "tag": "Technology & opinions",
+  "tagClass": "t3",
+  "title": "Technology, Social Media & Expressing Opinions",
+  "arTitle": "التكنولوجيا ووسائل التواصل والتعبير عن الرأي",
+  "meta": "Reading · Reported speech & opinions · 8 words & phrases",
+  "passageTitle": "Life on the Screen",
+  "passageSub": "A reading about our phones, our attention, and what people really think.",
+  "passage": [
+    "The average person checks their phone more than a hundred times a day — or so a recent report claimed. Whether the number is exact or not, few of us would deny that screens have <span class='hl'>taken over</span> our free time. Notifications interrupt our work, our meals and even our conversations, and many people <span class='hl'>admit</span> that they <span class='hl'>scroll</span> through social media when they should be sleeping.",
+    "Not everyone agrees that this is a disaster. Supporters of technology <span class='hl'>point out</span> that social media allows families to <span class='hl'>stay in touch</span> across continents, and that small businesses can now <span class='hl'>reach</span> customers they could never have reached before. Critics, <span class='hl'>on the other hand</span>, <span class='hl'>argue</span> that constant connection is making us anxious and lonely. “We are connected to everyone,” one writer said, “and present with no one.”",
+    "Perhaps the truth lies somewhere in the middle. Technology itself is neither good nor bad — what matters is how it is used. When the writer was asked whether she had deleted her accounts, she replied that she hadn't; she had simply turned off her notifications. “I use my phone,” she explained. “It doesn't use me.”"
+  ],
+  "checkQ": "What is the writer's own solution to the problem of notifications?",
+  "checkA": "She hasn't deleted her accounts — she has simply turned off her notifications, so that she uses her phone instead of it using her.",
+  "vocab": [
+    {
+      "w": "take over",
+      "pos": "phrasal verb",
+      "def": "To take control of something.",
+      "ar": "يسيطر على",
+      "ex": "Screens have <b>taken over</b> our evenings."
+    },
+    {
+      "w": "scroll",
+      "pos": "verb",
+      "def": "To move text or images up or down on a screen.",
+      "ar": "يمرّر / يتصفّح بالتمرير",
+      "ex": "She <b>scrolled</b> through hundreds of photos before bed."
+    },
+    {
+      "w": "admit",
+      "pos": "verb",
+      "def": "To agree that something is true, especially something you would prefer to hide.",
+      "ar": "يعترف بـ",
+      "ex": "He <b>admitted</b> that he had made a mistake."
+    },
+    {
+      "w": "stay in touch",
+      "pos": "phrase",
+      "def": "To keep communicating with someone, even when you live far apart.",
+      "ar": "يبقى على تواصل",
+      "ex": "We <b>stay in touch</b> by video call every week."
+    },
+    {
+      "w": "reach",
+      "pos": "verb",
+      "def": "To succeed in contacting or communicating with a person or audience.",
+      "ar": "يصل إلى (جمهور / عملاء)",
+      "ex": "The advert <b>reached</b> two million people."
+    },
+    {
+      "w": "point out",
+      "pos": "phrasal verb",
+      "def": "To draw attention to a fact; to mention something important.",
+      "ar": "يُشير إلى / يُلفت النظر إلى",
+      "ex": "He <b>pointed out</b> that prices had risen."
+    },
+    {
+      "w": "argue",
+      "pos": "verb",
+      "def": "To give reasons for your opinion; to believe and state that something is true.",
+      "ar": "يرى / يحتجّ بأن",
+      "ex": "Critics <b>argue</b> that we are more anxious now."
+    },
+    {
+      "w": "on the other hand",
+      "pos": "phrase",
+      "def": "Used to introduce an opposite opinion or fact.",
+      "ar": "من ناحية أخرى",
+      "ex": "Phones connect us; <b>on the other hand</b>, they distract us."
+    }
+  ],
+  "grammarTitle": "Reported speech — and saying what you think",
+  "grammarIntro": "When we repeat what someone said, tenses usually move one step back. And when we give our own view, English offers phrases that sound firm without sounding rude.",
+  "grammar": [
+    {
+      "h": "Reported statements",
+      "p": "Use say (that)… — the present becomes past, will becomes would, can becomes could.",
+      "ex": [
+        "Direct: “I use my phone.” → She said (that) she <b>used</b> her phone.",
+        "Direct: “We are connected to everyone.” → The writer said we <b>were</b> connected to everyone."
+      ]
+    },
+    {
+      "h": "Reported questions",
+      "p": "Use ask + if / whether for yes–no questions, and keep statement word order — no inversion, no question mark.",
+      "ex": [
+        "Direct: “Have you deleted your accounts?” → She was asked <b>whether</b> she <b>had deleted</b> her accounts.",
+        "Direct: “Why are you tired?” → He asked why I <b>was</b> tired."
+      ]
+    },
+    {
+      "h": "Expressing opinions politely",
+      "p": "In my view…, It seems to me that…, As far as I'm concerned… — these introduce a personal view without claiming it is a fact.",
+      "ex": [
+        "<b>In my view</b>, the truth lies somewhere in the middle.",
+        "<b>As far as I'm concerned</b>, notifications should be off by default."
+      ]
+    }
+  ],
+  "compare": {
+    "head": [
+      "Direct speech",
+      "Reported speech"
+    ],
+    "rows": [
+      [
+        "“I am tired,” he said.",
+        "He said (that) he was tired."
+      ],
+      [
+        "“We will reply tomorrow,” they said.",
+        "They said they would reply the next day."
+      ],
+      [
+        "“Have you finished?” she asked.",
+        "She asked whether I had finished."
+      ]
+    ]
+  },
+  "phrases": [
+    {
+      "en": "In my view, phones should be banned at the dinner table.",
+      "ar": "في رأيي، ينبغي منع الهواتف على مائدة الطعام"
+    },
+    {
+      "en": "I see your point, but I don't completely agree.",
+      "ar": "أفهم وجهة نظرك، لكنني لا أوافق تمامًا"
+    },
+    {
+      "en": "As far as I'm concerned, social media is mostly positive.",
+      "ar": "بالنسبة لي، وسائل التواصل إيجابية في الغالب"
+    },
+    {
+      "en": "On the one hand…, on the other hand…",
+      "ar": "من ناحية... ومن ناحية أخرى..."
+    },
+    {
+      "en": "It seems to me that we check our phones too often.",
+      "ar": "يبدو لي أننا نتفقّد هواتفنا كثيرًا"
+    },
+    {
+      "en": "That's true up to a point, but what about privacy?",
+      "ar": "هذا صحيح إلى حدّ ما، لكن ماذا عن الخصوصية؟"
+    }
+  ],
+  "dialogueTitle": "A friendly disagreement — listen, then play Omar",
+  "dialogue": [
+    {
+      "who": "Layla",
+      "cls": "av-a",
+      "init": "L",
+      "text": "Did you see that report? It said people check their phones a hundred times a day!"
+    },
+    {
+      "who": "Omar",
+      "cls": "av-b",
+      "init": "O",
+      "text": "Honestly, that doesn't surprise me. In my view, notifications are designed to interrupt us."
+    },
+    {
+      "who": "Layla",
+      "cls": "av-a",
+      "init": "L",
+      "text": "I see your point, but social media helps my small business reach new customers."
+    },
+    {
+      "who": "Omar",
+      "cls": "av-b",
+      "init": "O",
+      "text": "That's true up to a point. But don't you think we're present with no one, as that writer said?"
+    },
+    {
+      "who": "Layla",
+      "cls": "av-a",
+      "init": "L",
+      "text": "She also said she hadn't deleted her accounts — she'd just turned off her notifications."
+    },
+    {
+      "who": "Omar",
+      "cls": "av-b",
+      "init": "O",
+      "text": "Fair enough. Maybe the answer isn't less technology — it's better habits."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "“I am busy,” she said. → She said that she ___ busy.",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "is",
+        "was",
+        "will be",
+        "am"
+      ],
+      "a": 1,
+      "why": "Reported speech moves one step back: am → was."
+    },
+    {
+      "q": "“Have you finished?” he asked. → He asked ___ I had finished.",
+      "qar": "اختر الإجابة الصحيحة",
+      "opts": [
+        "that",
+        "what",
+        "whether",
+        "did"
+      ],
+      "a": 2,
+      "why": "Yes–no questions are reported with if / whether — with statement word order."
+    },
+    {
+      "q": "Which sentence expresses an opinion, not a fact?",
+      "qar": "أي جملة تعبّر عن رأي وليس حقيقة؟",
+      "opts": [
+        "The report was published in June.",
+        "It seems to me that we use phones too much.",
+        "She turned off her notifications.",
+        "People check their phones every day."
+      ],
+      "a": 1,
+      "why": "“It seems to me that…” clearly marks a personal view."
+    },
+    {
+      "q": "“Critics argue that…” means the critics…",
+      "qar": "ماذا تعني هذه العبارة؟",
+      "opts": [
+        "shout at each other angrily",
+        "give reasons for their opinion",
+        "stop talking to each other",
+        "agree with everyone"
+      ],
+      "a": 1,
+      "why": "In discussion, argue = present reasons for a belief — not quarrel."
+    }
+  ],
+  "speakPrompt": "Give your opinion for one minute: “Social media does more harm than good.” Use “In my view…”, “On the one hand… on the other hand…”, and finish with your own conclusion."
+}

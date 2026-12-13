@@ -384,7 +384,7 @@ def check_pwa() -> None:
                 if file_part.startswith("icons/") and "?v=" not in rel:
                     fail(f"precached icon must carry a cache-busting '?v=' query: {rel}", "PWA")
             for required in ("index.html", "css/styles.css", "js/app.js",
-                             "js/data/index.json", "js/data/reading.json",
+                             "js/data/index.json", "js/data/reading/speaking.json",
                              "manifest.webmanifest"):
                 if required not in assets:
                     fail(f"PRECACHE must include {required}", "PWA")
@@ -418,14 +418,32 @@ def main() -> int:
     # Reading
     # ------------------------------------------------------------------
     reading_cfg = require(index, "reading", dict, "index") or {}
-    reading_file = reading_cfg.get("file")
-    if not non_empty(reading_file, "index reading", "file"):
-        reading_file = "js/data/reading.json"
-    reading = load(reading_file, "reading")
-    require(reading, "schemaVersion", int, "reading")
-    if reading.get("schemaVersion") != 1:
-        fail("schemaVersion must be 1", "reading")
-    reading_lessons = require(reading, "lessons", list, "reading") or []
+    if "file" in reading_cfg:
+        fail("the reading index has no tab-level 'file'; each entry carries its own 'file'", "index reading")
+    speaking_file = reading_cfg.get("speakingFile")
+    if speaking_file != "js/data/reading/speaking.json":
+        fail("reading speakingFile must be js/data/reading/speaking.json", "index reading")
+        speaking_file = "js/data/reading/speaking.json"
+    if (ROOT / "js/data/reading.json").exists():
+        fail("js/data/reading.json must not exist; reading lives in js/data/reading/", "reading")
+    speaking = load(speaking_file, "reading speaking")
+    require(speaking, "schemaVersion", int, "reading speaking")
+    if speaking.get("schemaVersion") != 1:
+        fail("schemaVersion must be 1", "reading speaking")
+    reading_entries_early = require(reading_cfg, "lessons", list, "index reading") or []
+    if len(reading_entries_early) != EXPECTED["reading_lessons"]:
+        fail(f"expected {EXPECTED['reading_lessons']} reading entries in the index", "index reading")
+    reading_lessons = []
+    for pos, entry in enumerate(reading_entries_early, 1):
+        if not isinstance(entry, dict):
+            continue
+        expected_file = f"js/data/reading/lesson-{pos:02d}.json"
+        if entry.get("file") != expected_file:
+            fail(f"file must be {expected_file}", f"index reading {pos}")
+            continue
+        lesson = load(entry.get("file"), f"reading lesson {pos}")
+        if lesson:
+            reading_lessons.append(lesson)
     if len(reading_lessons) != EXPECTED["reading_lessons"]:
         fail(f"expected {EXPECTED['reading_lessons']} reading lessons (found {len(reading_lessons)})", "reading")
 
@@ -436,6 +454,9 @@ def main() -> int:
         if not isinstance(L, dict):
             fail("lesson must be an object", ctx)
             continue
+        require(L, "schemaVersion", int, ctx)
+        if L.get("schemaVersion") != 1:
+            fail("schemaVersion must be 1", ctx)
         for key in ("id", "level", "tag", "tagClass", "title", "arTitle", "meta",
                     "passageTitle", "passageSub", "passage", "checkQ", "checkA",
                     "vocab", "grammarTitle", "grammarIntro", "grammar", "compare",
@@ -597,7 +618,7 @@ def main() -> int:
     if uncovered_vocab:
         fail(f"READING_VOCAB lists lesson(s) {uncovered_vocab} that are not in the reading data", "reading")
 
-    toolkit = reading.get("speakingToolkit")
+    toolkit = speaking.get("speakingToolkit")
     if not isinstance(toolkit, list) or len(toolkit) != EXPECTED["speaking_cards"]:
         fail(f"expected {EXPECTED['speaking_cards']} speaking toolkit cards", "reading")
     else:
@@ -612,7 +633,7 @@ def main() -> int:
                 else:
                     non_empty(card.get(key), cc, key)
 
-    challenges = reading.get("challenges")
+    challenges = speaking.get("challenges")
     if not isinstance(challenges, list) or len(challenges) != EXPECTED["challenges"]:
         fail(f"expected {EXPECTED['challenges']} speaking challenges", "reading")
     else:
@@ -912,8 +933,8 @@ def main() -> int:
             for key in ("level", "tag", "tagClass", "title", "arTitle", "meta"):
                 if entry.get(key) != source.get(key):
                     fail(f"'{key}' does not match the reading data", ec)
-            if entry.get("file") != reading_file:
-                fail(f"file must be {reading_file}", ec)
+            if entry.get("file") != f"js/data/reading/lesson-{i:02d}.json":
+                fail(f"file must be js/data/reading/lesson-{i:02d}.json", ec)
 
     # ------------------------------------------------------------------
     # Report

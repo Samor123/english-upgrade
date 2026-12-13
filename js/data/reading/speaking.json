@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "speakingToolkit": [
+    {
+      "title": "Start any conversation",
+      "description": "The first ten seconds are the hardest. These two lines open almost any friendly chat.",
+      "prompt": "“Hi, I'm Albert. Nice to meet you. Where are you from?”",
+      "speech": "Hi, I'm Albert. Nice to meet you. Where are you from?"
+    },
+    {
+      "title": "Keep it going",
+      "description": "Good speakers ask follow-up questions. After any answer, add one of these.",
+      "prompt": "“Really? How long have you done that?” · “That sounds interesting — tell me more.”",
+      "speech": "That sounds interesting. Tell me more."
+    },
+    {
+      "title": "Buy yourself time",
+      "description": "Native speakers pause too — they just fill the pause politely instead of going silent.",
+      "prompt": "“Let me think…” · “That's a good question.” · “Well, in my opinion…”",
+      "speech": "That's a good question. Well, in my opinion, travelling by train is better."
+    },
+    {
+      "title": "Finish politely",
+      "description": "Ending well is a skill. Close the conversation warmly, never suddenly.",
+      "prompt": "“It was lovely talking to you. I hope to see you again soon.”",
+      "speech": "It was lovely talking to you. I hope to see you again soon."
+    },
+    {
+      "title": "Give your opinion",
+      "description": "At B2, opinions need structure: a view, a reason, and a balance. These openers do all three.",
+      "prompt": "“In my view, … because …” · “On the other hand, …”",
+      "speech": "In my view, working from home is better, because it saves time. On the other hand, offices are better for teamwork."
+    },
+    {
+      "title": "Disagree politely",
+      "description": "Strong speakers challenge ideas, not people. Soften the disagreement before you state your own view.",
+      "prompt": "“I see your point, but…” · “That's true up to a point, however…”",
+      "speech": "I see your point, but I don't completely agree. That is true up to a point, however, cost matters too."
+    },
+    {
+      "title": "Give advice like a friend",
+      "description": "Orders create resistance; suggestions create change. These frames make advice welcome.",
+      "prompt": "“If I were you, I'd…” · “Why don't you try…?” · “It's worth…”",
+      "speech": "If I were you, I would switch off your phone an hour before bed. Why don't you try it for a week?"
+    },
+    {
+      "title": "Report what others said",
+      "description": "Discussions are full of other people's words. Report them accurately — one tense back.",
+      "prompt": "“She said that she had tried it.” · “He pointed out that…”",
+      "speech": "She said that she had tried it for a month. He pointed out that most people give up too early."
+    }
+  ],
+  "challenges": [
+    {
+      "title": "Your 7-day speaking challenge — B1",
+      "intro": "Ten minutes a day is enough. Small, daily, out loud — that is what moves you from B1 reading to B1 speaking.",
+      "days": [
+        {
+          "label": "Days 1–2:",
+          "text": "Read Lesson 1 aloud twice. Record yourself on your phone and listen back."
+        },
+        {
+          "label": "Days 3–4:",
+          "text": "Learn the dialogue by heart. Say your part without looking."
+        },
+        {
+          "label": "Day 5:",
+          "text": "Describe your own day in English for two minutes — use the phrases from Lesson 3."
+        },
+        {
+          "label": "Days 6–7:",
+          "text": "Do all three quizzes. Aim for 10 out of 12, then repeat the ones you missed."
+        }
+      ]
+    },
+    {
+      "title": "Your 7-day speaking challenge — B2",
+      "intro": "Ten minutes a day is enough. At B2 the goal shifts: not just speaking, but arguing a case, advising a friend, and holding your own in a discussion.",
+      "days": [
+        {
+          "label": "Days 1–2:",
+          "text": "Read Lesson 1 aloud twice. Then do the interview speaking task without preparing your answers first."
+        },
+        {
+          "label": "Days 3–4:",
+          "text": "Learn the advice dialogue by heart. Say Sara's part without looking — then give the same advice in your own words."
+        },
+        {
+          "label": "Day 5:",
+          "text": "Speak for two minutes on “Social media does more harm than good” — use the opinion phrases from Lesson 3."
+        },
+        {
+          "label": "Days 6–7:",
+          "text": "Do all three quizzes. Aim for 10 out of 12, then repeat the ones you missed."
+        }
+      ]
+    }
+  ]
+}
