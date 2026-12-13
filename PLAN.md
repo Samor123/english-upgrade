@@ -33,6 +33,7 @@
 - Topic 4 (Once — Every Use) APPROVED 2026-12-13: Albert asked for every use of "once" and ordered it made a Grammar lesson in the page, on his condition that it be professional and cover all used meanings. Built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle, hostile-reviewed by two independent agents (language/curriculum and format/consistency; both returned FAIL on the first draft — twelve blockers, nineteen should-fixes and polish notes, every one fixed directly), final-reviewed by the main agent and approved. 8 steps, 135 example units, 10 questions, 0 Arabic, British English. Approved file `grammar-topic-04.json` (45,569 bytes, SHA-256 `72b2236109a1a08267c99e6eb607431b8bc99e72e9e84c3c0c872a8e3dff4498`), supplied in the repository root with this plan; Stage 10 copies it verbatim into `js/data/grammar/topic-04.json` and deletes the root copy.
 - Stage 9 done (2026-12-13): Reading Lesson 7 (The Big Bounce) merged verbatim as the seventh lesson in `js/data/reading.json` (16 words, 6 phrases, 4 questions; SHA-256 verified), index entry added, hero/stats/docs updated, shell VERSION `2026-12-13.1`. Code commit `426ac9c`; live at https://samor123.github.io/english-upgrade/.
 - Stage 10 done (2026-12-13): Grammar Topic 4 (Once) is in the repo as `js/data/grammar/topic-04.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 135 example units, 10 questions). Code commit `882f35d`; live at https://samor123.github.io/english-upgrade/.
+- Stage 11 done (2026-12-13): Reading audio — Albert's 14 recorded MP3s (one passage + one dialogue per lesson) adopted as the Reading listen source with a play/stop toggle: audio-first with speech-synthesis fallback, on-demand offline caching, and a validator audio check. Code commit `4bbd82f`; live at https://samor123.github.io/english-upgrade/.
 - Next: none — future stages will be added when Albert asks (see "Future stages").
 
 ## Goal
@@ -760,6 +761,28 @@ Albert asked for every use of "once" and ordered it made a Grammar lesson in the
 - `python scripts/validate.py` prints PASS: Reading 7 lessons / 64 words / 42 phrases / 28 questions; Writing 12 lessons / 70 steps / 120 questions; Grammar topics 1–4: 8 steps and 10 questions each, with 153, 151, 115 and 135 example units.
 - Local HTTP: `/` serves `Four topics so far` and stat 4; `topic-04.json` parses with heading "Lesson 4 — Once", 8 steps and 10 questions; spot-checks Q1 ("We meet ___ a week, every Monday." → "once"), Q6 ("once in a blue moon"), Q10 ("once removed") passed with valid 10/10 answer keys; Topics 1–3 regression passed; Reading (7 lessons) and all 12 Writing lessons parse; `sw.js` serves `2026-12-13.2` and all 14 `?v=` values (7 sw.js + 4 manifest + 3 index.html) match it.
 - Live (after one Pages propagation retry): `/` serves `Four topics so far` with stat 4; `js/data/grammar/topic-04.json` returns HTTP 200 (45,569 bytes) with the approved SHA-256; `js/data/index.json` serves 4 grammar entries; `sw.js` serves `2026-12-13.2`; `grammar-topic-04.json` in the root returns 404.
+
+## Stage 11 — Reading audio: recorded passage & dialogue MP3s with play/stop toggle (done 2026-12-13)
+
+Albert's direct order (2026-12-13): he placed 14 recorded MP3 files in `js/data/audio/` and ordered them adopted as the Reading texts' audio in the smartest way, with Listen toggling play/stop on a second press.
+
+### 11.1 What was built
+- `js/data/audio/` (new): the 14 recordings Albert supplied — `{meet,travel,daily,interview,health,tech,bounce}-passage.mp3` and `{meet,travel,daily,interview,health,tech,bounce}-dialogue.mp3` (ID3 MP3s, 405KB–3.57MB each, about 16.5MB total), committed as supplied, unedited.
+- `js/data/reading.json` (replacement, additions only): each of the 7 lessons gained `audioPassage` and `audioDialogue` (relative MP3 paths) — 14 inserted lines, 0 deletions, no lesson text touched.
+- `js/app.js` (replacement): a unified playback controller — a listen button plays its recorded MP3 when the data wires one (`data-audio`), otherwise device speech synthesis with the existing en-GB preference. Pressing the playing button again stops playback; starting any sound stops the previous one; switching lessons or tabs stops playback. An audio error falls back to speech synthesis automatically. The passage Listen button and the dialogue Play-all button carry both `data-audio` and `data-speak`; every other listen button (words, phrases, dialogue lines, toolkit, Writing/Grammar) is speech synthesis as before.
+- `sw.js` (replacement): a dedicated `AUDIO_CACHE` — recordings are fetched on demand and cached after the first play, so they work offline; Range requests (seeking/streaming) bypass the cache so a 206 partial response is never stored. `VERSION` bumped to `2026-12-13.3`; all 14 icon `?v=` URLs (7 in the `sw.js` precache, 4 in `manifest.webmanifest`, 3 in `index.html`) updated to match.
+- `scripts/validate.py` (replacement): an optional `audioPassage`/`audioDialogue` check — when present, the file must exist, be non-empty and carry an MP3 signature (ID3 or frame sync); the report gains an `Audio:` line.
+- `css/styles.css` (replacement): a playing-state cue (amber ring on `.listen-btn.playing`, amber `.icon-btn.playing`) — the button label itself switches to Stop, so the state is also textual.
+- `AGENTS.md`, `README.md` (replacements): the audio layer documented (structure, §9.2 optional fields, validation, offline behaviour).
+- No content, count or lesson-text change: every validator total is unchanged.
+
+### 11.2 Outcome (2026-12-13)
+- Code commit `4bbd82f` ("Reading audio: wire recorded passage and dialogue MP3s with play/stop toggle") pushed to `main`; live at https://samor123.github.io/english-upgrade/.
+- `js/data/reading.json` diff: 14 insertions, 0 deletions.
+- `python scripts/validate.py` prints PASS: Reading 7 lessons / 64 words / 42 phrases / 28 questions; Audio: 7 passage + 7 dialogue recordings, all present; Writing 12 lessons / 70 steps / 120 questions; Grammar topics 1–4 unchanged.
+- `node --check` on `js/app.js` and `sw.js`: clean, no output, exit 0.
+- Local HTTP: `/`, `reading.json`, `app.js`, `sw.js` return 200; `reading.json` parses with 7 lessons and 14/14 audio fields wired; both sampled MP3s serve 200 as `audio/mpeg`; `sw.js` serves `2026-12-13.3` with `AUDIO_CACHE` and the Range bypass.
+- Live (after one Pages propagation retry): `/` returns 200; `sw.js` serves `2026-12-13.3`; both sampled MP3s return 200 as audio; live `reading.json` serves 7 lessons with 14/14 audio fields wired.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
