@@ -41,7 +41,8 @@
 - Stage 13 done (2026-12-13): CI signal and branch protection — new `validate` workflow runs on push/PR to `main` (Python 3.15 + Node 26, PASS + two `node --check`), first green run watched, branch protection requiring `validate` applied and verified. Code commit `3447152`; live at https://samor123.github.io/english-upgrade/.
 - Stage 14 done (2026-12-13): VERSION single-source — new `scripts/bump_version.py` computes the shell VERSION from the UTC date and rewrites every `?v=` in lockstep; the validator enforces every discovered `?v=` equals `var VERSION` with no hardcoded count; one shell bump `2026-12-13.4` → `2026-12-13.5` performed through the script. Code commit `8793cbe`; live at https://samor123.github.io/english-upgrade/.
 - Stage 15 done (2026-12-13): modular engine — `js/app.js` split into 9 files (`js/core.js` … `js/init.js`, same behaviour); validator + workflow enforce the split; shell VERSION `2026-12-13.6`. Code commit `b3ac772`; live at https://samor123.github.io/english-upgrade/.
-- Next: Stage 16 — Data + audio integrity checks (growth hygiene). Execute only this stage, then update this plan and STOP.
+- Stage 16 done (2026-12-13): data + audio integrity checks — orphan/missing guards both directions, stray-file guard, per-file size budgets from committed sizes, MP3 signature kept with no duration estimation; validator + AGENTS.md only, no content or shell change. Code commit `9d638d5`; live at https://samor123.github.io/english-upgrade/.
+- Next: Stage 17 — List to detail navigation. Execute only this stage, then update this plan and STOP.
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -1282,7 +1283,7 @@ replacing `<script src="js/app.js" defer>` (`index.html` line 23):
 - CI run `49155257029` watched green (`validate data`, `check engine JS` loop over all 9, `check sw.js`). Run URL: https://github.com/Samor123/english-upgrade/actions/runs/49155257029. Pages deploy `49155255897` first attempt failed transiently at the Deploy step (`syncing_files` → "Deployment failed, try again later", build 22s fine — infra, not code); rerun succeeded (deploy 5m57s).
 - Live (after rerun + propagation): `/sw.js` serves `2026-12-13.6` with the 9-engine precache; `/` serves heroes + floating button; `index.json` serves 7 reading + `speakingFile` + 4 grammar; `js/core.js`/`js/init.js` 200 with modular content; `js/app.js` 404; `lesson-07.json` (bounce, 16 words), `writing/lesson-02.json` and `grammar/topic-04.json` 200.
 
-## Stage 16 — Data + audio integrity checks (growth hygiene)
+## Stage 16 — Data + audio integrity checks (growth hygiene) (done 2026-12-13)
 
 ### Why
 Content additions are the growth path (one JSON + one index entry). As files
@@ -1350,6 +1351,15 @@ zero bytes to a worktree MP3 copy → budget FAIL (also proves bounds bite
 without touching real audio). Each FAIL→restore→PASS logged in the outcome.
 - Validator PASS on the clean tree. Push, verify live, then mark Stage 16
   done, set `Next: Stage 17`, commit the plan on its own, push, and STOP.
+
+### 16.3 Outcome (2026-12-13)
+- Code commit `9d638d5` (`9d638d52109f9173d18d222e73b7f0d87abe8e48`, "Stage 16: data and audio integrity checks (growth hygiene)") pushed to `main`; live at https://samor123.github.io/english-upgrade/.
+- `scripts/validate.py` (replacement): new `SIZE_BUDGETS` table with 39 rows (7 reading + speaking + 12 writing + 4 grammar + index + 14 MP3s), each `[floor(0.5 x measured), ceil(2 x measured)]` from sizes measured at execution time (reading 8,152 / 8,467 / 8,264 / 10,448 / 9,749 / 10,122 / 13,810 B; speaking 4,770 B; writing 22,755 / 36,804 / 32,703 / 36,747 / 36,746 / 37,328 / 39,590 / 41,651 / 41,850 / 43,897 / 38,962 / 40,885 B; grammar 41,415 / 49,398 / 41,465 / 45,748 B; index 15,765 B; audio 844,397 / 3,570,797 / 405,197 / 1,199,117 / 682,637 / 1,572,557 / 790,637 / 1,735,757 / 474,797 / 1,129,037 / 746,957 / 1,639,277 / 538,637 / 1,242,797 B totalling 16,572,598 B), with the same verified-count discipline as `GRAMMAR_TOPICS`/`READING_VOCAB`. New integrity block: disk-vs-index orphan/missing checks with distinct messages per direction plus duplicate-file guard; audio disk-vs-wired checks (dotfiles and non-MP3 helpers ignored); stray `*.json` guard under `js/data/reading/` with the old combined-file guard kept; per-file budget enforcement with missing-row and uncovered-row guards. `AGENTS.md` (replacement): §10 gains one paragraph documenting the orphan rules, the budgets table + formula + lawful-growth procedure, and the no-duration rationale. No engine, no lesson, no content, no audio, no VERSION bump.
+- `python scripts/validate.py` prints PASS: Reading 7 lessons / 64 words / 42 phrases / 28 questions; Audio 7 passage + 7 dialogue; Writing 12 / 70 / 120; Grammar topics 1-4: 8 steps + 10 questions each (153/151/115/135). `node --check` clean on all 9 engine files + `sw.js`.
+- Bite proofs (worktree `wt16` from HEAD with the new validator copied in, each FAIL->restore->PASS logged): (a) added valid-JSON `js/data/reading/lesson-99.json` -> `FAIL — 1 error(s)` with `reading orphan: orphan data file js/data/reading/lesson-99.json has no index entry`, restored -> PASS; (b) pointed one index `file` at `js/data/writing/lesson-99.json` -> FAIL with `writing orphan: index entry points to missing file js/data/writing/lesson-99.json` (plus the expected orphan/budget companions), restored -> PASS; (c) appended 1 MiB of zero bytes to the worktree `daily-dialogue.mp3` copy (405,197 -> 1,453,773 B) -> `FAIL — 1 error(s)` with `budget: js/data/audio/daily-dialogue.mp3 size 1453773 bytes is outside the committed budget [202598, 810394]`, restored via `git checkout` -> PASS. Worktree removed; main-tree `git status --porcelain` showed only `M AGENTS.md` + `M scripts/validate.py`. Zero-reference: `reading.json` hits only in `scripts/validate.py` (the kept guard) — `AGENTS.md` carries no literal after the combined-file reword.
+- Local HTTP: shell + `index.json` + `speaking.json` + lesson samples 200 with valid JSON; all byte sizes match the budget measurements.
+- CI run `49157790248` watched green (`validate data`, `check engine JS`, `check sw.js` all pass). Run URL: https://github.com/Samor123/english-upgrade/actions/runs/49157790248.
+- Live (site byte-identical by design, no shell change): `/` returns 200; `/sw.js` still serves `VERSION "2026-12-13.6"`.
 
 ## Stage 17 — List to detail navigation (APPROVED 2026-12-13)
 
