@@ -44,7 +44,9 @@
 - Stage 16 done (2026-12-13): data + audio integrity checks — orphan/missing guards both directions, stray-file guard, per-file size budgets from committed sizes, MP3 signature kept with no duration estimation; validator + AGENTS.md only, no content or shell change. Code commit `9d638d5`; live at https://samor123.github.io/english-upgrade/.
 - Stage 17 done (2026-12-13): list-to-detail navigation — single-column pickers, hash routes (`#/reading`, `#/writing`, `#/grammar` + details), back bar with card scroll-back, invalid-hash fallback to lists; shell VERSION `2026-12-13.7`. Code commit `c30083d`; live at https://samor123.github.io/english-upgrade/.
 - Stage 18 done (2026-12-13): writing single list — removed the duplicated flat picker, kept the phased roadmap (12 cards); shell VERSION `2026-12-13.8`. Code commit `5b10166`; live at https://samor123.github.io/english-upgrade/.
-- Next: none — future stages will be added when Albert asks (see "Future stages").
+- Stage 19 APPROVED 2026-12-13 (queued, not started): learning flow and growth readiness — detail polish, browser progress memory, previous/next navigation, validator growth refactor, hero growth guard, generic Writing CSS and docs. Drafted from Albert's approved priorities (quiz accessibility explicitly excluded). Hostile-reviewed by two independent agents: both returned FAIL (14 blockers + 16 should-fixes on UX; 9 blockers + 14 should-fixes on engineering); every distinct issue was fixed or explicitly resolved, including splitting the network-gated font work into Stage 20. Final-reviewed and approved. No code started.
+- Stage 20 APPROVED 2026-12-13 (queued after Stage 19): self-hosted fonts — 14 unique WOFF2 files (413,776 bytes measured), 62 `@font-face` blocks and three OFL licences, all verified available. Split from Stage 19 because the reviewers found that a font-download failure would abort the learning-flow work (non-atomic). Execute only after Stage 19 is done.
+- Next: Stage 19 — Learning flow and growth readiness (then Stage 20 — Self-hosted fonts).
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -1002,9 +1004,14 @@ STOP. No lesson content changes in any of these stages unless the stage says
 so explicitly. Order dependencies between stages are stated inside each
 stage; where unstated, stages are independent. Stages 13–17 below: the
 first four harden engineering; Stage 17 reshapes navigation per Albert's
-order (list views + detail views with hash routes). After Stage 17, "Next"
-returns to none until Albert orders more (content additions follow the
-AGENTS.md contract: one JSON file + one index entry, then validate, publish, verify live).
+order (list views + detail views with hash routes). Stages 19–20 implement the
+priorities Albert approved on 2026-12-13: Stage 19 is the learning flow and
+growth readiness; Stage 20 is the self-hosted fonts, split off because the font
+work is network-gated and must not abort the learning-flow stage. Each stage
+runs alone on the trigger phrase; Stage 20 starts only after Stage 19's outcome
+is recorded. Content additions still follow the AGENTS.md contract (one JSON
+file + one index entry + the verified-count and budget rows + the hero number,
+then validate, publish, verify live).
 
 ## Stage 13 — CI signal and branch protection (done 2026-12-13)
 
@@ -1548,3 +1555,625 @@ Professional choice: keep the phased roadmap, remove the flat picker. The roadma
 - Local smoke passed as specified in §18.2 (12 roadmap cards single-column, picker container absent, detail heading/quiz/back correct, back-scroll rect 0–186, Reading/Grammar regression clean, zero console errors).
 - CI run `49161701205` watched green. Run URL: https://github.com/Samor123/english-upgrade/actions/runs/49161701205. Pages deploy `49161700440` succeeded first attempt (deploy 3m37s).
 - Live: `/sw.js` serves `2026-12-13.8`; `#/writing` shows 12 roadmap cards with no picker container and an empty lesson root; `#/writing/5` renders quiz 10 with the back bar and the correct title.
+
+## Stage 19 — Learning flow and growth readiness (approved 2026-12-13, queued)
+
+APPROVAL RECORD: drafted 2026-12-13 from Albert's approved priorities
+(detail polish, progress memory, previous/next navigation, self-hosted fonts;
+quiz accessibility explicitly excluded). Hostile-reviewed by two independent
+agents. Reviewer A (UX/product) returned FAIL with 14 blockers + 16
+should-fixes; Reviewer B (engineering) returned FAIL with 9 blockers + 14
+should-fixes. Every distinct issue was fixed in this specification or
+explicitly resolved: the network-gated font work was split into Stage 20 so a
+font-download failure cannot abort the learning-flow stage (Reviewer B
+blocker); the temporary draft file was deleted before validation (both
+reviewers); the Writing display order now comes from the phases (both
+reviewers); the progress model was made per-tab and read-modify-write; the
+route now has a token and only mutates chrome after a successful render; the
+"finished" wording became "quizzes completed"; the growth simulations now
+include a browser smoke and bite proofs; the hero check covers nine derived
+values plus the three static Grammar figures. Final-reviewed and approved by
+the main agent. Execute on Albert's trigger phrase, one stage per run. No code
+has started.
+
+Albert's order (2026-12-13): make the priorities from the app review a plan
+item, excluding quiz accessibility. The number of lessons will grow gradually,
+so the item must not assume fixed totals. Stage 20 (self-hosted fonts) is the
+same order, split for atomicity as the hostile review required.
+
+### Why
+
+The app is now a list/detail learning app, but it still behaves like a static
+brochure: a lesson opens with the tab hero above it, the first Reading/Grammar
+card looks selected, the back control is an unstyled browser button, answers
+vanish on reload, there is no previous/next flow, and adding a lesson still
+means editing CSS, hero counts, the validator's fixed totals and the router's
+`1..12` fallback. This stage makes the learning flow real and the growth path
+honest. It does not touch fonts (Stage 20) and does not touch quiz
+accessibility (Albert's exclusion).
+
+### 19.1 Growth contract (normative, append-only)
+
+New lessons are appended at the end of their tab's order. Inserting a lesson
+mid-course is a curriculum change that renumbers `order`/numbers and is outside
+this contract. Adding one appended lesson requires exactly:
+
+- one new JSON file in the tab's data folder, named `lesson-*.json` (Reading,
+  Writing) or `topic-*.json` (Grammar);
+- one new index entry in `js/data/index.json`, placed in display order (and,
+  for Writing, appended to the matching phase's `lessons` array);
+- one verified-count row in `READING_VOCAB`, `WRITING_LESSONS` or
+  `GRAMMAR_TOPICS`;
+- one size-budget row in `SIZE_BUDGETS` for the new lesson JSON and one for
+  every new MP3 (a Reading lesson that reuses existing recordings adds no MP3
+  row; a real lesson with its own recordings adds one per file);
+- the affected hero `data-stat` number(s) (Reading 4, Writing 4, Grammar
+  `topics` only); the validator names the key if forgotten.
+
+The engine, `css/styles.css`, `index.html` structure, the routes, the service
+worker and the docs need no per-lesson edit. The `READING_VOCAB`,
+`WRITING_LESSONS`, `GRAMMAR_TOPICS` and `SIZE_BUDGETS` tables remain the
+amanah: a lesson with no row still fails. The `index.json` budget row is
+re-measured only when a content addition pushes the file outside its committed
+bounds; the projected size after removing the dead picker fields is 11,551
+bytes, inside today's [7,882, 31,530].
+
+### 19.2 What changes
+
+#### A. Validator growth refactor (`scripts/validate.py`, replacement)
+
+1. Remove `EXPECTED["reading_lessons"]`, `reading_words`, `reading_phrases`,
+   `reading_questions`, `writing_lessons`, `writing_steps` and
+   `writing_questions`; keep `speaking_cards: 8` and `challenges: 2`. Remove
+   every use of the removed keys, including the early reading count check, the
+   reading totals block, the writing count check, the writing totals block and
+   the later index/route reading count re-check. After the edit,
+   `grep "EXPECTED\[" scripts/validate.py` may show only `speaking_cards` and
+   `challenges`; any other occurrence is a bug.
+2. Reading:
+   - Keep the `lesson-*.json` filename convention (the disk/orphan and stray
+     guards already use it); remove BOTH position-equality checks that require
+     `lesson-{pos:02d}.json` (the early load loop and the later index
+     consistency loop). A file is identified by its index entry, not by its
+     position.
+   - Keep `order == 1-based index position` (append-only display order).
+   - Require at least one Reading entry; derive the lesson count. Keep every
+     existing field, audio, vocab (`READING_VOCAB[id]` required), phrase (6)
+     and quiz (4) check.
+3. Writing:
+   - Require at least one Writing entry; remove the fixed count.
+   - Add `WRITING_LESSONS` verified table:
+     `{1: {steps: 4, questions: 10}, 2: {steps: 6, questions: 10}, ...,
+     12: {steps: 6, questions: 10}}`. A lesson whose number has no row FAILs
+     with a message naming `WRITING_LESSONS`. A lesson's steps and quiz count
+     are checked against its row; the totals are derived.
+   - Numbers: positive integers (remove the `1..12` bound), unique, strictly
+     increasing in the index array. The flattened phase order (phases in
+     order, each phase's `lessons` in order) must equal the index number order
+     exactly; this makes the roadmap order and the detail nav order the same.
+     Every phase lesson must resolve to an index entry.
+   - Keep the `lesson-*.json` filename convention; remove any position-based
+     filename rule; require every file unique and mapped to exactly one entry.
+4. Grammar: keep `GRAMMAR_TOPICS` per topic; require at least one topic,
+   positive unique numbers, strictly increasing in the index array. The totals
+   are derived.
+5. Add one global lesson-id check across all tabs: every lesson `id` is
+   unique repo-wide and matches `^[a-z0-9-]+$` (progress storage keys on it).
+6. Remove the dead Writing `picker*` fields from all 12 index entries
+   (`pickerTag`, `pickerTagClass`, `pickerTitle`, `pickerDescription`,
+   `pickerMeta`) and from the validator's required/non-empty/tagClass checks.
+   Keep `roadmapTag`, `roadmapTagClass`, `ready`, `roadmapTitle`,
+   `roadmapDescription`, `roadmapMeta`. Re-measure `index.json`; update its
+   `SIZE_BUDGETS` row only if the size is outside the committed bounds.
+7. `report()` must stop printing hardcoded totals. Keep module-level summary
+   values set by `main()` for Reading (lessons/words/phrases/questions) and
+   Writing (lessons/steps/questions), and print those; Grammar already prints
+   its derived per-topic stats. The "Reading 7 / Writing 12 / 70 / 120" strings
+   are removed.
+8. Hero check (see B) runs after the data checks; it compares the nine derived
+   `data-stat` values and their exact labels, plus the three exact static
+   Grammar fragments. A missing, extra, duplicated, mislabelled or wrong value
+   FAILs with the key name.
+9. Router growth fix: in `js/tabs.js` `parseHash`, the pre-index Writing
+   fallback `n >= 1 && n <= 12` becomes `n >= 1` (the index is loaded before
+   parsing in `renderRoute`; the branch is defensive only). `parseHash` also
+   gains an optional hash-string argument for stored-progress validation (see
+   F.6).
+
+#### B. Hero growth guard (`index.html` + validator)
+
+Add exact `data-stat` attributes (the numbers stay static; the validator is
+the guard; no JS writes them):
+
+- Reading: `reading.lessons`, `reading.words`, `reading.phrases`,
+  `reading.questions`.
+- Writing: `writing.lessons`, `writing.ready`, `writing.steps`,
+  `writing.questions`.
+- Grammar: `grammar.topics`.
+
+Labels (exact `<span>` text): `full lessons`, `words in context`,
+`speaking phrases`, `checked questions`; `lessons`, `ready now`,
+`steps across the course`, `questions`; `topics so far`.
+
+The Grammar `8` (steps per topic), `70+` (examples lower bound) and `10`
+(practice questions per topic) remain static schema figures and are checked as
+three exact fragments (`<b>8</b><span>steps, easy → hard</span>`,
+`<b>70+</b><span>examples</span>`,
+`<b>10</b><span>practice questions</span>`). They are not derived counts; a
+future schema change updates them and AGENTS §9.4 in the same content stage.
+The total number of `<b>` elements inside `.hero-stats` must be 12: 9 with
+`data-stat` and 3 static. This prevents a stray number or a mislabelled stat.
+
+#### C. Shell copy growth-proof (exact replacements)
+
+- Reading lead: `Seven lessons across B1 and B2 — real texts with vocabulary,
+  grammar, phrases, dialogues and checked practice.` becomes `B1 and B2
+  lessons — real texts with vocabulary, grammar, phrases, dialogues and
+  checked practice.`
+- Writing lead: `Twelve lessons in three phases — from one clear sentence to
+  professional writing.` becomes `A phased course — from one clear sentence to
+  professional writing.`
+- Writing section-sub: `Twelve lessons, in order, in three phases — each one
+  builds on the lesson before it. Work through them in this order: foundations
+  first, professional writing last.` becomes `Lessons in order, in phases —
+  each one builds on the lesson before it. Work through them in this order:
+  foundations first, professional writing last.`
+- Grammar lead: `Four topics so far — every use from easiest to hardest, with
+  examples to copy and say aloud.` becomes `Your topics — every use from
+  easiest to hardest, with examples to copy and say aloud.`
+- Writing stat labels: `steps in Lessons 1–12` becomes `steps across the
+  course`; `built so far` becomes `ready now`.
+- Writing footer in `index.json`: `English Upgrade · Writing — twelve lessons
+  in three phases, from clear sentences to professional writing. British
+  English spelling throughout.` becomes `English Upgrade · Writing — lessons
+  in phases, from clear sentences to professional writing. British English
+  spelling throughout.`
+- Reading footer in `index.json`: the string ending `... technology &
+  opinions, and the Big Bounce. British English spelling throughout.` becomes
+  `English Reading · B1 & B2 lessons with vocabulary, grammar, phrases and
+  checked practice. British English spelling throughout.`
+- Reading static footer in `index.html` (the same text WITHOUT "and the Big
+  Bounce"): replace with the same new generic Reading footer. The two old
+  strings differ; both must be changed.
+- The Grammar footer is unchanged. No other visible count/text changes.
+
+#### D. Writing CSS generic (`css/styles.css` + `js/writing.js`)
+
+Add `class="writing-detail"` to the wrapper in `renderWritingLesson`.
+Replace the eleven `#writing-block-2` … `#writing-block-12` page-bounds blocks
+with one `.writing-detail` block carrying the same seven rules (max-width;
+panel/grammar-rule/contrast/vs/timeline/check min-width; wrapping on
+h2/h3/h4/p/td/th/sent/why/rule/mistake/correct-box; formula; exline; compare
+table; panel-head listen button). Keep the Lesson 2 `.pm` rules scoped to
+`#writing-block-2`. Lesson 1 now gets the guard too; verify it at 360px.
+
+#### E. Detail polish and persistent back (`js/tabs.js`, `js/reading.js`,
+`js/writing.js`, `js/grammar.js`, `css/styles.css`, `index.html`)
+
+1. Add `class="back-to-lessons"` to all THREE injected `#backToPicker` strings
+   (Reading, Writing, Grammar). CSS: inline-flex, gap, surface, 1px line,
+   999px radius, 8px 14px, bold ink, shadow; hover/focus border primary. Keep
+   the literal `← Lessons` and `aria-label="Back to lessons"`.
+2. `setListVisible` selector becomes
+   `.section-title, .section-sub, .how, .hero, .resume-host`; this hides the
+   tab hero and the progress bars in detail. The detail's first visible
+   element is the back bar, then the lesson heading.
+3. Remove `aria-pressed` from every Reading, Writing and Grammar card. They
+   are navigation, not toggles. Keep the Writing card's existing
+   `<div role="button" tabindex="0">` and keydown (do NOT convert it to a
+   `<button>`: its block content would be invalid); remove the unused
+   `lesson-nav` class. Add `data-lesson-id="<entry id>"` to every card.
+   Remove `markWritingSelection`/`markGrammarSelection` (functions, exports,
+   calls) and the Reading picker's `aria-pressed` update block in
+   `selectReadingLesson`. Remove `.lesson-card[aria-pressed="true"]` and the
+   Writing-only hover rule; add
+   `.lesson-card:hover, .lesson-card:focus-visible { border-color: var(--primary) }`.
+4. Add one detail-only floating control after `</main>`:
+   `<button type="button" id="detailBackFloat" class="detail-back-float hidden"
+   aria-label="Back to lesson list">← Lessons</button>`. `renderRoute` removes
+   `.hidden` on detail routes and adds it on lists. Bind its click listener
+   ONCE in `init`/`bindTabs` (not per render): it reads `EU.state.tab` and sets
+   `#/<current tab>`. CSS: fixed bottom-right, safe-area right/bottom
+   `max(16px, env(safe-area-inset-…))`, z-index 60, 44px minimum, pill,
+   surface/line/shadow. Apply bottom padding only to non-empty detail roots:
+   `#lessonRoot:not(:empty), #writingRoot:not(:empty), #grammarRoot:not(:empty)
+   { padding-bottom: 96px }` so the list views get no blank space and the
+   fixed control never covers the last quiz option or the detail nav. The top
+   and floating controls have different accessible names.
+5. Use instant scrolling on route entry: `window.scrollTo({ top: 0, left: 0,
+   behavior: "instant" })` (the CSS `scroll-behavior:smooth` would animate a
+   plain `scrollTo(0,0)`, so the smoke cannot assert `scrollY === 0`
+   immediately).
+6. `prevDetail` stores the entry **id**, not the array index. In the
+   Writing/Grammar detail branches, resolve the index entry by number and
+   store `entry.id` (not `r.key`, which is a number). `scrollCardIntoView`
+   queries `[data-lesson-id="<id>"]` in the picker/roadmap; if absent, scroll
+   the picker top. Update all three list branches.
+7. Add `EU.state.routeToken = 0`. `renderRoute` increments it at entry,
+   captures the token and the expected hash, and after every `await` checks
+   `token === EU.state.routeToken` and `location.hash === expected`; if not,
+   return before any DOM/chrome mutation. `selectReadingLesson`,
+   `selectWritingLesson` and `selectGrammarLesson` return `true` after a
+   successful render and `false` after a load error. Only on `true` may
+   `renderRoute` insert the back bar, set the title, scroll/focus, set
+   `prevDetail`, or append the detail nav. The floating back control may be
+   shown as soon as the detail route is parsed, so a failed load still has a
+   way out. This closes the stale-await/back-bar/title race and the
+   error-then-nav bug.
+
+#### F. Progress memory (`js/core.js`, `js/quiz.js`, `js/tabs.js`,
+`js/init.js`, `index.html`, `css/styles.css`)
+
+1. Storage contract: one key `english-upgrade:progress:v1`; JSON:
+   ```
+   {
+     "version": 1,
+     "last": { "reading": "#/reading/meet", "writing": "#/writing/2", "grammar": null },
+     "lessons": {
+       "<lesson id>": {
+         "opened": <epoch ms>,
+         "quiz": { "answers": [<option index or null>, …],
+                   "total": <integer>, "updated": <epoch ms> }
+       }
+     }
+   }
+   ```
+   `answers.length === total`; `completed` is NOT stored; `EU.quizDone(quiz)`
+   derives it (all entries non-null). The lesson id is the stable key; changing
+   an id intentionally loses that lesson's progress. No network, no account,
+   no third-party storage. The key/version, schema, privacy and reset are
+   documented in AGENTS §9.6 and README.
+2. API in `js/core.js` (no new engine file): `EU.PROGRESS_KEY`,
+   `EU.progressState`, `EU.progressLoad()` (initialises the in-memory state
+   once; called in `init` before the first `renderRoute`), `EU.progressGet(id)`,
+   `EU.progressOpen(tab, id, hash)`, `EU.progressQuiz(id)`,
+   `EU.progressSaveQuiz(id, quiz)`, `EU.progressClearQuiz(id)`,
+   `EU.progressClearTab(tab, ids)`, `EU.quizDone(quiz)`. Mutations use
+   read-modify-write: read the current stored object, merge only the changed
+   record, update `progressState`, write best-effort. This preserves another
+   tab's records; cross-tab live refresh is not required, but a reload shows
+   both. `progressOpen` sets `opened` once and `last[tab]` on every open; it
+   never overwrites an existing `opened` timestamp.
+3. Per-record validation: `opened` finite number; `quiz` optional object;
+   `answers` array; `total` integer; `answers.length === total`; every answer
+   `null` or an integer `0 <= a` (range against the question's options is
+   repaired in the quiz renderer); `updated` optional number. Any invalid
+   record/quiz is dropped and the app continues; malformed JSON, wrong
+   version, a non-object `lessons`, or a bad `last` resets to empty. Storage
+   unavailable (private mode/quota) gives session-only in-memory progress; the
+   app never shows an error and never blocks.
+4. Quiz (`wireQuiz`): load `EU.progressQuiz(lessonId)`; if absent start fresh;
+   if `total !== questions.length` or `answers.length !== total`, clear that
+   quiz (keep `opened`) and start fresh. `build()` restores every valid stored
+   answer: disable options, mark `.correct`/`.wrong`, show `.explain`, set the
+   score text. An out-of-range answer is treated as unanswered and the record
+   is repaired on the next answer. On a live answer: update `answers[qi]`,
+   `updated`, save, then apply the existing disable/mark/show/score
+   behaviour. Reset clears the quiz record, rebuilds fresh, keeps `opened` and
+   `last`. Score text stays `correct / total` plus the current
+   `— perfect! 🎉` / `— finished` completion message; a correct first answer
+   shows `1 / N`, a wrong first answer shows `0 / N` with the explanation.
+   No quiz accessibility work (Albert's exclusion).
+5. Mark opened only after a successful render: add one call after the root
+   exists, the lesson HTML is written and the quiz is wired, in
+   `renderReadingLesson` (`EU.progressOpen("reading", L.id, "#/reading/" +
+   L.id)`), `renderWritingLesson` (`"writing"`, `lesson.id`,
+   `"#/writing/" + lesson.number`) and `renderGrammarLesson` (`"grammar"`,
+   `lesson.id`, `"#/grammar/" + lesson.number`). A failed fetch never marks.
+6. List UI: add three hosts with `class="resume-host"`:
+   `#readingResume` after the Reading section-sub, `#writingResume` after the
+   Writing roadmap section-sub, `#grammarResume` after the Grammar
+   section-sub, all before their lists. `setListVisible` hides `.resume-host`
+   in detail. `EU.renderProgress(tab)` builds the bar and then calls
+   `EU.decorateCards(tab)`:
+   - summary: `X of N quizzes completed` (honest: quiz done, not the whole
+     lesson); N from the current display entries;
+   - primary link: `Continue: <title>` if `last[tab]` parses through
+     `EU.parseHash(h)` as a detail route for this tab and its key still
+     exists; otherwise `Start: <title>` for the first entry. Extend
+     `parseHash` to accept an optional hash string (default
+     `window.location.hash`), so a stored value can be validated without
+     touching the address bar. Never use the stored string as an href or
+     innerHTML: rebuild the href from the validated tab/key and take the
+     title from the index entry, escaped;
+   - `Reset progress` button only when this tab has any opened/quiz record;
+     native confirm; `EU.progressClearTab(tab, ids)` deletes only this tab's
+     records, sets `last[tab] = null`, saves, and re-renders the bar and badges;
+     cancel changes nothing;
+   - empty entries: hide the bar, do no work (the validator also requires at
+     least one entry per tab).
+   `decorateCards(tab)` queries the active view's `[data-lesson-id]` cards and
+   appends one badge after `.meta`: `Quiz done` when `EU.quizDone`, `In
+   progress` when opened without a done quiz, nothing when untouched; never
+   duplicate a badge, never change the card's text.
+7. Call `EU.renderProgress(tab)` after the list renderer in all three list
+   branches, so tab switches, returns, back/forward and reloads refresh the
+   bar and badges. CSS: `.resume-host`, `.resume-bar`, `.resume-summary`,
+   `.resume-action`, `.reset-progress`, `.progress-badge`,
+   `.progress-badge.done`, `.progress-badge.started`; responsive stack under
+   560px.
+
+#### G. Previous/next (`js/tabs.js`, `css/styles.css`)
+
+1. `EU.renderDetailNav(tab, key, root)` is called by `renderRoute` only after
+   a successful detail render. It uses the same display order as the list:
+   Reading `index.reading.lessons` (order 1..N), Writing the flattened
+   `index.writing.phases` (the validator requires it equal to the index
+   number order), Grammar `index.grammar.lessons`. All entries are `ready`
+   (the validator still requires `ready: true`), so there is no skip logic.
+2. Find the current entry by key (Reading id, Writing/Grammar number). If not
+   found, append nothing. Build prev/next from the nearest neighbours.
+3. Append `<nav class="detail-nav" aria-label="Lesson navigation">` to the
+   detail root **after** the lesson wrapper (for Writing, outside
+   `#writing-block-N`, so the page-bounds wrapper does not swallow it). Two
+   slots: a valid slot is `<a class="detail-nav-link" data-nav="prev|next"
+   href="#/...">` with a small direction label (`← Previous` / `Next →`) and
+   the title (Reading `title`, Writing `roadmapTitle`, Grammar `title`,
+   escaped); an end slot is a plain
+   `<span class="detail-nav-link is-disabled" aria-hidden="true">` with the
+   direction label (no `aria-disabled` on a non-control). The link is a real
+   hash link; no click handler, no `history.back()`. The router stops
+   playback, scrolls, focuses and marks the new lesson opened.
+4. CSS: two-column grid, 10px gap, margin-top 18px; card-like links with
+   border/radius/padding; small uppercase direction, bold title; disabled slot
+   at 45% opacity; stack to one column under 560px with the next slot
+   right-aligned. The class is `.detail-nav`, never `.lesson-nav`. The 96px
+   detail bottom padding keeps the fixed back control clear of the nav; verify
+   at 360px.
+
+#### H. Documentation, version and publish
+
+- `AGENTS.md`: §8 structure says "one file per lesson (today lesson-01 …
+  lesson-07/12)" and the growth checklist replaces "one JSON + one entry";
+  §8's "the old floating control is gone" becomes "the Stage 8 control is gone;
+  the detail-only `#detailBackFloat` is current". §9.2 says "one file per
+  lesson (today …)"; §9.3 says Lesson 1 has 4 steps, every later lesson 6, and
+  today's totals 70/120 with `WRITING_LESSONS` authoritative; §9.4 says today's
+  topics/counts are the `GRAMMAR_TOPICS` rows (the enumerated totals remain
+  today's record), and its "8 steps for every topic / 10 questions for every
+  topic" becomes "8 steps and 10 questions today; the `GRAMMAR_TOPICS` rows
+  are authoritative; a future topic may differ and updates this text plus the
+  three static Grammar hero figures"; §9.5 removes `picker*` and says the display order is the
+  index/phase order; new §9.6 documents the progress key/schema/privacy/reset;
+  §10 replaces the fixed counts with the derived tables, the hero `data-stat`
+  check and the new growth rules; §11 distinguishes the legacy control and
+  keeps the Google Fonts sentence until Stage 20.
+- `README.md`: "12 lessons" / lesson ranges / fixed totals become "today's"
+  wording; replace the Grammar topic enumeration (`Have been / Has been`,
+  `Modal Verbs`, …) with "the topics listed on the site (four today)" so a new
+  topic needs no README edit; add a Progress section (key, schema, local-only,
+  reset); document the persistent back and previous/next; add the new-lesson
+  checklist.
+- `sw.js`: `VERSION` bump through `python scripts/bump_version.py`; fix the
+  stale header "default Reading data" to "speaking data" (no behaviour
+  change). No precache shape change. `manifest.webmanifest`: only the `?v=`
+  bump; no icon changes.
+- Delete any temporary draft file before validation. The repository must
+  contain no working draft; the legacy-literal guard stays untouched.
+- `PLAN.md`: at execution, fill the outcome with the code commit SHA, derived
+  totals, review evidence, smoke results, CI run and live link; set
+  `Next: Stage 20 — Self-hosted fonts`; commit the plan on its own and push.
+
+### 19.3 Strict rules
+
+- No lesson content change: no word, punctuation, quiz key, audio wiring or
+  lesson JSON field change. `git diff --name-only` must not list
+  `js/data/reading/lesson-*.json`, `js/data/writing/lesson-*.json`,
+  `js/data/grammar/topic-*.json`, `js/data/reading/speaking.json` or
+  `js/data/audio/*.mp3`. `index.json` metadata may change only as named here.
+- No framework, no build step, no server, no database, no new engine file
+  (the 9-file split stays), no new HTML file (one `index.html`), no
+  dependency. Python 3 standard library only. Fonts are untouched until
+  Stage 20; the Google Fonts link remains for now.
+- British English in UI/code/docs. Writing and Grammar stay 100% English;
+  Reading keeps its Arabic support. No Arabic in Writing/Grammar data.
+- The app stays installable and offline: shell precache unchanged, lesson and
+  audio caching unchanged, navigation network-first.
+- Quiz accessibility is explicitly excluded: no aria-live, no disabled-focus
+  change, no correct/wrong text.
+- No invented counts: every number in the hero is either derived and checked
+  (nine keys) or an exact static schema/lower-bound fragment (8, 70+, 10);
+  the report prints derived totals and measures every claim.
+- No force-push, no history rewrite; main only; green CI before publish.
+
+### 19.4 Verification (mandatory)
+
+1. `python scripts/validate.py` prints PASS; `node --check` clean on all 9
+   engine files + `sw.js`; `python scripts/bump_version.py --check` clean;
+   `grep "EXPECTED\[" scripts/validate.py` shows only `speaking_cards` and
+   `challenges`, and the `EXPECTED` dict itself contains only those two keys;
+   no `range(1, 13)`, no `lesson-{pos:02d}` rule, and `js/tabs.js` has no
+   `n <= 12` Writing bound.
+2. Growth simulation in a `git worktree` (no temporary draft in the tree):
+   - Append a Reading lesson 8 (copy a lesson; change `id`, `order`, title
+     only as needed; `lesson-08.json`; index entry; `READING_VOCAB` row;
+     `SIZE_BUDGETS` row; the four reading hero numbers). `validate.py` PASS.
+     In the browser: 8 cards, lesson 8 opens, previous points to 7, next
+     disabled, resume N=8, quiz 4. Remove the worktree.
+   - Append a Writing lesson 13 (copy a lesson; `number` 13, id, heading
+     `Lesson 13 — …`, matching title, `lesson-13.json`, index entry appended
+     to Phase 3, `WRITING_LESSONS[13]`, budget row, four writing hero
+     numbers). `validate.py` PASS. In the browser: 13 cards, lesson 13 opens,
+     previous points to 12, next disabled, resume N=13, quiz 10. Remove the
+     worktree.
+   - State that the simulations reuse existing audio; a real Reading lesson
+     with new recordings also adds one `SIZE_BUDGETS` row per MP3.
+3. Negative bite proofs (worktree, one mutation each, require exit ≠ 0 with
+   the named message, restore to PASS): missing `WRITING_LESSONS` row;
+   out-of-order phase lesson; missing `data-stat`; duplicate `data-stat`;
+   wrong hero number; wrong hero label; duplicate global lesson id; a Reading
+   file outside `lesson-*.json`; grammar numbers out of order; missing
+   `READING_VOCAB` row; missing budget row. Record each.
+4. Local smoke in the in-app browser over `python -m http.server`, zero
+   console errors:
+   - Lists: no card carries `aria-pressed`; no first-card highlight; resume
+     bars show `0 of N quizzes completed`; no badges before any lesson.
+   - Detail: hero and resume bar absent; `.back-to-lessons` styled; floating
+     back visible; heading at top; title correct; quiz intact.
+   - Back scroll: from `#/reading/meet`, `#/writing/5` and `#/grammar/4`, the
+     top/floating back returns to the list with the exact card in view (assert
+     the card's bounding rect, not just the top).
+   - Progress: answer one correctly → `1 / N`; a wrong first answer → `0 / N`
+     with explanation; back → `In progress`; resume `Continue`; reopen →
+     restored answers, disabled options, explanations and score; complete →
+     `Quiz done`, summary increments; reload → same; reset → bar and badges
+     clear, cancel changes nothing; malformed top-level JSON and malformed
+     inner record → app still loads; a malicious `last` (`javascript:…`,
+     `#/reading`, `#/reading/nope`) falls back safely; two tabs answer
+     different lessons → both records survive a reload.
+   - Prev/next: first previous disabled, last next disabled; next/prev work;
+     browser back goes detail→detail→list as hash history dictates; Reading
+     audio stops on navigation; Writing 2 `.pm` intact; Grammar 4 quiz 10;
+     invalid hash fallback unchanged; rapid hash changes leave no stale
+     title/back bar/nav.
+   - Layout: 360px, no horizontal overflow; Lesson 1 and Lesson 2 writing
+     panels stay inside the page; resume bar, detail nav and floating back do
+     not overlap; dark and light both readable.
+5. Lighthouse: record the current baseline for `#/reading` and one detail
+   before the changes; after the changes require no new failures (the current
+   list baseline is 1.0). Do not gate on a 1.0 detail score if the excluded
+   quiz is the cause; record any such finding as accepted/excluded, never
+   suppressed.
+6. Live: push the code commit; watch CI green; wait for Pages; verify
+   `sw.js` VERSION, the nine hero values and labels, all three lists, detail
+   back/prev/next, progress across a reload, reset, invalid hash and the
+   no-console-error rule at https://samor123.github.io/english-upgrade/.
+   Record the actual status.
+7. Report in Arabic with the code commit SHA, the plan commit SHA, the live
+   link, the derived totals, the review record and the exact handover list.
+   Then mark Stage 19 done, fill the outcome, set
+   `Next: Stage 20 — Self-hosted fonts`, commit the plan on its own, push, and
+   STOP.
+
+### 19.5 Outcome (to be filled at execution)
+
+- Pending.
+
+## Stage 20 — Self-hosted fonts (approved 2026-12-13, queued after Stage 19)
+
+APPROVAL RECORD: part of the same 2026-12-13 review. The hostile reviewers
+found that bundling the network-gated font download with the learning-flow
+work made Stage 19 non-atomic (a font failure would abort the flow fixes), and
+that the font spec needed per-block `@font-face` output, CSS-relative URL
+resolution, a total-byte budget and dead-code removal. Those fixes are in this
+stage. Preflight verified on 2026-12-13: 62 `@font-face` blocks, 14 unique
+WOFF2 files totalling 413,776 bytes, and the three OFL licences return HTTP
+200. Execute only after Stage 19's outcome is recorded.
+
+### Why
+
+The app still loads Lexend, Manrope and Noto Sans Arabic from Google Fonts:
+a third-party runtime request that leaks the visitor's IP, can delay first
+paint and contradicts the "no dependencies" claim. Self-hosting the exact
+families/weights removes the last third-party runtime dependency without
+changing the design.
+
+### 20.1 Preflight (all-or-nothing, before any code edit)
+
+- Fetch
+  `https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap`
+  with a modern Chrome UA so it returns WOFF2.
+- Download every distinct `src` URL once (deduplicate by URL/hash); keep one
+  local file per unique URL. Measured 2026-12-13: 62 blocks, 14 unique files,
+  413,776 bytes. Preserve every block's `font-weight`, `font-style` and
+  `unicode-range` when writing the local CSS.
+- Names: `<family>-<subset>.woff2` using the CSS comment (`lexend-latin`,
+  `lexend-latin-ext`, `lexend-vietnamese`; the six Manrope subsets `cyrillic`,
+  `cyrillic-ext`, `greek`, `latin`, `latin-ext`, `vietnamese`; the five Noto
+  Sans Arabic subsets `arabic`, `latin`, `latin-ext`, `math`, `symbols`).
+- Download the OFL licences:
+  `https://raw.githubusercontent.com/google/fonts/main/ofl/lexend/OFL.txt`,
+  `.../ofl/manrope/OFL.txt`, `.../ofl/notosansarabic/OFL.txt` as
+  `fonts/Lexend-OFL.txt`, `fonts/Manrope-OFL.txt`,
+  `fonts/NotoSansArabic-OFL.txt`.
+- Verify every WOFF2 is non-empty and starts with `wOF2`; every licence is
+  non-empty; record the count, total bytes and SHA-256 for each file. If any
+  fetch/parse/signature check fails, STOP with zero code changes and report;
+  do not substitute TTF/OTF or a different font.
+
+### 20.2 What changes
+
+- `fonts/` (new): the 14 WOFF2 files and the three OFL files.
+- `index.html`: remove the two `preconnect` links and the Google Fonts
+  stylesheet link; no other head change.
+- `css/styles.css`: prepend one `@font-face` per source block (62 blocks, not
+  one per file), with the exact family names `Lexend`, `Manrope`,
+  `Noto Sans Arabic`, `font-style: normal`, the block's `font-weight` and
+  `unicode-range`, `font-display: swap`, and
+  `src: url("../fonts/<file>") format("woff2")`. Font URLs carry NO `?v=`
+  (the versioned shell cache handles replacement; a query in CSS would
+  desync the precache). The existing family stacks and `[lang="ar"]` rule
+  stay.
+- `sw.js`: add every font file to `PRECACHE`; remove the
+  `fonts.googleapis.com` / `fonts.gstatic.com` branch, the `FONT_CACHE`
+  constant and its `CURRENT_CACHES` entry, and the now-dead `allowOpaque`
+  parameter/opaque branch of `staleWhileRevalidate`. Update the header comment
+  "Google Fonts are stale-while-revalidate" to "local fonts are
+  stale-while-revalidate" (the "default Reading data" wording was corrected in
+  Stage 19). `VERSION` through the Stage-14 script. Old font caches are
+  deleted on activate by the existing prefix rule.
+- `scripts/validate.py`: add:
+  - every `@font-face` `src` URL resolves relative to `css/styles.css` to a
+    file under `fonts/`, and every `.woff2` under `fonts/` is referenced by
+    the CSS (both directions; missing/unreferenced = FAIL);
+  - every referenced font is in `PRECACHE`, and every precached `fonts/` file
+    exists;
+  - every font is non-empty, starts with `wOF2`; the three OFL files exist and
+    are non-empty;
+  - one total-byte budget for `fonts/` using the standard
+    `[floor(0.5 × measured), ceil(2 × measured)]` rule (measured 413,776 →
+    today's cap `[206,888, 827,552]`; later lawful font changes re-measure in
+    their own stage);
+  - no `?v=` in a font URL; no remote font URL or `@import` in
+    `index.html`/`css/styles.css`/`sw.js`; no `fonts.googleapis.com` or
+    `fonts.gstatic.com` anywhere in those three files.
+- `AGENTS.md` / `README.md`: structure gains `fonts/`; document the families,
+  the three OFL licences, the offline precache and the no-third-party-runtime
+  rule; §11's "Google Fonts are cached separately" becomes "local fonts are
+  precached with the shell"; the "no dependencies" claim is now true.
+- No lesson content, no engine logic, no new engine/HTML file, no new icon.
+
+### 20.3 Strict rules
+
+- No lesson JSON, audio, engine logic, route, quiz key or hero text change.
+- The font files are unedited downloads of the exact requested families/
+  weights (no cropping/recolouring/replacement); only the URLs in the CSS
+  change.
+- No framework, no build step, no server, no database, no third-party runtime
+  request. Python 3 standard library only.
+- British English in UI/code/docs. Writing/Grammar stay 100% English.
+- The app stays installable and offline: fonts are shell assets, precached;
+  lessons/audio unchanged.
+
+### 20.4 Verification (mandatory)
+
+- Preflight evidence: 62 blocks, 14 unique files, total bytes, per-file
+  SHA-256, three OFL files; no remote font URL remains.
+- `python scripts/validate.py` PASS; `node --check` all 9 engine files +
+  `sw.js`; `bump_version --check` clean.
+- Bite proofs (worktree, one mutation each, FAIL with the named message,
+  restore to PASS): remove one font file; add an unreferenced `.woff2`;
+  remove a font from `PRECACHE`; change a `src` to a remote URL; remove one
+  OFL file; corrupt a WOFF2 signature; push the total bytes over the budget;
+  add `?v=` to a font URL. Record each.
+- Local HTTP: all 14 fonts 200; the CSS references exactly the 14 files;
+  `document.fonts.check` is true for Lexend, Manrope and Noto Sans Arabic;
+  computed `font-family` uses the local families; the network shows no
+  `fonts.googleapis.com`/`fonts.gstatic.com` request; zero console errors.
+- Offline: first load online, open one detail, stop the local server, reload;
+  the page, list, that detail and the fonts render from the service-worker
+  shell/data caches.
+- Lighthouse: record the current list/detail baseline; require no new
+  failures; record any pre-existing quiz finding as accepted/excluded.
+- Push, watch CI green, wait for Pages, and verify live: `sw.js` VERSION, the
+  14 fonts 200, no Google Fonts request, offline installability and the
+  corrected docs. Record the actual status.
+- Report in Arabic with the code commit SHA, the plan commit SHA, the live
+  link, the font measurements and the exact handover list. Then mark Stage 20
+  done, fill the outcome, set
+  `Next: none — future stages will be added when Albert asks`, commit the plan
+  on its own, push, and STOP.
+
+### 20.5 Outcome (to be filled at execution)
+
+- Pending.
