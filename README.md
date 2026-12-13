@@ -29,6 +29,7 @@ js/data/audio/          Recorded Reading audio: passage + dialogue MP3 per lesso
 js/data/grammar/        topic-01.json … one file per Grammar topic
 js/data/writing/        lesson-01.json … lesson-12.json
 scripts/validate.py     Schema, totals and PWA check (Python 3, stdlib only)
+scripts/bump_version.py  Single-source shell VERSION and ?v= bump (Python 3, stdlib only)
 ```
 
 ## Run locally
@@ -74,7 +75,7 @@ the content totals (Writing 70 steps / 120 questions; Reading 64 words /
 Writing and Grammar contain no Arabic characters, the wired Reading audio
 files (each must exist and be a valid non-empty MP3), and the PWA files: the
 manifest fields, every icon's existence and pixel size (icon URLs carry a
-cache-busting `?v=` query that the check strips before reading the file),
+cache-busting `?v=` query that the check strips before reading the file, and every discovered `?v=` (manifest `src`, page `href`, `sw.js` precache) must string-equal `var VERSION` in `sw.js` with zero discovered a FAIL and no hardcoded count),
 the service-worker precache list and the service-worker registration in `js/app.js`.
 
 ## Editing content
@@ -116,9 +117,11 @@ To read a failed run, open its URL, expand the failed step, and fix the named
 cause — `validate.py` prints `FAIL` with one line per error — then re-run
 locally to PASS and push again.
 
-When a shell file changes, bump `VERSION` in `sw.js` so installed copies
-replace their old cache. Lesson data needs no bump: it is fetched
-network-first and cached as it is opened. When an icon changes, also update
-the `?v=` query on every icon URL in `manifest.webmanifest`, `index.html`
-and the `sw.js` precache list, so Android/Chrome fetches the new bytes and
-rebuilds the installed launcher icon instead of reusing its cached copy.
+When a shell file changes, bump through `python scripts/bump_version.py` (never hand-edit) so installed copies
+replace their old cache. `var VERSION` in `sw.js` is the single source of truth and every `?v=` (manifest `src`, page `href`,
+`sw.js` precache) must equal it. The script uses the UTC date (`YYYY-MM-DD`, with a `.N` suffix one past the highest
+taken suffix when the current day lineage is taken); rerunning when the files already equal the computed VERSION writes
+nothing, and `python scripts/bump_version.py --check` verifies without writing. Lesson data needs no bump: it is fetched
+network-first and cached as it is opened. When an icon changes, the same script updates every `?v=` at once, so Android/Chrome
+fetches the new bytes and rebuilds the installed launcher icon instead of reusing its cached copy. Each bump rotates the
+version-named audio cache, so recorded audio (about 16.5 MB total) re-downloads on next play — accepted, not hidden.

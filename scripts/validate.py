@@ -395,6 +395,65 @@ def check_pwa() -> None:
     elif "serviceWorker.register" not in app_path.read_text(encoding="utf-8"):
         fail("js/app.js must register the service worker", "PWA")
 
+    check_version_single_source()
+
+
+def check_version_single_source() -> None:
+    """Enforce the VERSION single-source rule (shared with bump_version.py).
+
+    Shared definition: icon URLs are every value carrying ``?v=`` found in
+    (a) the PRECACHE list in sw.js, (b) ``src`` values in
+    manifest.webmanifest, (c) ``href`` values in index.html. Value is the
+    substring after ``?v=`` up to the closing quote; file identity is
+    compared with any ``./`` prefix stripped. At least one URL must be
+    discovered (zero is FAIL, never silently green), and EVERY discovered
+    value must string-equal the ``var VERSION = "..."`` capture from sw.js
+    (absent/ambiguous capture is FAIL). No count constant is asserted: the
+    discovered count is whatever the three files hold, so a future icon is
+    covered automatically.
+    """
+    try:
+        sw_text = (ROOT / "sw.js").read_text(encoding="utf-8")
+    except OSError:
+        fail("cannot read sw.js for VERSION check", "PWA version")
+        return
+    try:
+        manifest_text = (ROOT / "manifest.webmanifest").read_text(encoding="utf-8")
+    except OSError:
+        fail("cannot read manifest.webmanifest for VERSION check", "PWA version")
+        return
+    try:
+        html_text = (ROOT / "index.html").read_text(encoding="utf-8")
+    except OSError:
+        fail("cannot read index.html for VERSION check", "PWA version")
+        return
+    captures = re.findall(r'var VERSION = "([^"]+)"', sw_text)
+    if len(captures) != 1:
+        fail("sw.js must declare exactly one var VERSION", "PWA version")
+        return
+    version = captures[0]
+    found: list[tuple[str, str]] = []
+    precache = re.search(r"var PRECACHE = \[(.*?)\];", sw_text, re.S)
+    if precache is not None:
+        for rel in re.findall(r'"\./([^"]*)"', precache.group(1)):
+            if "?v=" in rel:
+                name = rel.split("?", 1)[0]
+                if name.startswith("./"):
+                    name = name[2:]
+                found.append((f"sw.js PRECACHE {name}", rel.split("?v=", 1)[1]))
+    for src in re.findall(r'"src"\s*:\s*"([^"]+)"', manifest_text):
+        if "?v=" in src:
+            found.append((f"manifest.webmanifest src {src.split('?', 1)[0]}", src.split("?v=", 1)[1]))
+    for href in re.findall(r'href\s*=\s*"([^"]+)"', html_text):
+        if "?v=" in href:
+            found.append((f"index.html href {href.split('?', 1)[0]}", href.split("?v=", 1)[1]))
+    if not found:
+        fail("no versioned icon URLs discovered; expected at least one ?v= URL", "PWA version")
+        return
+    for location, value in found:
+        if value != version:
+            fail(f"{location} has ?v={value}, expected ?v={version}", "PWA version")
+
 
 def main() -> int:
     # ------------------------------------------------------------------

@@ -13,7 +13,7 @@
    ========================================================================== */
 "use strict";
 
-var VERSION = "2026-12-13.4";
+var VERSION = "2026-12-13.5";
 var PREFIX = "english-upgrade-";
 var SHELL_CACHE = PREFIX + "shell-" + VERSION;
 var DATA_CACHE = PREFIX + "data-" + VERSION;
@@ -30,13 +30,13 @@ var PRECACHE = [
   "./js/data/index.json",
   "./js/data/reading/speaking.json",
   "./manifest.webmanifest",
-  "./icons/icon-192.png?v=2026-12-13.4",
-  "./icons/icon-512.png?v=2026-12-13.4",
-  "./icons/icon-maskable-192.png?v=2026-12-13.4",
-  "./icons/icon-maskable-512.png?v=2026-12-13.4",
-  "./icons/apple-touch-icon.png?v=2026-12-13.4",
-  "./icons/favicon-32.png?v=2026-12-13.4",
-  "./icons/favicon-16.png?v=2026-12-13.4"
+  "./icons/icon-192.png?v=2026-12-13.5",
+  "./icons/icon-512.png?v=2026-12-13.5",
+  "./icons/icon-maskable-192.png?v=2026-12-13.5",
+  "./icons/icon-maskable-512.png?v=2026-12-13.5",
+  "./icons/apple-touch-icon.png?v=2026-12-13.5",
+  "./icons/favicon-32.png?v=2026-12-13.5",
+  "./icons/favicon-16.png?v=2026-12-13.5"
 ];
 
 self.addEventListener("install", function (event) {

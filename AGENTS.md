@@ -65,6 +65,7 @@ english-upgrade/
   js/data/grammar/           One file per Grammar topic (topic-01 …)
   js/data/writing/           One file per Writing lesson (lesson-01 … lesson-12)
   scripts/validate.py        Schema, counts, Arabic and PWA checks (stdlib only)
+  scripts/bump_version.py    Single-source shell VERSION and ?v= bump (stdlib only)
   AGENTS.md                  This contract
   README.md                  Project description and local run instructions
   .gitignore                 OS/editor and Python cache noise
@@ -247,7 +248,7 @@ the PWA files: the manifest fields, every icon's existence and pixel size, the
 service worker's precache list and the service worker registration in
 `js/app.js`. Icon URLs in the manifest, in `index.html` and in the service
 worker precache carry a cache-busting `?v=` query; the validator strips the
-query to check the file and requires the query on every icon URL. Publishing is forbidden if it fails. CI runs the same checks on every push and pull request to `main`; merges require the `validate` check green, and any red run forbids further publishing until green.
+query to check the file and requires the query on every icon URL. Single-source rule: `var VERSION` in `sw.js` is the source of truth; every discovered `?v=` value (PRECACHE list in `sw.js`, `src` values in the manifest, `href` values in `index.html`) must string-equal it, zero discovered is FAIL, and no count is hardcoded so a future icon is covered automatically. Publishing is forbidden if it fails. CI runs the same checks on every push and pull request to `main`; merges require the `validate` check green, and any red run forbids further publishing until green.
 
 ## 11. Installable app (PWA)
 
@@ -261,11 +262,11 @@ query to check the file and requires the query on every icon URL. Publishing is 
 - `sw.js` precaches the app shell and the speaking data; lesson data is
   network-first with a cache fallback and is cached as it is opened. Navigation
   is network-first so a new deployment appears immediately. Google Fonts are
-  cached separately. `VERSION` is bumped whenever a shell file changes.
+  cached separately. `VERSION` in `sw.js` is the single source of truth and is bumped only through `python scripts/bump_version.py` whenever a shell file changes (never hand-edited): UTC date `YYYY-MM-DD` for the first bump of the day, `YYYY-MM-DD.N` one past the highest taken suffix when the current day lineage is taken; rerunning when the files already equal the computed VERSION writes nothing; `--check` verifies without writing. The bump rotates the version-named `AUDIO_CACHE`, so recorded audio (about 16.5 MB total) re-downloads on next play — accepted, not hidden.
 - Icon URLs carry a cache-busting `?v=VERSION` query in `manifest.webmanifest`,
   in the `index.html` icon links and in the `sw.js` precache list, so a new icon
   forces Android/Chrome to fetch it and rebuild the installed app icon instead
-  of reusing the launcher's cached copy. The query never changes the file bytes;
+  of reusing the launcher's cached copy. Every `?v=` must string-equal `VERSION` (validator-enforced, no hardcoded count). The query never changes the file bytes;
   the artwork stays an unedited proportional downscale of `icon.png`.
 - Offline: the app opens, the three tabs and their pickers work, the speaking
   cards and challenges work, and each Reading lesson works offline after its
