@@ -30,7 +30,8 @@
 - Stage 7 done (2026-12-12): full-width rectangular section bar (Albert's direct order — he reported scrolled text showing from behind the floating pill bar and chose the full-width rectangle over the background-curtain and frosted-glass options). Shell-only, no lesson JSON changed. Code commit `2db3cc9`; live at https://samor123.github.io/english-upgrade/.
 - Stage 8 done (2026-12-12): floating back-to-lessons button (Albert's direct order — he chose the floating button over prev/next navigation, a close button, and re-clicking the card). Shell-only, no lesson JSON changed. Code commits `b6f932b` + label fix `92bc5b4`; live at https://samor123.github.io/english-upgrade/.
 - Reading Lesson 7 (The Big Bounce: A Universe Without a Singularity) APPROVED 2026-12-12: Albert's deliberate exception to his no-physics-topics rule for this page and his no-new-lesson decision, because the lesson is built from the Ashtekar loop-quantum-cosmology review he is reading. Word-count rule set by Albert the same day: the topic dictates the number of key words, maximum 20 (this lesson honestly needs 16). Built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle, hostile-reviewed by two independent agents (language/curriculum and science accuracy/honesty; both PASS, seven should-fixes applied directly), final-reviewed by the main agent and approved. B2, 16 words, 6 phrases, 4 questions, comparatives & superlatives, British English, unproven status labelled throughout. Approved file `reading-lesson-07-bounce.json` (13,379 bytes, SHA-256 `e708e12b896771215831c20f99158436cdc512485d88469fdc7db1dbfeefa967`), supplied in the repository root with this plan; Stage 9 merges it verbatim and deletes the root copy.
-- Next: Stage 9 — Add Reading Lesson 7 (The Big Bounce). Execute only this stage, then update this plan and STOP.
+- Topic 4 (Once — Every Use) APPROVED 2026-12-13: Albert asked for every use of "once" and ordered it made a Grammar lesson in the page, on his condition that it be professional and cover all used meanings. Built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle, hostile-reviewed by two independent agents (language/curriculum and format/consistency; both returned FAIL on the first draft — twelve blockers, nineteen should-fixes and polish notes, every one fixed directly), final-reviewed by the main agent and approved. 8 steps, 135 example units, 10 questions, 0 Arabic, British English. Approved file `grammar-topic-04.json` (45,569 bytes, SHA-256 `72b2236109a1a08267c99e6eb607431b8bc99e72e9e84c3c0c872a8e3dff4498`), supplied in the repository root with this plan; Stage 10 copies it verbatim into `js/data/grammar/topic-04.json` and deletes the root copy.
+- Next: Stage 9 — Add Reading Lesson 7 (The Big Bounce). Execute only this stage, then update this plan and STOP. Stage 10 (Grammar Topic 4 — Once) is queued after Stage 9 and must not start until Stage 9 is done and the Next pointer names Stage 10.
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -689,7 +690,57 @@ Albert asked for a Reading lesson built from the Ashtekar loop-quantum-cosmology
 - `python scripts/validate.py` prints PASS with Reading 7 lessons / 64 words / 42 phrases / 28 questions; Writing and Grammar counts unchanged.
 - Local HTTP, lesson by lesson as the contract requires: the page serves `Seven lessons` and the new hero stats; the Reading picker shows 7 lessons; lesson 7 opens and renders passage, 16 words, grammar, phrases, dialogue and quiz; an existing lesson (for example `tech`) still opens and renders unchanged; the Writing and Grammar tabs still open. `reading.json` parses with 7 lessons (seventh `id` `bounce`, 16 vocab items); `index.json` has 7 reading entries and the new footer; `sw.js` serves the new `VERSION` and all 14 `?v=` values match it.
 - Push to `main`, then verify live (allowing for the Pages propagation delay): `/` serves `Seven lessons` and the new stats; `js/data/reading.json` serves 7 lessons; `js/data/index.json` serves 7 entries and the new footer; `sw.js` serves the new `VERSION`; `reading-lesson-07-bounce.json` returns 404.
-- Then update this plan as every completed stage does: rename the heading to `## Stage 9 — Add Reading Lesson 7: The Big Bounce (done DATE)`, add a `### 9.3 Outcome (DATE)` subsection recording the code commit SHA, the verification results and the live link, and in Current status replace the `Next: Stage 9` pointer with a Stage 9 done line (date, what changed, code SHA, live link) followed by `Next: none — future stages will be added when Albert asks (see "Future stages").` Commit the plan on its own (message like `Update PLAN.md: mark Stage 9 done`), push, and STOP. Report in Arabic with the handover list and both SHAs.
+- Then update this plan as every completed stage does: rename the heading to `## Stage 9 — Add Reading Lesson 7: The Big Bounce (done DATE)`, add a `### 9.3 Outcome (DATE)` subsection recording the code commit SHA, the verification results and the live link, and in Current status replace the `Next: Stage 9` pointer with a Stage 9 done line (date, what changed, code SHA, live link) followed by `Next: Stage 10 — Add Grammar Topic 4 (Once). Execute only this stage, then update this plan and STOP.` Commit the plan on its own (message like `Update PLAN.md: mark Stage 9 done`), push, and STOP. Report in Arabic with the handover list and both SHAs.
+
+## Stage 10 — Add Grammar Topic 4: Once
+
+Albert asked for every use of "once" and ordered it made a Grammar lesson in the page, on his condition that it be professional and cover all used meanings. The lesson content is already built and APPROVED (see "Current status"). Do not write, reword, reformat, or regenerate it. Your job is only to put the approved file into the repo, wire it into the index and the validator, update the factual counts, verify, publish, and report. This stage runs only after Stage 9 is done: if the "Next" pointer in Current status does not name Stage 10, STOP and report instead of guessing.
+
+### 10.1 The approved file
+- The approved file `grammar-topic-04.json` is in the repository root, supplied with this plan (45,569 bytes, SHA-256 `72b2236109a1a08267c99e6eb607431b8bc99e72e9e84c3c0c872a8e3dff4498`). Verify its SHA-256 before touching anything. If it does not match, STOP and report.
+- Copy it VERBATIM to `js/data/grammar/topic-04.json`. Do not change a single character. Verify the copy's SHA-256 equals `72b2236109a1a08267c99e6eb607431b8bc99e72e9e84c3c0c872a8e3dff4498`; if it differs, STOP and report.
+- Delete `grammar-topic-04.json` from the repository root in the same commit, after the verbatim copy is verified.
+- The file is the same shape as `topic-03.json` (`schemaVersion` 1, `id` "grammar-04", `tab` "grammar", `number` 4, `title` "Once", `heading` "Lesson 4 — Once", 8 steps, summary, 10-question quiz, no `qar`, no Arabic character).
+
+### 10.2 Index entry
+- In `js/data/index.json`, append this entry to `grammar.lessons` (after Topic 3, in number order), by byte-level splice preserving every existing byte — indent the block to match the existing entries (6-space brace, 8-space fields) and add the comma after Topic 3's entry; no other byte changes — do not load and re-serialise the file:
+```json
+{
+  "number": 4,
+  "id": "grammar-04",
+  "tag": "Topic 4 · Once",
+  "tagClass": "t1",
+  "title": "Once — Every Use",
+  "description": "One small word, many meanings — from “once a week” to “once upon a time”, every use in order.",
+  "meta": "8 steps · Easy → Advanced · Listen to every example",
+  "ready": true,
+  "file": "js/data/grammar/topic-04.json"
+}
+```
+- `tagClass` "t1" already exists in `css/styles.css`. Do not change the CSS or the engine. Do not touch Topics 1–3 entries or any other tab. The `tabs.grammar.footer` text does not change.
+
+### 10.3 Validator
+- In `scripts/validate.py`, add Topic 4 to the `GRAMMAR_TOPICS` per-topic counts table: `4: {"steps": 8, "examples": 135, "questions": 10}`.
+- Recount the example units from the copied `topic-04.json` yourself with the recipe in AGENTS.md §9.4 (every `.exline` part split by `·`, plus every `.vs-item .sent`, the 10 summary sentences and the 10 overview table rows; approved breakdown 83 + 32 + 10 + 10 = 135). If your count differs from 135, STOP and report the discrepancy. Do not force content or numbers to fit.
+- Run `python scripts/validate.py`. It must print `PASS` and exit with code 0. Publishing is forbidden if it fails.
+
+### 10.4 Factual count updates (shell and docs)
+- `index.html` (replacement, shell): Grammar hero lead `Three topics so far` → `Four topics so far` (rest of the sentence unchanged); hero stat `3` → `4` topics so far. Nothing else in `index.html` except the icon-link `?v=` bump below.
+- `sw.js`, `manifest.webmanifest`, `index.html` icon links: the shell changed, so bump `VERSION` from whatever Stage 9 left — if the execution date is later than the date in the current `VERSION`, the new version is the execution date plus `.1`; if the dates match, increment the sequence. Update every `?v=` to the new version: 14 in total (7 icon URLs in the `sw.js` precache, 4 in `manifest.webmanifest`, 3 in the `index.html` icon links) — count them, because the validator checks only that `?v=` is present, not that it matches `VERSION`. Icons themselves unchanged; the precache list is unchanged (Grammar topic files are cached as opened, never precached).
+- `AGENTS.md`: §9.4 example-unit totals line — add topic 4 (135) so it reads 153, 151, 115 and 135 for topics 1–4, including the verified-counts sentence after it and the overview-examples parenthetical, which becomes `(5 for topic 1, 9 for topic 2, 8 for topic 3, 10 for topic 4)`; §10 validation line — `topics 1–3` → `topics 1–4` and the example-unit list gains 135. No other AGENTS.md change.
+- `README.md`: intro Grammar list — add `Once` after `Present Perfect vs Past Simple`; validate totals — the example-unit list gains `135 in topic 4`. No other README.md change.
+- No engine change (`js/app.js` loads each Grammar entry's own file), no CSS change, no other lesson touched.
+- Code commit message: `Stage 10: add Grammar Topic 4 — Once`. Expected handover entries: `js/data/grammar/topic-04.json` (new), `js/data/index.json`, `index.html`, `scripts/validate.py`, `sw.js`, `manifest.webmanifest`, `AGENTS.md`, `README.md` (all replacements), `grammar-topic-04.json` (deleted from root), then the plan commit on its own.
+
+### 10.5 Verify, publish, verify live
+- `python scripts/validate.py` prints PASS with Reading 7 lessons / 64 words / 42 phrases / 28 questions (Stage 9 state), Writing 12 lessons / 70 steps / 120 questions, and Grammar topics 1–4: 8 steps and 10 questions each, with 153, 151, 115 and 135 example units.
+- The diff of `js/data/index.json` shows insertions only (the comma after Topic 3 and the new entry) — no modified or deleted lines anywhere else.
+- Local HTTP, lesson by lesson as the contract requires: the page serves `Four topics so far` and the new hero stat; the Grammar picker shows Topics 1, 2, 3 and 4; selecting Topic 4 loads `topic-04.json` and renders heading "Lesson 4 — Once", 8 steps, the same 10 quiz questions with the same correct answers — spot-check Q1 ("We meet ___ a week, every Monday." → "once"), Q6 ("We see him ___ — maybe one time in two years." → "once in a blue moon"), Q10 ("She is my father's cousin, so she is my cousin ___." → "once removed"). Confirm Topics 1–3 still render unchanged (regression check), and the Reading and Writing tabs still open. `sw.js` serves the new `VERSION` and all 14 `?v=` values match it.
+- Push to `main`, then verify live (allowing for the Pages propagation delay): `/` serves `Four topics so far`; `js/data/grammar/topic-04.json` returns HTTP 200 with the approved SHA-256; `js/data/index.json` serves 4 grammar entries; `sw.js` serves the new `VERSION`; `grammar-topic-04.json` in the root returns 404.
+- Then update this plan as every completed stage does: rename the heading to `## Stage 10 — Add Grammar Topic 4: Once (done DATE)`, add a `### 10.7 Outcome (DATE)` subsection at the end of the Stage 10 section, after §10.6, recording the code commit SHA, the verification results and the live link, and in Current status replace the `Next: Stage 10` pointer with a Stage 10 done line (date, what changed, code SHA, live link) followed by `Next: none — future stages will be added when Albert asks (see "Future stages").` Commit the plan on its own (message like `Update PLAN.md: mark Stage 10 done`), push, and STOP.
+
+### 10.6 Report
+- Report in Arabic: what was done, the code commit SHA, the plan commit SHA, the live link, and an exact handover list naming every file and whether it is new, a replacement, or deleted.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
