@@ -32,7 +32,8 @@
 - Reading Lesson 7 (The Big Bounce: A Universe Without a Singularity) APPROVED 2026-12-12: Albert's deliberate exception to his no-physics-topics rule for this page and his no-new-lesson decision, because the lesson is built from the Ashtekar loop-quantum-cosmology review he is reading. Word-count rule set by Albert the same day: the topic dictates the number of key words, maximum 20 (this lesson honestly needs 16). Built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle, hostile-reviewed by two independent agents (language/curriculum and science accuracy/honesty; both PASS, seven should-fixes applied directly), final-reviewed by the main agent and approved. B2, 16 words, 6 phrases, 4 questions, comparatives & superlatives, British English, unproven status labelled throughout. Approved file `reading-lesson-07-bounce.json` (13,379 bytes, SHA-256 `e708e12b896771215831c20f99158436cdc512485d88469fdc7db1dbfeefa967`), supplied in the repository root with this plan; Stage 9 merges it verbatim and deletes the root copy.
 - Topic 4 (Once — Every Use) APPROVED 2026-12-13: Albert asked for every use of "once" and ordered it made a Grammar lesson in the page, on his condition that it be professional and cover all used meanings. Built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle, hostile-reviewed by two independent agents (language/curriculum and format/consistency; both returned FAIL on the first draft — twelve blockers, nineteen should-fixes and polish notes, every one fixed directly), final-reviewed by the main agent and approved. 8 steps, 135 example units, 10 questions, 0 Arabic, British English. Approved file `grammar-topic-04.json` (45,569 bytes, SHA-256 `72b2236109a1a08267c99e6eb607431b8bc99e72e9e84c3c0c872a8e3dff4498`), supplied in the repository root with this plan; Stage 10 copies it verbatim into `js/data/grammar/topic-04.json` and deletes the root copy.
 - Stage 9 done (2026-12-13): Reading Lesson 7 (The Big Bounce) merged verbatim as the seventh lesson in `js/data/reading.json` (16 words, 6 phrases, 4 questions; SHA-256 verified), index entry added, hero/stats/docs updated, shell VERSION `2026-12-13.1`. Code commit `426ac9c`; live at https://samor123.github.io/english-upgrade/.
-- Next: Stage 10 — Add Grammar Topic 4 (Once). Execute only this stage, then update this plan and STOP.
+- Stage 10 done (2026-12-13): Grammar Topic 4 (Once) is in the repo as `js/data/grammar/topic-04.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 135 example units, 10 questions). Code commit `882f35d`; live at https://samor123.github.io/english-upgrade/.
+- Next: none — future stages will be added when Albert asks (see "Future stages").
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -701,7 +702,7 @@ Albert asked for a Reading lesson built from the Ashtekar loop-quantum-cosmology
 - Local HTTP: `/` serves `Seven lessons` and stats 7/64/42/28; `reading.json` parses with 7 lessons (seventh `bounce`, 16 vocab); `index.json` has 7 entries and the new footer; `sw.js` serves `2026-12-13.1` and all 14 `?v=` values match it; all 17 data files parse; all shell assets return 200.
 - Live (after ~20s Pages delay): `/` serves the new hero/stats, `reading.json`/`index.json`/`sw.js` serve the new content/VERSION, and `reading-lesson-07-bounce.json` returns 404 (deleted in the same commit, as planned).
 
-## Stage 10 — Add Grammar Topic 4: Once
+## Stage 10 — Add Grammar Topic 4: Once (done 2026-12-13)
 
 Albert asked for every use of "once" and ordered it made a Grammar lesson in the page, on his condition that it be professional and cover all used meanings. The lesson content is already built and APPROVED (see "Current status"). Do not write, reword, reformat, or regenerate it. Your job is only to put the approved file into the repo, wire it into the index and the validator, update the factual counts, verify, publish, and report. This stage runs only after Stage 9 is done: if the "Next" pointer in Current status does not name Stage 10, STOP and report instead of guessing.
 
@@ -750,6 +751,15 @@ Albert asked for every use of "once" and ordered it made a Grammar lesson in the
 
 ### 10.6 Report
 - Report in Arabic: what was done, the code commit SHA, the plan commit SHA, the live link, and an exact handover list naming every file and whether it is new, a replacement, or deleted.
+
+### 10.7 Outcome (2026-12-13)
+- Code commit `882f35d` ("Stage 10: add Grammar Topic 4 - Once") pushed to `main`; live at https://samor123.github.io/english-upgrade/.
+- Approved-file SHA-256 verified from the git blob before copying: `72b2236109a1a08267c99e6eb607431b8bc99e72e9e84c3c0c872a8e3dff4498` (45,569 bytes, LF; the working-tree copy differed only by CRLF line endings). The copied `js/data/grammar/topic-04.json` deep-equals the approved object; the root `grammar-topic-04.json` was deleted in the same commit (git records a rename).
+- Independent recount of the example units from the copied file: 83 `.exline` sentences + 32 `.vs-item .sent` + 10 summary sentences + 10 overview table rows = 135, matching the approved count. Arabic characters: 0.
+- `js/data/index.json` diff: 11 insertions, 0 deletions (the comma after Topic 3 plus the new entry) — no other lines changed.
+- `python scripts/validate.py` prints PASS: Reading 7 lessons / 64 words / 42 phrases / 28 questions; Writing 12 lessons / 70 steps / 120 questions; Grammar topics 1–4: 8 steps and 10 questions each, with 153, 151, 115 and 135 example units.
+- Local HTTP: `/` serves `Four topics so far` and stat 4; `topic-04.json` parses with heading "Lesson 4 — Once", 8 steps and 10 questions; spot-checks Q1 ("We meet ___ a week, every Monday." → "once"), Q6 ("once in a blue moon"), Q10 ("once removed") passed with valid 10/10 answer keys; Topics 1–3 regression passed; Reading (7 lessons) and all 12 Writing lessons parse; `sw.js` serves `2026-12-13.2` and all 14 `?v=` values (7 sw.js + 4 manifest + 3 index.html) match it.
+- Live (after one Pages propagation retry): `/` serves `Four topics so far` with stat 4; `js/data/grammar/topic-04.json` returns HTTP 200 (45,569 bytes) with the approved SHA-256; `js/data/index.json` serves 4 grammar entries; `sw.js` serves `2026-12-13.2`; `grammar-topic-04.json` in the root returns 404.
 
 ## Future stages
 - Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
