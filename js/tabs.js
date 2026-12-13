@@ -16,7 +16,6 @@
 
   async function showWriting() {
     EU.renderWritingRoadmap();
-    EU.renderWritingPicker();
   }
 
   async function showGrammar() {
@@ -212,7 +211,7 @@
     } else if (tab === "writing") {
       await showWriting();
       if (r.kind === "detail") {
-        setListVisible("writingView", ["writingRoadmap", "writingPicker"], false);
+        setListVisible("writingView", ["writingRoadmap"], false);
         await EU.selectWritingLesson(r.key, false);
         var wroot = EU.el("writingRoot");
         if (wroot) {
@@ -230,10 +229,10 @@
         }
         prevDetail = { tab: "writing", key: r.key, idx: widx };
       } else {
-        setListVisible("writingView", ["writingRoadmap", "writingPicker"], true);
+        setListVisible("writingView", ["writingRoadmap"], true);
         document.title = "English Upgrade";
         if (prevDetail && prevDetail.tab === "writing") {
-          scrollCardIntoView("writingPicker", prevDetail.idx);
+          scrollCardIntoView("writingRoadmap", prevDetail.idx);
           prevDetail = null;
         } else {
           window.scrollTo(0, 0);

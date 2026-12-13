@@ -85,7 +85,8 @@ english-upgrade/
   Writing loads `writing/lesson-XX.json` only when that lesson is selected.
   Grammar loads `grammar/topic-XX.json` only when that topic is selected.
 - Navigation is list-to-detail with hash routes: `#/reading`, `#/writing`,
-  `#/grammar` are the lists (single-column vertical pickers at all widths);
+  `#/grammar` are the lists (single-column vertical lists at all widths;
+  Writing shows its phased roadmap);
   `#/reading/<id>`, `#/writing/<number>`, `#/grammar/<number>` are the details.
   Only the detail route fetches its lesson file; lists never fetch lessons.
   The detail view shows a back bar (`← Lessons`, aria-label Back to lessons)
@@ -238,7 +239,7 @@ topic is counted from its own source and added to that table, never invented.
 - `writing`: `{ "phases": [ { "label", "title", "lessons": [numbers] } ], "lessons": [ { "number", "id", "file", "roadmapTag", "roadmapTagClass", "pickerTag", "pickerTagClass", "ready", "roadmapTitle", "roadmapDescription", "roadmapMeta", "pickerTitle", "pickerDescription", "pickerMeta" } ] }`
 - `grammar`: `{ "lessons": [ { "number", "id", "tag", "tagClass", "title", "description", "meta", "ready", "file" } ] }` — there is no tab-level `file`; each entry carries its own `file` (for example `js/data/grammar/topic-01.json`)
 
-The picker and roadmap read only from the index, so adding a lesson needs one
+The pickers and the Writing roadmap read only from the index, so adding a lesson needs one
 index entry and never an engine change.
 
 ## 10. Validation

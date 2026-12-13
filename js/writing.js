@@ -40,26 +40,7 @@
     });
   }
 
-  function renderWritingPicker() {
-    var picker = EU.el("writingPicker");
-    if (!picker || !EU.state.index) return;
-    picker.innerHTML = EU.state.index.writing.lessons.map(function (e) {
-      return '<button type="button" class="lesson-card" aria-pressed="false" data-wlesson="' + e.number + '">' +
-        '<span class="tag ' + e.pickerTagClass + '">' + e.pickerTag + "</span>" + (e.ready ? EU.READY_BADGE : "") + "\n" +
-        "<h3>" + e.pickerTitle + "</h3>\n<p>" + e.pickerDescription + "</p>\n" +
-        '<div class="meta">' + e.pickerMeta + "</div>\n</button>";
-    }).join("\n");
-    picker.querySelectorAll(".lesson-card[data-wlesson]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        window.location.hash = "#/writing/" + parseInt(btn.getAttribute("data-wlesson"), 10);
-      });
-    });
-  }
-
   function markWritingSelection(n) {
-    document.querySelectorAll("#writingPicker .lesson-card[data-wlesson]").forEach(function (b) {
-      b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-wlesson"), 10) === n ? "true" : "false");
-    });
     document.querySelectorAll("#writingView .lesson-card[data-target]").forEach(function (card) {
       card.setAttribute("aria-pressed", card.getAttribute("data-target") === "writing-lesson-" + n ? "true" : "false");
     });
@@ -159,7 +140,6 @@
 
   EU.writingEntry = writingEntry;
   EU.renderWritingRoadmap = renderWritingRoadmap;
-  EU.renderWritingPicker = renderWritingPicker;
   EU.markWritingSelection = markWritingSelection;
   EU.selectWritingLesson = selectWritingLesson;
   EU.renderWritingLesson = renderWritingLesson;

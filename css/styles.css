@@ -51,7 +51,7 @@ a{min-height:36px;display:inline-flex;align-items:center}
 /* Lesson anchors sit below the sticky section bar when jumped to */
 #lessonRoot,#grammarRoot,#writingRoot,.lesson-start{scroll-margin-top:96px}
 /* Lesson pickers sit below the sticky section bar when the floating button jumps to them */
-#lessonPicker,#writingPicker,#grammarPicker{scroll-margin-top:96px}
+#lessonPicker,#grammarPicker{scroll-margin-top:96px}
 
 /* Floating back-to-lessons button — hidden near the top, appears after scrolling into a lesson */
 
