@@ -24,7 +24,7 @@ icon.png                Master artwork (source for icons/)
 css/styles.css          All styling
 js/app.js               Generic engine: rendering, quizzes, speech
 js/data/index.json      Index of lessons, roadmap and tab footers
-js/data/reading.json    6 Reading lessons + speaking toolkit + challenges
+js/data/reading.json    7 Reading lessons + speaking toolkit + challenges
 js/data/grammar/        topic-01.json … one file per Grammar topic
 js/data/writing/        lesson-01.json … lesson-12.json
 scripts/validate.py     Schema, totals and PWA check (Python 3, stdlib only)
@@ -54,7 +54,7 @@ and no packaging step:
   address bar.
 
 After installation the app opens in its own window with the English Upgrade
-icon. The shell, all six Reading lessons and the app icons are cached during
+icon. The shell, all seven Reading lessons and the app icons are cached during
 install, so the app starts offline; each Writing lesson and Grammar topic is
 cached the first time it is opened.
 
@@ -65,8 +65,8 @@ python scripts/validate.py
 ```
 
 The script must print `PASS`. It verifies the schema, the quiz answer keys,
-the content totals (Writing 70 steps / 120 questions; Reading 48 words /
-36 phrases / 24 questions; Grammar 8 steps and 10 questions per topic —
+the content totals (Writing 70 steps / 120 questions; Reading 64 words /
+42 phrases / 28 questions; Grammar 8 steps and 10 questions per topic —
 153 example units in topic 1, 151 in topic 2, 115 in topic 3), the rule that
 Writing and Grammar contain no Arabic characters, and the PWA files: the
 manifest fields, every icon's existence and pixel size (icon URLs carry a

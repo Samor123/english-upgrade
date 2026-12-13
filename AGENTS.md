@@ -57,7 +57,7 @@ english-upgrade/
   css/styles.css             All styling, moved verbatim from the original page
   js/app.js                  One generic engine: rendering, quizzes, speech
   js/data/index.json         Index of lessons/topics, roadmap, stats helpers
-  js/data/reading.json       6 Reading lessons + speaking toolkit + challenges
+  js/data/reading.json       7 Reading lessons + speaking toolkit + challenges
   js/data/grammar/           One file per Grammar topic (topic-01 …)
   js/data/writing/           One file per Writing lesson (lesson-01 … lesson-12)
   scripts/validate.py        Schema, counts, Arabic and PWA checks (stdlib only)
@@ -127,7 +127,7 @@ not carry their own `qar`.
 
 ### 9.2 Reading lesson (`reading.json`)
 
-`reading.json` has three blocks: `lessons` (6 objects), `speakingToolkit`
+`reading.json` has three blocks: `lessons` (7 objects), `speakingToolkit`
 (8 objects) and `challenges` (2 objects).
 
 A Reading lesson object has:
@@ -135,7 +135,7 @@ A Reading lesson object has:
 - `arTitle` (Arabic), `meta`
 - `passageTitle`, `passageSub`, `passage` (array of HTML paragraphs)
 - `checkQ`, `checkA`
-- `vocab` (array of 8): `{ "w", "pos", "def", "ar", "ex" }` — `ar` is Arabic,
+- `vocab` (array whose length the topic dictates, maximum 20, verified per lesson in `validate.py`): `{ "w", "pos", "def", "ar", "ex" }` — `ar` is Arabic,
   `ex` is the example with the target word in `<b>`
 - `grammarTitle`, `grammarIntro`, `grammar` (array): `{ "h", "p", "ex" }`
 - `compare`: `{ "head": [ ... ], "rows": [ [ ... ], ... ] }`
@@ -248,7 +248,7 @@ query to check the file and requires the query on every icon URL. Publishing is 
   forces Android/Chrome to fetch it and rebuild the installed app icon instead
   of reusing the launcher's cached copy. The query never changes the file bytes;
   the artwork stays an unedited proportional downscale of `icon.png`.
-- Offline: the app opens, the three tabs and their pickers work, all six
+- Offline: the app opens, the three tabs and their pickers work, all seven
   Reading lessons work, and every Writing/Grammar lesson opened before is
   available. A lesson never opened offline shows the existing load error.
 - The generated icons come from `icon.png`: `icon-192.png`,

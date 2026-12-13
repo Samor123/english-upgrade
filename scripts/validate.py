@@ -25,10 +25,10 @@ EM_DASH = "\u2014"
 MIDDLE_DOT = "\u00b7"
 
 EXPECTED = {
-    "reading_lessons": 6,
-    "reading_words": 48,
-    "reading_phrases": 36,
-    "reading_questions": 24,
+    "reading_lessons": 7,
+    "reading_words": 64,
+    "reading_phrases": 42,
+    "reading_questions": 28,
     "speaking_cards": 8,
     "challenges": 2,
     "writing_lessons": 12,
@@ -43,6 +43,20 @@ GRAMMAR_TOPICS = {
     1: {"steps": 8, "examples": 153, "questions": 10},
     2: {"steps": 8, "examples": 151, "questions": 10},
     3: {"steps": 8, "examples": 115, "questions": 10},
+}
+
+# Verified vocabulary counts per Reading lesson: each count was counted from
+# its own source lesson and added here; the validator fails when a lesson in
+# the data has no entry, so a count is never invented. No lesson may exceed
+# Albert's cap of 20 words.
+READING_VOCAB = {
+    "meet": 8,
+    "travel": 8,
+    "daily": 8,
+    "interview": 8,
+    "health": 8,
+    "tech": 8,
+    "bounce": 16,
 }
 
 errors: list[str] = []
@@ -448,9 +462,18 @@ def main() -> int:
             fail("every passage paragraph must be a non-empty string", ctx)
 
         vocab = L.get("vocab")
-        if not isinstance(vocab, list) or len(vocab) != 8:
-            fail("each reading lesson must have exactly 8 vocabulary items", ctx)
+        if not isinstance(vocab, list):
+            fail("vocab must be a list", ctx)
         else:
+            expected_vocab = READING_VOCAB.get(L.get("id"))
+            if expected_vocab is None:
+                fail("no verified vocab count recorded for this reading lesson; add it to READING_VOCAB", ctx)
+            elif len(vocab) != expected_vocab:
+                fail(f"expected {expected_vocab} vocabulary items (found {len(vocab)})", ctx)
+            if len(vocab) > 20:
+                fail("vocabulary count exceeds Albert's cap of 20", ctx)
+            if expected_vocab is not None and expected_vocab > 20:
+                fail("verified vocab count exceeds Albert's cap of 20", ctx)
             for j, v in enumerate(vocab, 1):
                 vc = f"{ctx} vocab {j}"
                 if not isinstance(v, dict):
@@ -540,6 +563,10 @@ def main() -> int:
         fail(f"expected {EXPECTED['reading_phrases']} reading phrases (found {reading_phrases})", "reading totals")
     if reading_questions != EXPECTED["reading_questions"]:
         fail(f"expected {EXPECTED['reading_questions']} reading questions (found {reading_questions})", "reading totals")
+
+    uncovered_vocab = sorted(set(READING_VOCAB) - reading_ids)
+    if uncovered_vocab:
+        fail(f"READING_VOCAB lists lesson(s) {uncovered_vocab} that are not in the reading data", "reading")
 
     toolkit = reading.get("speakingToolkit")
     if not isinstance(toolkit, list) or len(toolkit) != EXPECTED["speaking_cards"]:
@@ -882,7 +909,7 @@ def report() -> None:
             print("  - " + error)
     else:
         print("English Upgrade \u2014 validation")
-        print("  Reading: 6 lessons \u00b7 48 words \u00b7 36 phrases \u00b7 24 questions")
+        print("  Reading: 7 lessons \u00b7 64 words \u00b7 42 phrases \u00b7 28 questions")
         print("  Writing: 12 lessons \u00b7 70 steps \u00b7 120 questions")
         count = len(grammar_topic_stats)
         print(f"  Grammar: {count} topic" + ("" if count == 1 else "s"))
