@@ -35,7 +35,8 @@
 - Stage 10 done (2026-12-13): Grammar Topic 4 (Once) is in the repo as `js/data/grammar/topic-04.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 135 example units, 10 questions). Code commit `882f35d`; live at https://samor123.github.io/english-upgrade/.
 - Stage 11 done (2026-12-13): Reading audio — Albert's 14 recorded MP3s (one passage + one dialogue per lesson) adopted as the Reading listen source with a play/stop toggle: audio-first with speech-synthesis fallback, on-demand offline caching, and a validator audio check. Code commit `4bbd82f`; live at https://samor123.github.io/english-upgrade/.
 - Stage 12 done (2026-12-13): Reading split into one file per lesson (`js/data/reading/lesson-01.json` … `lesson-07.json` plus `speaking.json`); `js/data/reading.json` deleted; engine, validator, docs and VERSION updated. Code commit `d697faa`; live at https://samor123.github.io/english-upgrade/.
-- Next: none — future stages will be added when Albert asks (see "Future stages").
+- Professionalization track added (2026-12-13) at Albert's order: Stages 13–16 below — CI gate, VERSION single-source, modular engine, growth hygiene. Each stage executes alone in its own run on Albert's trigger phrase; no stage starts until ordered.
+- Next: Stage 13 — CI gate (mandatory checks on every push). Execute only this stage, then update this plan and STOP.
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -982,4 +983,154 @@ behaviour change is the offline rule in §12.5, stated there plainly.
 - Live (after Pages propagation delay + retry): `/sw.js` serves `2026-12-13.4` with the `speaking.json` precache; live `index.json` carries `speakingFile` + 7 `lesson-0N.json` paths; `speaking.json`, `lesson-01.json` and `lesson-07.json` return 200; `reading.json` returns 404; live `manifest.webmanifest` carries the four `.4` icon sources.
 
 ## Future stages
-- Future stages (new lessons, new grammar topics, new features) will be added to this plan when Albert asks. Routine content additions follow the AGENTS.md contract: one JSON file + one line in the index, then validate, then publish, then verify live.
+
+The professionalization track (Albert's order, 2026-12-13): the app must stay
+static (plain HTML/CSS/JS, no framework, no build step, no server, no
+dependencies — Python 3 standard library only for tooling) and keep growing
+cleanly. Each stage below runs alone in its own run on Albert's trigger
+phrase ("نفّذ الخطة PLAN.md وحدّثها بعد الانتهاء."), exactly like Stages 1–12:
+execute ONLY the stage named in "Current status", then update this plan and
+STOP. No lesson content changes in any of these stages unless the stage says
+so explicitly. After Stage 16, "Next" returns to none until Albert orders
+more (content additions follow the AGENTS.md contract: one JSON file + one
+index entry, then validate, publish, verify live).
+
+## Stage 13 — CI gate (mandatory checks on every push)
+
+### Why
+Quality today depends on a human remembering to run `validate.py` and the
+manual checks. One forgotten run = a broken site published live. A CI gate
+makes the checks mandatory and the main branch always green.
+
+### 13.1 What changes
+- New `.github/workflows/validate.yml` (repo config, not site code): on every
+  push and pull request to `main`, run `python scripts/validate.py` (must print
+  PASS, exit 0), `node --check js/app.js`, `node --check sw.js`, a JSON-parse
+  pass over every data file listed in `index.json`, and a consistency check
+  that every icon `?v=` equals `var VERSION` in `sw.js` (today the validator
+  checks presence only — Stage 14 makes it equality).
+- Uses pinned GitHub-hosted runners and official actions only
+  (`actions/checkout`, `actions/setup-python`, `actions/setup-node`); no third
+  party, no project dependency, no secret. The published site is untouched:
+  static HTML/CSS/JS as before.
+- `README.md` + `AGENTS.md` (replacements): document that `main` is protected
+  by CI and how to read a failed run. No lesson JSON, no engine, no content.
+
+### 13.2 Strict rules
+- Static project preserved: the workflow builds nothing, deploys nothing, and
+  adds no runtime dependency. Python standard library only.
+- No content, count, hero or footer change of any kind.
+
+### 13.3 Verification (mandatory)
+- `python scripts/validate.py` prints PASS locally before pushing.
+- Push a test commit on a scratch branch (or open a draft PR) and confirm the
+  workflow runs and passes; then merge to `main` and confirm the `main` run is
+  green. Record the run URL in the outcome.
+- Live site spot-check: `/` 200 and `sw.js` serves the current VERSION.
+
+### 13.4 Report
+- Report in Arabic with both SHAs (code commit and plan commit), the CI run
+  URL, the live link, and the exact handover list. Then mark Stage 13 done,
+  set `Next: Stage 14`, commit the plan on its own, push, and STOP.
+
+## Stage 14 — VERSION single-source (no more manual `?v=` drift)
+
+### Why
+Every shell change today requires a human to bump `VERSION` and hand-edit 14
+icon URLs (7 in `sw.js`, 4 in `manifest.webmanifest`, 3 in `index.html`).
+The validator checks `?v=` presence only, not equality with `VERSION`, so a
+mismatch ships silently and installed apps keep stale icons.
+
+### 14.1 What changes
+- `scripts/validate.py` (replacement): every icon `?v=` value in `sw.js`,
+  `manifest.webmanifest` and `index.html` must equal `var VERSION` parsed from
+  `sw.js` exactly — not merely present. Mismatch = FAIL.
+- New `scripts/bump_version.py` (Python 3, standard library only): given no
+  arguments it computes today's VERSION by the execution-date rule the plan
+  already uses (today's date; if taken, increment the suffix), rewrites the 14
+  URLs plus `var VERSION` atomically, and prints the new VERSION. Run by the
+  agent at execution time; committed outputs only, no build step for users.
+- One shell `VERSION` bump for the stage itself (execution-date rule), applied
+  through the new script so the mechanism is proven on day one.
+- `README.md` + `AGENTS.md` (replacements): document the single-source rule
+  and the bump script. No lesson JSON, no engine logic, no content.
+
+### 14.2 Strict rules
+- The script edits VERSION/URLs only — never lesson text, counts, artwork or
+  icon bytes. Icon files stay unedited downscales of `icon.png`.
+- No new dependency of any kind. The site stays static.
+
+### 14.3 Verification (mandatory)
+- Validator PASS; deliberately break one `?v=` locally, confirm FAIL, restore,
+  confirm PASS (proves the equality check bites).
+- Local HTTP: `sw.js` serves the new VERSION and all 14 `?v=` equal it.
+- Push, verify live serves the new VERSION and manifest, then mark Stage 14
+  done, set `Next: Stage 15`, commit the plan on its own, push, and STOP.
+
+## Stage 15 — Modular engine (same behaviour, maintainable code)
+
+### Why
+`js/app.js` is one ~700-line IIFE holding playback, quiz, three tabs and PWA
+wiring. It is correct but will rot as the app grows: every future feature
+touches the same file with no boundaries and no types.
+
+### 15.1 What changes
+- Split `js/app.js` (replacement-by-split) into plain classic scripts loaded in
+  fixed order from `index.html` (no ES modules, no bundler, no build step —
+  classic scripts keep today's `file://` failure mode and HTTP behaviour
+  unchanged): e.g. `js/core.js` (state, fetch cache, dom helpers),
+  `js/audio.js` (playback controller), `js/quiz.js` (quiz panel + wiring),
+  `js/reading.js`, `js/writing.js`, `js/grammar.js`, `js/tabs.js`,
+  `js/pwa.js` (service-worker registration), `js/init.js` (boot). Exact split
+  is fixed at execution time; the file list above is the proposal.
+- `index.html` (replacement): the one `<script src="js/app.js">` becomes the
+  ordered script list (plus the same `?v=` discipline if applied to JS by
+  then); `sw.js` precache lists every engine file instead of `js/app.js`.
+- `scripts/validate.py` (replacement): the PWA registration check accepts any
+  of the engine files registering the worker; precache requirement lists all
+  engine files. `node --check` must pass on every engine file.
+- Zero behaviour change: same DOM ids, classes, quiz/speech/audio logic,
+  token guards and error paths — moved, never rewritten.
+
+### 15.2 Strict rules
+- No framework, no modules/bundler, no build step, no dependency. Byte-level
+  behaviour identical: rendered HTML for sample lessons (one per tab) diffed
+  before/after must match modulo whitespace-insensitive comparison done by
+  script, plus the full validator PASS.
+- No content, count, hero or footer change.
+
+### 15.3 Verification (mandatory)
+- Validator PASS; `node --check` clean on every engine file.
+- Local HTTP lesson-by-lesson: one Reading lesson (with audio buttons),
+  toolkit + challenges, one Writing lesson, one Grammar topic — same headings,
+  same quizzes 10/10 against data keys, same audio/error paths; console
+  error-free.
+- Push, verify live the same way, then mark Stage 15 done, set `Next:
+  Stage 16`, commit the plan on its own, push, and STOP.
+
+## Stage 16 — Growth hygiene (safe to add lessons forever)
+
+### Why
+With dozens of lessons, today's one-directional checks miss real rot: an
+orphan JSON file with no index entry, an index entry pointing nowhere, audio
+files drifting in size, or a 5MB lesson silently committed.
+
+### 16.1 What changes
+- `scripts/validate.py` (replacement, checks only — never content):
+  bidirectional orphan detection (every `js/data/reading/lesson-*.json`,
+  `grammar/topic-*.json`, `writing/lesson-*.json` file must have exactly one
+  index entry and vice versa; `speaking.json` and audio files referenced must
+  exist and nothing unreferenced may sit in `js/data/audio/`); per-file size
+  budgets recorded in a table like `GRAMMAR_TOPICS` (budgets set from current
+  measured sizes + headroom at execution time, never invented); audio
+  duration sanity via MP3 frame-count estimate (stdlib only, best-effort with
+  a clear skip rule if a file resists parsing).
+- `AGENTS.md` (replacement): document the budgets table and the orphan rule.
+  No engine, no lesson, no content change.
+
+### 16.2 Verification (mandatory)
+- Validator PASS with the new checks; prove each check bites (temporarily add
+  an orphan file / break a reference / exceed a budget in a scratch copy —
+  confirm FAIL, then restore and confirm PASS).
+- Push, verify live, then mark Stage 16 done, set `Next: none — future stages
+  will be added when Albert asks`, commit the plan on its own, push, and STOP.
