@@ -39,7 +39,8 @@
 (Stage 17, queued below — APPROVED 2026-12-13 after hostile review (FAIL on the draft: 15 + 12 blockers, every one fixed directly) plus final review with character-level checks, per Albert's condition). Each stage executes alone in its own run on Albert's trigger phrase; no stage starts until ordered.
 - Branch protection ordered (2026-12-13): Albert requires CI green — no red main, permission granted (resolves the AGENTS.md §6 reservation for this purpose). Stage 13 spec now includes the branch-protection step; AGENTS.md documents the rule.
 - Stage 13 done (2026-12-13): CI signal and branch protection — new `validate` workflow runs on push/PR to `main` (Python 3.15 + Node 26, PASS + two `node --check`), first green run watched, branch protection requiring `validate` applied and verified. Code commit `3447152`; live at https://samor123.github.io/english-upgrade/.
-- Next: Stage 14 — VERSION single-source (no more manual `?v=` drift). Execute only this stage, then update this plan and STOP.
+- Stage 14 done (2026-12-13): VERSION single-source — new `scripts/bump_version.py` computes the shell VERSION from the UTC date and rewrites every `?v=` in lockstep; the validator enforces every discovered `?v=` equals `var VERSION` with no hardcoded count; one shell bump `2026-12-13.4` → `2026-12-13.5` performed through the script. Code commit `8793cbe`; live at https://samor123.github.io/english-upgrade/.
+- Next: Stage 15 — Modular engine (same behaviour, maintainable code). Execute only this stage, then update this plan and STOP.
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -1105,7 +1106,7 @@ direct pushes — both mechanisms specified exactly below.)
 - `python scripts/validate.py` prints PASS locally before pushing (Reading 7/64/42/28, Audio 7+7, Writing 12/70/120, Grammar 1–4: 8 steps + 10 questions each, 153/151/115/135); `node --check` clean on `js/app.js` and `sw.js`.
 - Live spot-check: `/` returns 200 with the Seven-lessons / Four-topics heroes; `/sw.js` still serves `VERSION "2026-12-13.4"` — site byte-identical by design.
 
-## Stage 14 — VERSION single-source (no more manual `?v=` drift)
+## Stage 14 — VERSION single-source (no more manual `?v=` drift) (done 2026-12-13)
 
 ### Why
 Every shell change today requires a human to bump `VERSION` and hand-edit 14
@@ -1174,6 +1175,16 @@ mismatch ships silently and installed apps keep stale icons.
 - Push, verify live (propagation retry) serves the new VERSION + manifest,
   then mark Stage 14 done, set `Next: Stage 15`, commit the plan on its own,
   push, and STOP.
+
+### 14.4 Outcome (2026-12-13)
+- Code commit `8793cbe` (`8793cbee7992a0e07f55b84994b4a6d7e4d2dd1f`, "Stage 14: VERSION single-source (no more manual ?v= drift)") pushed to `main`; live at https://samor123.github.io/english-upgrade/.
+- New `scripts/bump_version.py` (stdlib only): UTC date source, bare `YYYY-MM-DD` for the first bump of the day and `YYYY-MM-DD.N` one past the highest taken suffix when the current-day lineage is taken; surgical text replacement only (VERSION literal + each discovered `?v=`), UTF-8 with each file’s existing CRLF preserved, trailing newline unchanged, atomic temp-file + `os.replace`; scope `sw.js` + `manifest.webmanifest` + `index.html` only; `--check` verifies without writing. The stage bump `2026-12-13.4` → `2026-12-13.5` was performed through the script; all 14 discovered `?v=` (7 sw.js + 4 manifest + 3 index.html) equal `2026-12-13.5` afterwards.
+- `scripts/validate.py`: new `check_version_single_source` with the shared discovery definition (PRECACHE list, manifest `src`, page `href`; value after `?v=` to closing quote); zero discovered is FAIL, absent/ambiguous VERSION is FAIL, every value must string-equal VERSION, no hardcoded count. Existing presence checks kept. `AGENTS.md` + `README.md` document the single-source rule, script usage, UTC/date/idempotency rules, and the stated cost (each bump rotates the version-named `AUDIO_CACHE`, so recorded audio re-downloads on next play).
+- `python scripts/validate.py` prints PASS: Reading 7 lessons / 64 words / 42 phrases / 28 questions; Audio 7 passage + 7 dialogue; Writing 12 / 70 / 120; Grammar topics 1-4: 8 steps + 10 questions each (153/151/115/135). `node --check` clean on `js/app.js` and `sw.js`. All touched files stay CRLF; `bump_version.py` converted to CRLF for a uniform tree.
+- Negative proof (validator): flipped one sw.js `?v=` `.5` → `.9` → FAIL naming `sw.js PRECACHE icons/icon-192.png` (exit 1); restored → PASS; `git status` showed only the 7 intended files and the sw.js diff held only the eight intended `.4` → `.5` lines with no `.9` trace.
+- `--check` proof: exit 0 when consistent (prints `2026-12-13.5`); flipped one manifest `?v=` `.5` → `.0` → exit 1 naming the file; restored → exit 0 + validator PASS.
+- Local HTTP: `/`, `sw.js`, `manifest.webmanifest`, `index.html`, `index.json`, `speaking.json` 200; `sw.js` serves `2026-12-13.5`; sampled versioned icons 200 with expected bytes; all 7 `lesson-0N.json` files 200 with correct ids; CRLF/trailing-newline preserved with identical byte sizes.
+- CI run `49153072656` watched green (`validate data`, `check app.js`, `check sw.js` all pass). Run URL: https://github.com/Samor123/english-upgrade/actions/runs/49153072656. Pages deploy `49153071092` succeeded (deploy 5m22s); live (after deploy + propagation) serves `sw.js` `2026-12-13.5`, manifest four `.5` sources, page three `.5` links, `index.json` with 7 lessons + `speakingFile`.
 
 ## Stage 15 — Modular engine (same behaviour, maintainable code)
 
