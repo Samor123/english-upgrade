@@ -35,7 +35,8 @@
 - Stage 10 done (2026-12-13): Grammar Topic 4 (Once) is in the repo as `js/data/grammar/topic-04.json` (SHA-256 verified), with its index entry and validator counts (8 steps, 135 example units, 10 questions). Code commit `882f35d`; live at https://samor123.github.io/english-upgrade/.
 - Stage 11 done (2026-12-13): Reading audio — Albert's 14 recorded MP3s (one passage + one dialogue per lesson) adopted as the Reading listen source with a play/stop toggle: audio-first with speech-synthesis fallback, on-demand offline caching, and a validator audio check. Code commit `4bbd82f`; live at https://samor123.github.io/english-upgrade/.
 - Stage 12 done (2026-12-13): Reading split into one file per lesson (`js/data/reading/lesson-01.json` … `lesson-07.json` plus `speaking.json`); `js/data/reading.json` deleted; engine, validator, docs and VERSION updated. Code commit `d697faa`; live at https://samor123.github.io/english-upgrade/.
-- Professionalization track added (2026-12-13) at Albert's order, hostile-reviewed by two independent agents (both returned FAIL on the first draft — 8 blockers + 13 should-fixes on Stages 13–14; 15 blockers + 12 should-fixes on Stages 15–16 — every one fixed directly, plus one reviewer factual correction from my own final verification: git blobs store LF, CRLF lives only in the working tree via autocrlf) and final-reviewed before approval: Stages 13–16 below — CI signal, VERSION single-source, modular engine, data + audio integrity. Each stage executes alone in its own run on Albert's trigger phrase; no stage starts until ordered.
+- Professionalization track added (2026-12-13) at Albert's order, hostile-reviewed by two independent agents (both returned FAIL on the first draft — 8 blockers + 13 should-fixes on Stages 13–14; 15 blockers + 12 should-fixes on Stages 15–16 — every one fixed directly, plus one reviewer factual correction from my own final verification: git blobs store LF, CRLF lives only in the working tree via autocrlf) and final-reviewed before approval: Stages 13–16 below — CI signal, VERSION single-source, modular engine, data + audio integrity, list-to-detail navigation
+(Stage 17, queued below — APPROVED 2026-12-13 after hostile review (FAIL on the draft: 15 + 12 blockers, every one fixed directly) plus final review with character-level checks, per Albert's condition). Each stage executes alone in its own run on Albert's trigger phrase; no stage starts until ordered.
 - Branch protection ordered (2026-12-13): Albert requires CI green — no red main, permission granted (resolves the AGENTS.md §6 reservation for this purpose). Stage 13 spec now includes the branch-protection step; AGENTS.md documents the rule.
 - Next: Stage 13 — CI signal and branch protection. Execute only this stage, then update this plan and STOP.
 
@@ -993,9 +994,11 @@ phrase ("نفّذ الخطة PLAN.md وحدّثها بعد الانتهاء."), 
 execute ONLY the stage named in "Current status", then update this plan and
 STOP. No lesson content changes in any of these stages unless the stage says
 so explicitly. Order dependencies between stages are stated inside each
-stage; where unstated, stages are independent. After Stage 16, "Next" returns
-to none until Albert orders more (content additions follow the AGENTS.md
-contract: one JSON file + one index entry, then validate, publish, verify live).
+stage; where unstated, stages are independent. Stages 13–17 below: the
+first four harden engineering; Stage 17 reshapes navigation per Albert's
+order (list views + detail views with hash routes). After Stage 17, "Next"
+returns to none until Albert orders more (content additions follow the
+AGENTS.md contract: one JSON file + one index entry, then validate, publish, verify live).
 
 ## Stage 13 — CI signal and branch protection
 
@@ -1314,5 +1317,154 @@ index `file` at a nonexistent path → missing-file FAIL; (c) append 1 MiB of
 zero bytes to a worktree MP3 copy → budget FAIL (also proves bounds bite
 without touching real audio). Each FAIL→restore→PASS logged in the outcome.
 - Validator PASS on the clean tree. Push, verify live, then mark Stage 16
-  done, set `Next: none — future stages will be added when Albert asks`,
-  commit the plan on its own, push, and STOP.
+  done, set `Next: Stage 17`, commit the plan on its own, push, and STOP.
+
+## Stage 17 — List to detail navigation (APPROVED 2026-12-13)
+
+APPROVAL RECORD: drafted 2026-12-13, hostile-reviewed by two separate agents
+(both returned FAIL on the draft — 15 blockers + 17 should-fix notes on UX/PWA;
+12 blockers + 14 should-fix notes on engine/validator — every one fixed
+directly), plus final review with character-level verification (notably: the
+`toPicker`-in-`backToPicker` trap — case-sensitive matching is safe,
+case-insensitive collides — resolved below by enumerated case-sensitive
+literals). APPROVED. Execute on Albert's trigger phrase, one stage per run.
+
+Albert's order: in each of the three tabs the lesson cards must stand in one
+vertical list, and tapping a card must open an independent lesson page.
+Today picker + full lesson + extras share one long scrolling page. A list
+view (navigation only) + a detail view (study only, with back) is the
+standard learning-app pattern, cuts clutter on phones, and enables deep
+links. ("Page" = an in-app view in the same `index.html`, NOT separate HTML
+files — separate files would break the offline shell model, duplicate
+chrome, and lose quiz/audio state. A repo-wide validator guard below makes
+this machine-checked, not just stated.)
+
+### 17.1 What changes
+- Views per tab. List view (per tab, as today minus the lesson): hero
+  (unchanged) + picker as a SINGLE-COLUMN vertical list at all widths
+  (Albert's explicit wish — pickers AND the Writing roadmap, which shares
+  the `.lessons` class) + Writing roadmap (list view only) + Reading toolkit
+  + challenges (list view only). Detail view: back bar + the lesson rendered
+  from the same data with EXACTLY the edits in §17.1a + nothing else.
+  `css/styles.css` exact edit: line 81 becomes
+  `.lessons{display:grid;grid-template-columns:1fr;gap:12px}` (replacing
+  `repeat(3,1fr)` and nothing else); the line-84 `@media(max-width:820px)`
+  rule is untouched (already collapses to one track — harmless, no
+  deletion); `.lesson-card` rules untouched (rows go full-width by grid).
+  Tag, title, meta and badges kept; no text change.
+- §17.1a Exhaustive renderer/caller edits (anything else is forbidden):
+  1. `renderReadingLesson`: first passage `<h2>` gains `id="reading-lesson"`.
+  2. `renderWritingLesson` / `renderGrammarLesson`: their existing
+     `.lesson-start` headings gain `tabindex="-1"` (Reading's new
+     `reading-lesson` id gains it too). No other renderer change.
+  3. Tab buttons and all four card sources (reading picker, writing picker,
+     grammar picker, writing roadmap) write `location.hash` ONLY — every
+     direct `activateTab`/`select*Lesson` call from click handlers is
+     removed. The single hash renderer is the only caller.
+  4. `showReading`/`showWriting`/`showGrammar` split into ensure-data (index
+     is already loaded; reading: `speakingFile` → picker/toolkit/challenges;
+     writing: roadmap + picker) with NO auto-select; only detail routes then
+     call the target `select*Lesson`. List routes never fetch lesson files.
+  5. Boot (`init`): if `location.hash` is empty, `location.replace("#/reading")`
+     (one replace, no extra history entry), then render the route. Never the
+     old unconditional `activateTab("reading")`.
+  6. `EU.renderRoute` + `EU.parseHash` live in `tabs.js` (post-Stage-15
+     structure; frozen names regardless of host file). `renderRoute` clears
+     all three detail roots (`innerHTML = ""`), renders the route, and calls
+     `EU.stopPlayback()` FIRST on every entry — the single choke point
+     covering all seven switch paths (card click, back bar, browser
+     back/forward, tab button in detail, direct hash edit, invalid-hash
+     fallback, initial deep load).
+- Routes (frozen): `#/reading`, `#/writing`, `#/grammar` (lists);
+  `#/reading/<id>`, `#/writing/<number>`, `#/grammar/<number>` (details).
+  Invalid-hash table (exhaustive — anything unlisted is STOP-and-report):
+  `#/reading/nope`, `#/writing/99`, `#/writing/0`, `#/writing/abc`,
+  `#/grammar/4extra`, `#/reading/` (trailing slash), `#/foo`, bare `#`,
+  empty hash, wrong case (`#/Reading/meet`) → the tab's list view when the
+  tab segment is valid, else the READING list; the fallback WRITES the
+  resolved list hash (one added entry, stated). Strict full-match parsing —
+  no prefix matching.
+- Detail entry: scroll to top, focus the heading target from §17.1a(2),
+  `document.title` = reading: the index entry's `title`;
+  writing/grammar: the lesson's `heading`; each followed by `" — English
+  Upgrade"`. List views and the invalid fallback restore `English Upgrade`.
+  Back bar: inserted by `renderRoute` via `insertAdjacentHTML('afterbegin')`
+  into the active detail root (NOT inside the lesson renderers), containing
+  one button `id="backToPicker"`, literal text `<U+2190> Lessons` (the single
+  character ←, font-inherit) + `aria-label="Back to lessons"`. Clicking it
+  sets the tab's list hash. No `history.back()` calls anywhere; browser-back
+  pops hash history normally — including detail→list→detail round-trips,
+  which is accepted standard hash-router behaviour, not a bug.
+- Back-to-list: scroll the opened card into view. Cards are located BY INDEX
+  (Nth `.lesson-card` in its picker — cards carry no ids and none are
+  added); the smoke asserts via bounding rect (§17.3).
+- Deletion (same commit, exact scope): the `#toPicker` button
+  (`index.html` line 124); the `.to-picker` block (`css/styles.css`
+  lines 57–59: base rule + `.to-picker.show` + the
+  `prefers-reduced-motion` line — and ONLY those three lines);
+  `PICKER_FOR_TAB` / `updateToPicker` / `bindToPicker` + scroll listener +
+  rAF guard + initial call + the `bindToPicker()` call in `init` (engine).
+  KEEP the picker `scroll-margin-top` rules (lines 52, 54 — still used by
+  list anchors and roadmap cards) and `.explain.show` (line 163, the quiz
+  reveal — different rule, explicitly spared). `git status`
+  must show the removals; the validator FAILs on any remaining legacy
+  literal from the enumerated case-sensitive set {`toPicker`,
+  `PICKER_FOR_TAB`, `updateToPicker`, `bindToPicker`, `.to-picker`} —
+  `backToPicker` is explicitly exempt by construction (verified
+  character-level: no `toPicker` substring under case-sensitive matching).
+- All nav WRITES the hash (push entry); only boot-empty-hash uses `replace`.
+- Shell: `index.html` + engine + `css` = shell change, so `VERSION` is
+  bumped by the execution-date rule via the Stage-14 script (14→17 ordering
+  is load-bearing and stated; a skip is STOP-and-report, never hand-edit).
+  Precache list UNCHANGED. NO new engine or HTML files, period — the router
+  lives in `tabs.js`; if the executor finds this impossible, STOP and report
+  instead of adding files. Validator + CI loop need no structural change
+  (same files).
+- `scripts/validate.py` (replacement): route templates hardcoded
+  (validator-is-source precedent): reading `#/reading/<id>` with `id`
+  matching `^[a-z0-9-]+$` (FAIL otherwise — no grandfathering),
+  writing `#/writing/<number>`, grammar `#/grammar/<number>`; every index
+  entry must resolve to its route; exact failure message: `route mismatch
+  for <tab> entry <key>: expected <route>`. HTML guard: the repo-wide
+  `*.html` file list must equal exactly [`index.html`]. Legacy-literal guard
+  per the enumerated set above. Back-button presence is proven by runtime
+  smoke (§17.3), not by the validator — stated so no executor invents a
+  markup check.
+- `README.md` + `AGENTS.md` (replacements): document list/detail navigation,
+  hash routes, the back bar, and the `toPicker` removal. No lesson content,
+  counts, heroes, footers, quiz keys, or audio wiring change.
+
+### 17.2 Strict rules
+- No MPA, no new HTML files, no framework, no build step, no dependency.
+  No `?v=` on JS (unchanged rule).
+- Single column at ALL widths (Albert's explicit wish — no responsive
+  variant). The exact CSS change is specified in §17.1 (one-track grid on
+  line 81; line-84 query untouched).
+- JS-disabled rendering is unchanged (empty containers) — stated so silence
+  is not misread as a regression.
+
+### 17.3 Verification (mandatory)
+- Validator PASS; `node --check` clean on every engine file listed in the
+  precache; `git status --porcelain` shows modifications only (no new files,
+  no deletions) and the outcome lists every modified file with a one-line
+  justification.
+- Zero-reference: repo-wide `*.html` == [`index.html`]; legacy-literal grep
+  clean except plan history + validator guard lines.
+- Local HTTP, route by route: list routes render all cards vertically
+  (7/12/4 — assert every card's `offsetTop` strictly increases down the
+  list), lesson roots EMPTY (`innerHTML === ""`), no quiz/audio nodes; card
+  click changes ONLY the hash (assert pathname unchanged and a single
+  `navigation` entry at session end — no reload); detail probes read from
+  each sample lesson's JSON at test time (heading/title verbatim in DOM) +
+  quiz counts 4 (reading) / 10 (writing/grammar); `document.activeElement`
+  is the heading target; title updated; browser-back returns to the list
+  with the opened card in viewport (bounding rect); direct loads
+  `#/grammar/4`, `#/reading/bounce`, `#/writing/2`; every invalid-hash
+  table row → correct list, correct title, no errors; audio play/stop on
+  detail + stop-on-switch (start audio, navigate, assert stopped); console
+  zero errors throughout.
+- Old floating button: `#toPicker` absent from the DOM on all views.
+- Push, verify live the same routes plus the new `sw.js` VERSION and the
+  invalid-hash fallback, then mark Stage 17 done, set `Next: none — future
+  stages will be added when Albert asks`, commit the plan on its own, push,
+  and STOP.
