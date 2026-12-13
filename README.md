@@ -2,7 +2,7 @@
 
 A static, installable English-learning app: Reading (B1 & B2), Writing
 (12 lessons in three phases), and Grammar (`Have been / Has been`,
-`Modal Verbs`, `Present Perfect vs Past Simple`). Everything is plain HTML,
+`Modal Verbs`, `Present Perfect vs Past Simple`, `Once`). Everything is plain HTML,
 CSS and JavaScript — no framework, no build step, no dependencies.
 
 The content is data, not code. The page shell loads first; lesson content is
@@ -67,7 +67,7 @@ python scripts/validate.py
 The script must print `PASS`. It verifies the schema, the quiz answer keys,
 the content totals (Writing 70 steps / 120 questions; Reading 64 words /
 42 phrases / 28 questions; Grammar 8 steps and 10 questions per topic —
-153 example units in topic 1, 151 in topic 2, 115 in topic 3), the rule that
+153 example units in topic 1, 151 in topic 2, 115 in topic 3, 135 in topic 4), the rule that
 Writing and Grammar contain no Arabic characters, and the PWA files: the
 manifest fields, every icon's existence and pixel size (icon URLs carry a
 cache-busting `?v=` query that the check strips before reading the file),

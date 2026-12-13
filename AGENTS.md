@@ -194,11 +194,11 @@ One file per topic. Same shape as a Writing lesson (`number`: the topic number,
 - `summary` (the quick-summary panel)
 - `quiz` (10 questions for every topic)
 
-The Grammar example-unit totals are 153 for topic 1, 151 for topic 2 and 115
-for topic 3, counted as: every `.exline` sentence (sentences separated by `·`
+The Grammar example-unit totals are 153 for topic 1, 151 for topic 2, 115
+for topic 3 and 135 for topic 4, counted as: every `.exline` sentence (sentences separated by `·`
 count separately), plus every `.vs-item .sent`, the 10 summary sentences and
-the overview table examples (5 for topic 1, 9 for topic 2, 8 for topic 3).
-The verified counts per topic (8 steps, 10 questions, and 153, 151 or 115
+the overview table examples (5 for topic 1, 9 for topic 2, 8 for topic 3, 10 for topic 4).
+The verified counts per topic (8 steps, 10 questions, and 153, 151, 115 or 135
 example units) live in the `GRAMMAR_TOPICS` table in `validate.py`; each new
 topic is counted from its own source and added to that table, never invented.
 
@@ -221,8 +221,8 @@ python scripts/validate.py
 ```
 
 It must print `PASS` and exit with code 0. It checks required fields, the
-Reading/Writing counts and every Grammar topic's counts (topics 1–3: 8 steps
-and 10 questions each; 153, 151 and 115 example units), every quiz's single correct
+Reading/Writing counts and every Grammar topic's counts (topics 1–4: 8 steps
+and 10 questions each; 153, 151, 115 and 135 example units), every quiz's single correct
 answer, and that Writing and Grammar contain no Arabic character. It also checks
 the PWA files: the manifest fields, every icon's existence and pixel size, the
 service worker's precache list and the service worker registration in

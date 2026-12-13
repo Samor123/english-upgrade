@@ -355,6 +355,17 @@
         "meta": "8 steps · Easy → Advanced · Listen to every example",
         "ready": true,
         "file": "js/data/grammar/topic-03.json"
+      },
+      {
+        "number": 4,
+        "id": "grammar-04",
+        "tag": "Topic 4 · Once",
+        "tagClass": "t1",
+        "title": "Once — Every Use",
+        "description": "One small word, many meanings — from “once a week” to “once upon a time”, every use in order.",
+        "meta": "8 steps · Easy → Advanced · Listen to every example",
+        "ready": true,
+        "file": "js/data/grammar/topic-04.json"
       }
     ]
   }
