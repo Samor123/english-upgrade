@@ -47,7 +47,6 @@ a{min-height:36px;display:inline-flex;align-items:center}
 .hero-compact .stat span{font-size:.76rem}
 /* Writing roadmap cards — click navigates to the lesson start */
 #writingView .lesson-card[data-target]{cursor:pointer}
-#writingView .lesson-card[data-target]:hover{border-color:var(--primary)}
 /* Lesson anchors sit below the sticky section bar when jumped to */
 #lessonRoot,#grammarRoot,#writingRoot,.lesson-start{scroll-margin-top:96px}
 /* Lesson pickers sit below the sticky section bar when the floating button jumps to them */
@@ -80,7 +79,7 @@ a{min-height:36px;display:inline-flex;align-items:center}
 .phase-title span{color:var(--primary)}
 @media(max-width:820px){.lessons{grid-template-columns:1fr}}
 .lesson-card{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:18px;color:var(--ink);width:100%}
-.lesson-card[aria-pressed="true"]{border-color:var(--primary);box-shadow:var(--shadow)}
+.lesson-card:hover,.lesson-card:focus-visible{border-color:var(--primary)}
 .lesson-card .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:10px}
 .tag.t1{background:var(--teal-bg);color:var(--teal)} .tag.t2{background:var(--amber-bg);color:var(--amber)} .tag.t3{background:var(--rose-bg);color:var(--rose)}
 .ready-badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:var(--good-bg);color:var(--good);line-height:1;margin:0 0 10px 6px;vertical-align:middle}
@@ -187,105 +186,16 @@ table.compare th{background:var(--surface2);font-family:"Lexend",sans-serif;font
 #writing-block-2 .pm{color:var(--violet);font-weight:800;font-size:1.15em}
 #writing-block-2 .formula .pm{color:#c4b5fd;opacity:1;font-family:inherit}
 @media (prefers-color-scheme: dark){#writing-block-2 .formula .pm{color:#6d28d9}}
-/* Writing Lesson 2 — keep all text inside the page bounds at any width:
+/* Writing lessons — keep all text inside the page bounds at any width:
    no panel, table, formula or example line may push past the page edge. */
-#writing-block-2{max-width:100%}
-#writing-block-2 .panel,#writing-block-2 .grammar-rule,#writing-block-2 .contrast,#writing-block-2 .vs-grid,#writing-block-2 .vs-item,#writing-block-2 .timeline>div,#writing-block-2 .check{min-width:0;max-width:100%}
-#writing-block-2 h2,#writing-block-2 h3,#writing-block-2 h4,#writing-block-2 p,#writing-block-2 td,#writing-block-2 th,#writing-block-2 .sent,#writing-block-2 .why,#writing-block-2 .rule,#writing-block-2 .mistake,#writing-block-2 .correct-box{overflow-wrap:break-word}
-#writing-block-2 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-2 .exline{overflow-wrap:anywhere}
-#writing-block-2 table.compare{max-width:100%}
-#writing-block-2 .panel-head .listen-btn{max-width:100%;white-space:normal}
-/* Writing Lesson 3 — same page-bounds guard as Lesson 2:
-   no panel, table, formula or example line may push past the page edge. */
-#writing-block-3{max-width:100%}
-#writing-block-3 .panel,#writing-block-3 .grammar-rule,#writing-block-3 .contrast,#writing-block-3 .vs-grid,#writing-block-3 .vs-item,#writing-block-3 .timeline>div,#writing-block-3 .check{min-width:0;max-width:100%}
-#writing-block-3 h2,#writing-block-3 h3,#writing-block-3 h4,#writing-block-3 p,#writing-block-3 td,#writing-block-3 th,#writing-block-3 .sent,#writing-block-3 .why,#writing-block-3 .rule,#writing-block-3 .mistake,#writing-block-3 .correct-box{overflow-wrap:break-word}
-#writing-block-3 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-3 .exline{overflow-wrap:anywhere}
-#writing-block-3 table.compare{max-width:100%}
-#writing-block-3 .panel-head .listen-btn{max-width:100%;white-space:normal}
-/* Writing Lesson 4 — same page-bounds guard as Lessons 2 and 3:
-   no panel, table, formula or example line may push past the page edge. */
-#writing-block-4{max-width:100%}
-#writing-block-4 .panel,#writing-block-4 .grammar-rule,#writing-block-4 .contrast,#writing-block-4 .vs-grid,#writing-block-4 .vs-item,#writing-block-4 .timeline>div,#writing-block-4 .check{min-width:0;max-width:100%}
-#writing-block-4 h2,#writing-block-4 h3,#writing-block-4 h4,#writing-block-4 p,#writing-block-4 td,#writing-block-4 th,#writing-block-4 .sent,#writing-block-4 .why,#writing-block-4 .rule,#writing-block-4 .mistake,#writing-block-4 .correct-box{overflow-wrap:break-word}
-#writing-block-4 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-4 .exline{overflow-wrap:anywhere}
-#writing-block-4 table.compare{max-width:100%}
-#writing-block-4 .panel-head .listen-btn{max-width:100%;white-space:normal}
-/* Writing Lesson 5 — same page-bounds guard as Lessons 2, 3 and 4:
-   no panel, table, formula or example line may push past the page edge. */
-#writing-block-5{max-width:100%}
-#writing-block-5 .panel,#writing-block-5 .grammar-rule,#writing-block-5 .contrast,#writing-block-5 .vs-grid,#writing-block-5 .vs-item,#writing-block-5 .timeline>div,#writing-block-5 .check{min-width:0;max-width:100%}
-#writing-block-5 h2,#writing-block-5 h3,#writing-block-5 h4,#writing-block-5 p,#writing-block-5 td,#writing-block-5 th,#writing-block-5 .sent,#writing-block-5 .why,#writing-block-5 .rule,#writing-block-5 .mistake,#writing-block-5 .correct-box{overflow-wrap:break-word}
-#writing-block-5 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-5 .exline{overflow-wrap:anywhere}
-#writing-block-5 table.compare{max-width:100%}
-#writing-block-5 .panel-head .listen-btn{max-width:100%;white-space:normal}
-/* Writing Lesson 6 — same page-bounds guard as Lessons 2, 3, 4 and 5:
-   no panel, table, formula or example line may push past the page edge. */
-#writing-block-6{max-width:100%}
-#writing-block-6 .panel,#writing-block-6 .grammar-rule,#writing-block-6 .contrast,#writing-block-6 .vs-grid,#writing-block-6 .vs-item,#writing-block-6 .timeline>div,#writing-block-6 .check{min-width:0;max-width:100%}
-#writing-block-6 h2,#writing-block-6 h3,#writing-block-6 h4,#writing-block-6 p,#writing-block-6 td,#writing-block-6 th,#writing-block-6 .sent,#writing-block-6 .why,#writing-block-6 .rule,#writing-block-6 .mistake,#writing-block-6 .correct-box{overflow-wrap:break-word}
-#writing-block-6 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-6 .exline{overflow-wrap:anywhere}
-#writing-block-6 table.compare{max-width:100%}
-#writing-block-6 .panel-head .listen-btn{max-width:100%;white-space:normal}
-/* Writing Lesson 7 — same page-bounds guard as Lessons 2, 3, 4, 5 and 6:
-   no panel, table, formula or example line may push past the page edge. */
-#writing-block-7{max-width:100%}
-#writing-block-7 .panel,#writing-block-7 .grammar-rule,#writing-block-7 .contrast,#writing-block-7 .vs-grid,#writing-block-7 .vs-item,#writing-block-7 .timeline>div,#writing-block-7 .check{min-width:0;max-width:100%}
-#writing-block-7 h2,#writing-block-7 h3,#writing-block-7 h4,#writing-block-7 p,#writing-block-7 td,#writing-block-7 th,#writing-block-7 .sent,#writing-block-7 .why,#writing-block-7 .rule,#writing-block-7 .mistake,#writing-block-7 .correct-box{overflow-wrap:break-word}
-#writing-block-7 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-7 .exline{overflow-wrap:anywhere}
-#writing-block-7 table.compare{max-width:100%}
-#writing-block-7 .panel-head .listen-btn{max-width:100%;white-space:normal}
-/* Writing Lesson 8 — same page-bounds guard as Lessons 2, 3, 4, 5, 6 and 7:
-   no panel, table, formula or example line may push past the page edge. */
-#writing-block-8{max-width:100%}
-#writing-block-8 .panel,#writing-block-8 .grammar-rule,#writing-block-8 .contrast,#writing-block-8 .vs-grid,#writing-block-8 .vs-item,#writing-block-8 .timeline>div,#writing-block-8 .check{min-width:0;max-width:100%}
-#writing-block-8 h2,#writing-block-8 h3,#writing-block-8 h4,#writing-block-8 p,#writing-block-8 td,#writing-block-8 th,#writing-block-8 .sent,#writing-block-8 .why,#writing-block-8 .rule,#writing-block-8 .mistake,#writing-block-8 .correct-box{overflow-wrap:break-word}
-#writing-block-8 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-8 .exline{overflow-wrap:anywhere}
-#writing-block-8 table.compare{max-width:100%}
-#writing-block-8 .panel-head .listen-btn{max-width:100%;white-space:normal}
-/* Writing Lesson 9 — same page-bounds guard as Lessons 2, 3, 4, 5, 6, 7 and 8:
-   no panel, table, formula or example line may push past the page edge. */
-#writing-block-9{max-width:100%}
-#writing-block-9 .panel,#writing-block-9 .grammar-rule,#writing-block-9 .contrast,#writing-block-9 .vs-grid,#writing-block-9 .vs-item,#writing-block-9 .timeline>div,#writing-block-9 .check{min-width:0;max-width:100%}
-#writing-block-9 h2,#writing-block-9 h3,#writing-block-9 h4,#writing-block-9 p,#writing-block-9 td,#writing-block-9 th,#writing-block-9 .sent,#writing-block-9 .why,#writing-block-9 .rule,#writing-block-9 .mistake,#writing-block-9 .correct-box{overflow-wrap:break-word}
-#writing-block-9 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-9 .exline{overflow-wrap:anywhere}
-#writing-block-9 table.compare{max-width:100%}
-#writing-block-9 .panel-head .listen-btn{max-width:100%;white-space:normal}
-/* Writing Lesson 10 — same page-bounds guard as Lessons 2, 3, 4, 5, 6, 7, 8 and 9:
-   no panel, table, formula or example line may push past the page edge. */
-#writing-block-10{max-width:100%}
-#writing-block-10 .panel,#writing-block-10 .grammar-rule,#writing-block-10 .contrast,#writing-block-10 .vs-grid,#writing-block-10 .vs-item,#writing-block-10 .timeline>div,#writing-block-10 .check{min-width:0;max-width:100%}
-#writing-block-10 h2,#writing-block-10 h3,#writing-block-10 h4,#writing-block-10 p,#writing-block-10 td,#writing-block-10 th,#writing-block-10 .sent,#writing-block-10 .why,#writing-block-10 .rule,#writing-block-10 .mistake,#writing-block-10 .correct-box{overflow-wrap:break-word}
-#writing-block-10 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-10 .exline{overflow-wrap:anywhere}
-#writing-block-10 table.compare{max-width:100%}
-#writing-block-10 .panel-head .listen-btn{max-width:100%;white-space:normal}
-/* Writing Lesson 11 — same page-bounds guard as Lessons 2, 3, 4, 5, 6, 7, 8, 9 and 10:
-   no panel, table, formula or example line may push past the page edge. */
-#writing-block-11{max-width:100%}
-#writing-block-11 .panel,#writing-block-11 .grammar-rule,#writing-block-11 .contrast,#writing-block-11 .vs-grid,#writing-block-11 .vs-item,#writing-block-11 .timeline>div,#writing-block-11 .check{min-width:0;max-width:100%}
-#writing-block-11 h2,#writing-block-11 h3,#writing-block-11 h4,#writing-block-11 p,#writing-block-11 td,#writing-block-11 th,#writing-block-11 .sent,#writing-block-11 .why,#writing-block-11 .rule,#writing-block-11 .mistake,#writing-block-11 .correct-box{overflow-wrap:break-word}
-#writing-block-11 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-11 .exline{overflow-wrap:anywhere}
-#writing-block-11 table.compare{max-width:100%}
-#writing-block-11 .panel-head .listen-btn{max-width:100%;white-space:normal}
-/* Writing Lesson 12 — same page-bounds guard as Lessons 2, 3, 4, 5, 6, 7, 8, 9, 10 and 11:
-   no panel, table, formula or example line may push past the page edge. */
-#writing-block-12{max-width:100%}
-#writing-block-12 .panel,#writing-block-12 .grammar-rule,#writing-block-12 .contrast,#writing-block-12 .vs-grid,#writing-block-12 .vs-item,#writing-block-12 .timeline>div,#writing-block-12 .check{min-width:0;max-width:100%}
-#writing-block-12 h2,#writing-block-12 h3,#writing-block-12 h4,#writing-block-12 p,#writing-block-12 td,#writing-block-12 th,#writing-block-12 .sent,#writing-block-12 .why,#writing-block-12 .rule,#writing-block-12 .mistake,#writing-block-12 .correct-box{overflow-wrap:break-word}
-#writing-block-12 .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
-#writing-block-12 .exline{overflow-wrap:anywhere}
-#writing-block-12 table.compare{max-width:100%}
-#writing-block-12 .panel-head .listen-btn{max-width:100%;white-space:normal}
+.writing-detail{max-width:100%}
+.writing-detail .panel,.writing-detail .grammar-rule,.writing-detail .contrast,.writing-detail .vs-grid,.writing-detail .vs-item,.writing-detail .timeline>div,.writing-detail .check{min-width:0;max-width:100%}
+.writing-detail h2,.writing-detail h3,.writing-detail h4,.writing-detail p,.writing-detail td,.writing-detail th,.writing-detail .sent,.writing-detail .why,.writing-detail .rule,.writing-detail .mistake,.writing-detail .correct-box{overflow-wrap:break-word}
+.writing-detail .formula{white-space:normal;line-height:1.55;overflow-wrap:anywhere}
+.writing-detail .exline{overflow-wrap:anywhere}
+.writing-detail table.compare{max-width:100%}
+.writing-detail .panel-head .listen-btn{max-width:100%;white-space:normal}
+/* Writing guard consolidated above. */
 .mistake{background:var(--bad-bg);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:.93rem}
 .mistake b{color:var(--bad)}
 .contrast{border:1.5px dashed var(--primary);border-radius:14px;padding:14px 16px;margin:14px 0 4px;background:color-mix(in srgb,var(--primary) 5%, var(--surface))}
@@ -306,6 +216,30 @@ table.compare th{background:var(--surface2);font-family:"Lexend",sans-serif;font
 .key-idea{color:var(--muted);font-size:.88rem}
 .timeline{display:grid;gap:8px;margin:10px 0}
 .timeline div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.93rem}
+/* Back bar in detail views */
+.back-to-lessons{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+.back-to-lessons:hover,.back-to-lessons:focus-visible{border-color:var(--primary)}
+/* Detail-only floating back control */
+.detail-back-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;min-height:44px;min-width:44px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:10px 18px;font-weight:800;color:var(--ink)}
+#lessonRoot:not(:empty),#writingRoot:not(:empty),#grammarRoot:not(:empty){padding-bottom:96px}
+/* Progress resume bar and card badges */
+.resume-host{margin:0 0 16px}
+.resume-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.resume-summary{font-weight:700}
+.resume-action{font-weight:700;color:var(--primary)}
+.reset-progress{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--ink)}
+.progress-badge{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.progress-badge.done{background:var(--good-bg);color:var(--good)}
+.progress-badge.started{background:var(--amber-bg);color:var(--amber)}
+@media(max-width:560px){.resume-bar{flex-direction:column;align-items:flex-start}}
+/* Previous / next lesson navigation */
+.detail-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.detail-nav-link{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.detail-nav-link small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.detail-nav-link b{display:block;font-weight:700;margin-top:2px}
+.detail-nav-link:hover,.detail-nav-link:focus-visible{border-color:var(--primary)}
+.detail-nav-link.is-disabled{opacity:.45}
+@media(max-width:560px){.detail-nav{grid-template-columns:1fr}.detail-nav-link[data-nav="next"]{text-align:right}}
 footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:34px}
 .hidden{display:none!important}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}

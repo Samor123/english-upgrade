@@ -25,15 +25,8 @@ EM_DASH = "\u2014"
 MIDDLE_DOT = "\u00b7"
 
 EXPECTED = {
-    "reading_lessons": 7,
-    "reading_words": 64,
-    "reading_phrases": 42,
-    "reading_questions": 28,
     "speaking_cards": 8,
     "challenges": 2,
-    "writing_lessons": 12,
-    "writing_steps": 70,
-    "writing_questions": 120,
 }
 
 # Verified counts per Grammar topic: steps, example units and quiz questions.
@@ -58,6 +51,27 @@ READING_VOCAB = {
     "health": 8,
     "tech": 8,
     "bounce": 16,
+}
+
+# Verified counts per Writing lesson: steps and quiz questions.
+# Same discipline as GRAMMAR_TOPICS / READING_VOCAB: each row was counted
+# from its own source lesson and added here; the validator fails with a
+# message naming WRITING_LESSONS when a lesson number has no row, so a count
+# is never invented. Lesson 1 has 4 steps, every later lesson 6 steps today;
+# totals are derived, never fixed.
+WRITING_LESSONS = {
+    1: {"steps": 4, "questions": 10},
+    2: {"steps": 6, "questions": 10},
+    3: {"steps": 6, "questions": 10},
+    4: {"steps": 6, "questions": 10},
+    5: {"steps": 6, "questions": 10},
+    6: {"steps": 6, "questions": 10},
+    7: {"steps": 6, "questions": 10},
+    8: {"steps": 6, "questions": 10},
+    9: {"steps": 6, "questions": 10},
+    10: {"steps": 6, "questions": 10},
+    11: {"steps": 6, "questions": 10},
+    12: {"steps": 6, "questions": 10},
 }
 
 # Committed size budgets per data and audio file: (minBytes, maxBytes).
@@ -115,6 +129,8 @@ SIZE_BUDGETS = {
 errors: list[str] = []
 grammar_topic_stats: list[tuple[int, int, int, int]] = []
 reading_audio: dict[str, int] = {"passage": 0, "dialogue": 0}
+reading_summary: dict[str, int] = {"lessons": 0, "words": 0, "phrases": 0, "questions": 0}
+writing_summary: dict[str, int] = {"lessons": 0, "steps": 0, "questions": 0}
 
 
 def fail(message: str, context: str = "") -> None:
@@ -546,6 +562,124 @@ def check_version_single_source() -> None:
             fail(f"{location} has ?v={value}, expected ?v={version}", "PWA version")
 
 
+def check_hero(reading_entries, writing_entries, grammar_entries) -> None:
+    """Growth guard for the hero numbers (Stage 19).
+
+    Nine derived data-stat values with exact labels, plus three exact static
+    Grammar schema fragments. A missing, extra, duplicated, mislabelled or
+    wrong value FAILs with the key name. The total number of <b> elements
+    inside .hero-stats must be 12: 9 with data-stat and 3 static.
+    """
+    expected_values: dict[str, int] = {
+        "reading.lessons": reading_summary["lessons"],
+        "reading.words": reading_summary["words"],
+        "reading.phrases": reading_summary["phrases"],
+        "reading.questions": reading_summary["questions"],
+        "writing.lessons": writing_summary["lessons"],
+        "writing.ready": sum(1 for e in writing_entries if isinstance(e, dict) and e.get("ready") is True),
+        "writing.steps": writing_summary["steps"],
+        "writing.questions": writing_summary["questions"],
+        "grammar.topics": len(grammar_entries) if isinstance(grammar_entries, list) else 0,
+    }
+    expected_labels: dict[str, str] = {
+        "reading.lessons": "full lessons",
+        "reading.words": "words in context",
+        "reading.phrases": "speaking phrases",
+        "reading.questions": "checked questions",
+        "writing.lessons": "lessons",
+        "writing.ready": "ready now",
+        "writing.steps": "steps across the course",
+        "writing.questions": "questions",
+        "grammar.topics": "topics so far",
+    }
+    try:
+        html_text = (ROOT / "index.html").read_text(encoding="utf-8")
+    except OSError:
+        fail("cannot read index.html for hero check", "hero")
+        return
+    root = parse_html(html_text)
+    hero_nodes = nodes_with_class(root, "hero-stats")
+    if not hero_nodes:
+        fail("hero hero-stats is missing", "hero")
+        return
+    stat_nodes: list[Node] = []
+    for hn in hero_nodes:
+        for n in walk(hn):
+            if n.tag == "div" and "stat" in n.classes():
+                stat_nodes.append(n)
+    all_b = 0
+    for hn in hero_nodes:
+        for n in walk(hn):
+            if n.tag == "b":
+                all_b += 1
+    if all_b != 12:
+        fail(f"hero must have 12 <b> stats inside .hero-stats (found {all_b})", "hero")
+    if len(stat_nodes) != 12:
+        fail(f"hero must have 12 .stat blocks (found {len(stat_nodes)})", "hero")
+    data_stats: list[tuple[str, str, str]] = []
+    statics: list[tuple[str, str]] = []
+    for st in stat_nodes:
+        b_child = None
+        span_child = None
+        for child in st.children:
+            if b_child is None and child.tag == "b":
+                b_child = child
+            if span_child is None and child.tag == "span":
+                span_child = child
+        if b_child is None or span_child is None:
+            fail("hero .stat must contain one <b> and one <span>", "hero")
+            continue
+        key = b_child.attrs.get("data-stat")
+        value = text_of(b_child).strip()
+        label = text_of(span_child).strip()
+        if key is None:
+            statics.append((value, label))
+        else:
+            data_stats.append((key, value, label))
+    if len(data_stats) != 9:
+        fail(f"hero must have 9 data-stat stats (found {len(data_stats)})", "hero")
+    if len(statics) != 3:
+        fail(f"hero must have 3 static stats (found {len(statics)})", "hero")
+    seen: dict[str, int] = {}
+    for key, value, label in data_stats:
+        seen[key] = seen.get(key, 0) + 1
+    for key in expected_values:
+        count = seen.get(key, 0)
+        if count == 0:
+            fail(f"hero data-stat {key} is missing", "hero")
+        elif count > 1:
+            fail(f"hero data-stat {key} is duplicated", "hero")
+    for key, value, label in data_stats:
+        if key not in expected_values:
+            fail(f"hero data-stat {key} is extra", "hero")
+            continue
+        if seen.get(key, 0) != 1:
+            continue
+        if value != str(expected_values[key]):
+            fail(f"hero data-stat {key} has wrong value '{value}', expected '{expected_values[key]}'", "hero")
+        if label != expected_labels[key]:
+            fail(f"hero data-stat {key} has wrong label '{label}', expected '{expected_labels[key]}'", "hero")
+    expected_statics = {
+        ("8", "steps, easy \u2192 hard"),
+        ("70+", "examples"),
+        ("10", "practice questions"),
+    }
+    found_statics = set(statics)
+    for exp_value, exp_label in expected_statics:
+        if (exp_value, exp_label) not in found_statics:
+            fail(f"hero static stat '{exp_value}' / '{exp_label}' is missing", "hero")
+    for value, label in statics:
+        if (value, label) not in expected_statics:
+            fail(f"hero static stat '{value}' / '{label}' is extra", "hero")
+    for fragment in (
+        "<b>8</b><span>steps, easy \u2192 hard</span>",
+        "<b>70+</b><span>examples</span>",
+        "<b>10</b><span>practice questions</span>",
+    ):
+        if fragment not in html_text:
+            fail(f"hero static fragment {fragment} is missing", "hero")
+
+
 def main() -> int:
     # ------------------------------------------------------------------
     # Index
@@ -581,21 +715,22 @@ def main() -> int:
     if speaking.get("schemaVersion") != 1:
         fail("schemaVersion must be 1", "reading speaking")
     reading_entries_early = require(reading_cfg, "lessons", list, "index reading") or []
-    if len(reading_entries_early) != EXPECTED["reading_lessons"]:
-        fail(f"expected {EXPECTED['reading_lessons']} reading entries in the index", "index reading")
+    if not reading_entries_early:
+        fail("the reading index must hold at least one lesson", "index reading")
     reading_lessons = []
     for pos, entry in enumerate(reading_entries_early, 1):
         if not isinstance(entry, dict):
             continue
-        expected_file = f"js/data/reading/lesson-{pos:02d}.json"
-        if entry.get("file") != expected_file:
-            fail(f"file must be {expected_file}", f"index reading {pos}")
+        rel = entry.get("file")
+        if not isinstance(rel, str) or not rel.strip():
+            fail("file must be a non-empty string", f"index reading {pos}")
             continue
-        lesson = load(entry.get("file"), f"reading lesson {pos}")
+        if not (rel.startswith("js/data/reading/lesson-") and rel.endswith(".json")):
+            fail(f"file must match js/data/reading/lesson-*.json (found {rel})", f"index reading {pos}")
+            continue
+        lesson = load(rel, f"reading lesson {pos}")
         if lesson:
             reading_lessons.append(lesson)
-    if len(reading_lessons) != EXPECTED["reading_lessons"]:
-        fail(f"expected {EXPECTED['reading_lessons']} reading lessons (found {len(reading_lessons)})", "reading")
 
     reading_words = reading_phrases = reading_questions = 0
     reading_ids = set()
@@ -757,12 +892,10 @@ def main() -> int:
         if isinstance(questions, list):
             reading_questions += check_quiz(questions, 4, ctx, arabic_prompts=True)
 
-    if reading_words != EXPECTED["reading_words"]:
-        fail(f"expected {EXPECTED['reading_words']} reading words (found {reading_words})", "reading totals")
-    if reading_phrases != EXPECTED["reading_phrases"]:
-        fail(f"expected {EXPECTED['reading_phrases']} reading phrases (found {reading_phrases})", "reading totals")
-    if reading_questions != EXPECTED["reading_questions"]:
-        fail(f"expected {EXPECTED['reading_questions']} reading questions (found {reading_questions})", "reading totals")
+    reading_summary["lessons"] = len(reading_lessons)
+    reading_summary["words"] = reading_words
+    reading_summary["phrases"] = reading_phrases
+    reading_summary["questions"] = reading_questions
 
     uncovered_vocab = sorted(set(READING_VOCAB) - reading_ids)
     if uncovered_vocab:
@@ -812,44 +945,61 @@ def main() -> int:
     writing_cfg = require(index, "writing", dict, "index") or {}
     phases = require(writing_cfg, "phases", list, "index writing") or []
     writing_entries = require(writing_cfg, "lessons", list, "index writing") or []
-    if len(writing_entries) != EXPECTED["writing_lessons"]:
-        fail(f"expected {EXPECTED['writing_lessons']} writing lessons in the index", "index writing")
+    if not writing_entries:
+        fail("the writing index must hold at least one lesson", "index writing")
+    index_numbers: list[int] = []
+    for e in writing_entries:
+        if isinstance(e, dict) and isinstance(e.get("number"), int) and not isinstance(e.get("number"), bool):
+            index_numbers.append(e.get("number"))
     phase_numbers = [n for phase in phases if isinstance(phase, dict) and isinstance(phase.get("lessons"), list) for n in phase["lessons"]]
-    if sorted(phase_numbers) != list(range(1, 13)):
-        fail("the writing phases must cover lessons 1-12 exactly once", "index writing")
+    if phase_numbers != index_numbers:
+        fail("the writing phases flattened in order must equal the index number order exactly", "index writing")
+    for n in phase_numbers:
+        if n not in index_numbers:
+            fail(f"phase lesson {n} does not resolve to an index entry", "index writing")
+            break
 
     writing_steps = writing_questions = 0
     writing_numbers = set()
     writing_files = set()
+    prev_number: int | None = None
     for entry in writing_entries:
         if not isinstance(entry, dict):
             fail("writing index entry must be an object", "index writing")
             continue
         number = entry.get("number")
         ctx = f"writing lesson {number}"
-        for key in ("number", "id", "file", "roadmapTag", "roadmapTagClass", "pickerTag",
-                    "pickerTagClass", "ready", "roadmapTitle", "roadmapDescription",
-                    "roadmapMeta", "pickerTitle", "pickerDescription", "pickerMeta"):
+        for key in ("number", "id", "file", "roadmapTag", "roadmapTagClass",
+                    "ready", "roadmapTitle", "roadmapDescription",
+                    "roadmapMeta"):
             if key not in entry:
                 fail(f"required field '{key}' is missing", "index " + ctx)
-        if isinstance(number, bool) or not isinstance(number, int) or not (1 <= number <= 12):
-            fail("number must be an integer from 1 to 12", "index " + ctx)
+        for dead in ("pickerTag", "pickerTagClass", "pickerTitle", "pickerDescription", "pickerMeta"):
+            if dead in entry:
+                fail(f"dead field '{dead}' must be removed", "index " + ctx)
+        if isinstance(number, bool) or not isinstance(number, int) or number < 1:
+            fail("number must be a positive integer", "index " + ctx)
             continue
         if number in writing_numbers:
             fail("duplicate lesson number", "index " + ctx)
         writing_numbers.add(number)
+        if prev_number is not None and number <= prev_number:
+            fail("writing numbers must be strictly increasing in the index array", "index " + ctx)
+        prev_number = number
         non_empty(entry.get("id"), "index " + ctx, "id")
         non_empty(entry.get("file"), "index " + ctx, "file")
-        if entry.get("roadmapTagClass") not in ("t1", "t2", "t3") or entry.get("pickerTagClass") not in ("t1", "t2", "t3"):
+        if entry.get("roadmapTagClass") not in ("t1", "t2", "t3"):
             fail("tagClass must be t1, t2 or t3", "index " + ctx)
         if entry.get("ready") is not True:
             fail("ready must be true for a built lesson", "index " + ctx)
-        for key in ("roadmapTag", "roadmapTitle", "roadmapDescription", "roadmapMeta",
-                    "pickerTag", "pickerTitle", "pickerDescription", "pickerMeta"):
+        for key in ("roadmapTag", "roadmapTitle", "roadmapDescription", "roadmapMeta"):
             non_empty(entry.get(key), "index " + ctx, key)
 
         rel = entry.get("file")
         if not isinstance(rel, str):
+            continue
+        if not (rel.startswith("js/data/writing/lesson-") and rel.endswith(".json")):
+            fail(f"file must match js/data/writing/lesson-*.json (found {rel})", "index " + ctx)
             continue
         writing_files.add(rel)
         lesson = load(rel, ctx)
@@ -872,9 +1022,16 @@ def main() -> int:
                 fail("title must match the text after the dash in heading", ctx)
         non_empty(lesson.get("subtitle"), ctx, "subtitle")
         non_empty(lesson.get("overview"), ctx, "overview")
+        expected_row = WRITING_LESSONS.get(number)
+        if expected_row is None:
+            fail(f"no verified counts recorded for writing lesson {number}; add them to WRITING_LESSONS", ctx)
+            expected_steps = None
+            expected_questions = None
+        else:
+            expected_steps = expected_row["steps"]
+            expected_questions = expected_row["questions"]
         steps = require(lesson, "steps", list, ctx) or []
-        expected_steps = 4 if number == 1 else 6
-        if len(steps) != expected_steps:
+        if expected_steps is not None and len(steps) != expected_steps:
             fail(f"expected {expected_steps} steps (found {len(steps)})", ctx)
         for i, step in enumerate(steps, 1):
             sc = f"{ctx} step {i}"
@@ -921,17 +1078,15 @@ def main() -> int:
         non_empty(quiz.get("note"), ctx + " quiz", "note")
         qs = quiz.get("questions")
         if isinstance(qs, list):
-            writing_questions += check_quiz(qs, 10, ctx, arabic_prompts=False)
+            expected_q = expected_questions if expected_row is not None else len(qs)
+            writing_questions += check_quiz(qs, expected_q, ctx, arabic_prompts=False)
 
         if ARABIC_RE.search(json.dumps(lesson, ensure_ascii=False)):
             fail("writing data must contain no Arabic characters", ctx)
 
-    if writing_numbers != set(range(1, 13)):
-        fail("the writing data files must cover lessons 1-12 exactly once", "writing totals")
-    if writing_steps != EXPECTED["writing_steps"]:
-        fail(f"expected {EXPECTED['writing_steps']} writing steps (found {writing_steps})", "writing totals")
-    if writing_questions != EXPECTED["writing_questions"]:
-        fail(f"expected {EXPECTED['writing_questions']} writing questions (found {writing_questions})", "writing totals")
+    writing_summary["lessons"] = len(writing_entries)
+    writing_summary["steps"] = writing_steps
+    writing_summary["questions"] = writing_questions
 
     # ------------------------------------------------------------------
     # Grammar
@@ -943,6 +1098,7 @@ def main() -> int:
     if not grammar_entries:
         fail("the grammar index must hold at least one topic", "index grammar")
     grammar_numbers = set()
+    prev_gnumber: int | None = None
     for entry in grammar_entries:
         if not isinstance(entry, dict):
             fail("grammar index entry must be an object", "index grammar")
@@ -960,6 +1116,9 @@ def main() -> int:
         if number in grammar_numbers:
             fail("duplicate topic number", "index " + ctx)
         grammar_numbers.add(number)
+        if prev_gnumber is not None and number <= prev_gnumber:
+            fail("grammar numbers must be strictly increasing in the index array", "index " + ctx)
+        prev_gnumber = number
         if entry.get("tagClass") not in ("t1", "t2", "t3"):
             fail("tagClass must be t1, t2 or t3", "index " + ctx)
         if entry.get("ready") is not True:
@@ -967,6 +1126,9 @@ def main() -> int:
 
         rel = entry.get("file")
         if not isinstance(rel, str) or not rel.strip():
+            continue
+        if not (rel.startswith("js/data/grammar/topic-") and rel.endswith(".json")):
+            fail(f"file must match js/data/grammar/topic-*.json (found {rel})", "index " + ctx)
             continue
         grammar = load(rel, ctx)
         if not grammar:
@@ -1053,6 +1215,53 @@ def main() -> int:
     uncovered = sorted(set(GRAMMAR_TOPICS) - grammar_numbers)
     if uncovered:
         fail(f"GRAMMAR_TOPICS lists topic(s) {uncovered} that are not in the index", "index grammar")
+
+    uncovered_writing = sorted(set(WRITING_LESSONS) - writing_numbers)
+    if uncovered_writing:
+        fail(f"WRITING_LESSONS lists lesson(s) {uncovered_writing} that are not in the index", "index writing")
+
+    # ------------------------------------------------------------------
+    # Global lesson-id check: every lesson id is unique repo-wide and matches
+    # ^[a-z0-9-]+$ (progress storage keys on it).
+    # ------------------------------------------------------------------
+    id_re = re.compile(r"^[a-z0-9-]+$")
+    seen_ids: dict[str, str] = {}
+    for entry in reading_entries_early:
+        if not isinstance(entry, dict):
+            continue
+        lid = entry.get("id")
+        where = f"reading entry {lid}"
+        if not isinstance(lid, str) or not id_re.match(lid):
+            fail(f"lesson id '{lid}' must match ^[a-z0-9-]+$", "lesson id")
+            continue
+        if lid in seen_ids:
+            fail(f"duplicate global lesson id '{lid}' (also in {seen_ids[lid]})", "lesson id")
+        else:
+            seen_ids[lid] = where
+    for entry in writing_entries:
+        if not isinstance(entry, dict):
+            continue
+        lid = entry.get("id")
+        where = f"writing entry {lid}"
+        if not isinstance(lid, str) or not id_re.match(lid):
+            fail(f"lesson id '{lid}' must match ^[a-z0-9-]+$", "lesson id")
+            continue
+        if lid in seen_ids:
+            fail(f"duplicate global lesson id '{lid}' (also in {seen_ids[lid]})", "lesson id")
+        else:
+            seen_ids[lid] = where
+    for entry in grammar_entries:
+        if not isinstance(entry, dict):
+            continue
+        lid = entry.get("id")
+        where = f"grammar entry {lid}"
+        if not isinstance(lid, str) or not id_re.match(lid):
+            fail(f"lesson id '{lid}' must match ^[a-z0-9-]+$", "lesson id")
+            continue
+        if lid in seen_ids:
+            fail(f"duplicate global lesson id '{lid}' (also in {seen_ids[lid]})", "lesson id")
+        else:
+            seen_ids[lid] = where
 
     # ------------------------------------------------------------------
     # Data + audio integrity (growth hygiene)
@@ -1183,8 +1392,8 @@ def main() -> int:
     # Index consistency
     # ------------------------------------------------------------------
     reading_entries = reading_cfg.get("lessons")
-    if not isinstance(reading_entries, list) or len(reading_entries) != EXPECTED["reading_lessons"]:
-        fail(f"expected {EXPECTED['reading_lessons']} reading entries in the index", "index reading")
+    if not isinstance(reading_entries, list) or not reading_entries:
+        fail("the reading index must hold at least one lesson", "index reading")
     else:
         by_id = {L.get("id"): L for L in reading_lessons if isinstance(L, dict)}
         seen = set()
@@ -1208,8 +1417,11 @@ def main() -> int:
             for key in ("level", "tag", "tagClass", "title", "arTitle", "meta"):
                 if entry.get(key) != source.get(key):
                     fail(f"'{key}' does not match the reading data", ec)
-            if entry.get("file") != f"js/data/reading/lesson-{i:02d}.json":
-                fail(f"file must be js/data/reading/lesson-{i:02d}.json", ec)
+            rel = entry.get("file")
+            if not isinstance(rel, str) or not (rel.startswith("js/data/reading/lesson-") and rel.endswith(".json")):
+                fail("file must match js/data/reading/lesson-*.json", ec)
+
+    check_hero(reading_entries_early, writing_entries, grammar_entries)
 
     # ------------------------------------------------------------------
     # Routes + shell guards (Stage 17: list-to-detail hash navigation)
@@ -1287,9 +1499,9 @@ def report() -> None:
             print("  - " + error)
     else:
         print("English Upgrade \u2014 validation")
-        print("  Reading: 7 lessons \u00b7 64 words \u00b7 42 phrases \u00b7 28 questions")
+        print(f"  Reading: {reading_summary['lessons']} lessons \u00b7 {reading_summary['words']} words \u00b7 {reading_summary['phrases']} phrases \u00b7 {reading_summary['questions']} questions")
         print(f"  Audio: {reading_audio['passage']} passage + {reading_audio['dialogue']} dialogue recordings, all present")
-        print("  Writing: 12 lessons \u00b7 70 steps \u00b7 120 questions")
+        print(f"  Writing: {writing_summary['lessons']} lessons \u00b7 {writing_summary['steps']} steps \u00b7 {writing_summary['questions']} questions")
         count = len(grammar_topic_stats)
         print(f"  Grammar: {count} topic" + ("" if count == 1 else "s"))
         for number, steps, examples, questions in grammar_topic_stats:

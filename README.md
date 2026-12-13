@@ -1,8 +1,8 @@
 # English Upgrade
 
 A static, installable English-learning app: Reading (B1 & B2), Writing
-(12 lessons in three phases), and Grammar (`Have been / Has been`,
-`Modal Verbs`, `Present Perfect vs Past Simple`, `Once`). Everything is plain HTML,
+(a phased course, twelve lessons today), and Grammar (the topics listed
+on the site, four today). Everything is plain HTML,
 CSS and JavaScript — no framework, no build step, no dependencies.
 
 The content is data, not code. The page shell loads first; lesson content is
@@ -14,8 +14,11 @@ The site is a standards-based PWA: it has its own icon, opens in a standalone
 window, and keeps the shell and every lesson already opened available offline.
 
 Each tab is a list view plus a detail view. The list shows its cards in one
-vertical column (Writing shows its phased roadmap); choosing a card opens its lesson as an independent view with
-a back bar (`← Lessons`) that returns to the list. Deep links use hash routes:
+vertical column (Writing shows its phased roadmap) with a progress bar
+(`X of N quizzes completed`, `Continue`/`Start`, `Reset progress`) and card
+badges (`Quiz done`, `In progress`); choosing a card opens its lesson as an independent view with
+a back bar (`← Lessons`) and a floating back control that return to the list,
+plus previous/next lesson navigation. Deep links use hash routes:
 `#/reading`, `#/writing`, `#/grammar` for lists and `#/reading/<id>`,
 `#/writing/<number>`, `#/grammar/<number>` for lessons. An invalid link falls
 back to its tab list.
@@ -29,13 +32,13 @@ sw.js                   Service worker: app-shell precache and offline caching
 icons/                  App icons: 192, 512, maskable, Apple touch and favicons
 icon.png                Master artwork (source for icons/)
 css/styles.css          All styling
-js/core.js … js/init.js   Modular engine: rendering, quizzes, speech
+js/core.js … js/init.js   Modular engine: rendering, quizzes, speech, progress
 js/data/index.json      Index of lessons, roadmap and tab footers
-js/data/reading/        lesson-01.json … lesson-07.json + speaking.json
+js/data/reading/        lesson-01.json … lesson-07.json today + speaking.json
 js/data/audio/          Recorded Reading audio: passage + dialogue MP3 per lesson
-js/data/grammar/        topic-01.json … one file per Grammar topic
-js/data/writing/        lesson-01.json … lesson-12.json
-scripts/validate.py     Schema, totals and PWA check (Python 3, stdlib only)
+js/data/grammar/        topic-01.json … topic-04.json today
+js/data/writing/        lesson-01.json … lesson-12.json today
+scripts/validate.py     Schema, derived totals, hero guard and PWA check (Python 3, stdlib only)
 scripts/bump_version.py  Single-source shell VERSION and ?v= bump (Python 3, stdlib only)
 ```
 
@@ -76,9 +79,9 @@ python scripts/validate.py
 ```
 
 The script must print `PASS`. It verifies the schema, the quiz answer keys,
-the content totals (Writing 70 steps / 120 questions; Reading 64 words /
-42 phrases / 28 questions; Grammar 8 steps and 10 questions per topic —
-153 example units in topic 1, 151 in topic 2, 115 in topic 3, 135 in topic 4), the rule that
+today's content totals (Reading 7 lessons / 64 words / 42 phrases / 28 questions today;
+Writing 12 lessons / 70 steps / 120 questions today; Grammar topics 1–4 today:
+8 steps and 10 questions each with 153 example units in topic 1, 151 in topic 2, 115 in topic 3, 135 in topic 4), the nine hero `data-stat` values and labels plus the three static Grammar figures, the rule that
 Writing and Grammar contain no Arabic characters, the wired Reading audio
 files (each must exist and be a valid non-empty MP3), and the PWA files: the
 manifest fields, every icon's existence and pixel size (icon URLs carry a
@@ -87,14 +90,24 @@ the service-worker precache list and the service-worker registration in `js/pwa.
 
 ## Editing content
 
-- A Writing lesson is one file in `js/data/writing/` plus one entry in
-  `js/data/index.json`.
-- A Reading lesson is one file in `js/data/reading/` plus one entry in
-  the index.
-- A Grammar topic is one file in `js/data/grammar/` plus one index entry.
+New lessons are appended at the end of their tab's order:
+
+- one new JSON file (`lesson-*.json` for Reading/Writing, `topic-*.json` for Grammar);
+- one new index entry in display order (and, for Writing, in the matching phase);
+- one verified-count row (`READING_VOCAB`, `WRITING_LESSONS` or `GRAMMAR_TOPICS`);
+- one size-budget row per new file (lesson JSON plus every new MP3);
+- the affected hero `data-stat` number(s).
 
 Never change lesson wording without an explicit instruction. The full data
 schema is documented in `AGENTS.md`.
+
+## Progress
+
+Progress is local-only: key `english-upgrade:progress:v1`, JSON with
+`version`, `last` (per-tab deep link) and per-lesson `opened` plus quiz
+`answers`/`total`/`updated`. No network, no account. Completing all quiz
+answers marks `Quiz done`; opening without completing marks `In progress`.
+A per-tab `Reset progress` button (with confirm) clears only that tab.
 
 ## Publish
 

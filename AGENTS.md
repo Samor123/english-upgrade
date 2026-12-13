@@ -58,12 +58,12 @@ english-upgrade/
   icons/                     Generated app icons (192, 512, maskable, Apple, favicons)
   icon.png                   Master app artwork (source for icons/)
   css/styles.css             All styling, moved verbatim from the original page
-  js/core.js … js/init.js    Modular engine (9 files): rendering, quizzes, speech
+  js/core.js … js/init.js    Modular engine (9 files): rendering, quizzes, speech, progress
   js/data/index.json         Index of lessons/topics, roadmap, stats helpers
-  js/data/reading/           One file per Reading lesson (lesson-01 … lesson-07) plus speaking.json
+  js/data/reading/           One file per Reading lesson (today lesson-01 … lesson-07) plus speaking.json
   js/data/audio/             Recorded Reading audio: one passage + one dialogue MP3 per lesson
-  js/data/grammar/           One file per Grammar topic (topic-01 …)
-  js/data/writing/           One file per Writing lesson (lesson-01 … lesson-12)
+  js/data/grammar/           One file per Grammar topic (today topic-01 … topic-04)
+  js/data/writing/           One file per Writing lesson (today lesson-01 … lesson-12)
   scripts/validate.py        Schema, counts, Arabic and PWA checks (stdlib only)
   scripts/bump_version.py    Single-source shell VERSION and ?v= bump (stdlib only)
   AGENTS.md                  This contract
@@ -93,13 +93,17 @@ english-upgrade/
   inserted at the top of the lesson container; activating it returns to its tab
   list and scrolls the opened card into view. Browser back and forward move
   through hash history. An invalid hash falls back to its tab list (or the
-  Reading list) and the fallback writes the resolved list hash. The old
-  floating back-to-lessons control is gone; the scroll listener that revealed
-  it is gone with it.
-- A new Writing lesson = one JSON file plus one entry in
-  `js/data/index.json`. A new Reading lesson = one JSON file in `js/data/reading/`
-  plus one index entry. A new Grammar topic = one JSON file in
-  `js/data/grammar/` plus one index entry. The engine never changes.
+  Reading list) and the fallback writes the resolved list hash. The Stage 8
+  control is gone; the detail-only `#detailBackFloat` is current.
+- Growth checklist (append-only, new lessons go at the end): one new JSON file
+  in the tab's data folder (`lesson-*.json` for Reading/Writing,
+  `topic-*.json` for Grammar); one new index entry in `js/data/index.json` in
+  display order (and, for Writing, appended to the matching phase's `lessons`
+  array); one verified-count row in `READING_VOCAB`, `WRITING_LESSONS` or
+  `GRAMMAR_TOPICS`; one size-budget row in `SIZE_BUDGETS` for the new lesson
+  JSON and one for every new MP3; the affected hero `data-stat` number(s).
+  The engine, CSS, `index.html` structure, routes, service worker and docs need
+  no per-lesson edit. A lesson with no verified-count or budget row still fails.
 - `manifest.webmanifest`, `sw.js` and `icons/` make the app installable. The
   service worker precaches the shell (page, CSS, engine, index, speaking data,
   manifest and icons) and caches lesson files as they are opened; it never
@@ -147,9 +151,9 @@ A quiz object is:
 `note` is the small instruction used by Writing and Grammar questions that do
 not carry their own `qar`.
 
-### 9.2 Reading lesson (one file per lesson in `js/data/reading/`)
+### 9.2 Reading lesson (one file per lesson in `js/data/reading/`, today lesson-01 … lesson-07)
 
-Each `lesson-01.json` … `lesson-07.json` file holds one lesson object with
+Each `lesson-*.json` file (today lesson-01 … lesson-07) holds one lesson object with
 `schemaVersion` as its first key, followed by:
 
 A Reading lesson object has:
@@ -209,38 +213,44 @@ A Reading lesson object has:
   wrapper). `steps[].badge`, `badgeClass` and `title` mirror the badge and
   heading inside `html`; `html` is authoritative for rendering.
 - `summary` is `null` only for Lesson 1, whose correct-box sits inside Step 4.
-- Each lesson has 4 steps (Lesson 1) or 6 steps (Lessons 2–12): 70 in total.
+- Lesson 1 has 4 steps, every later lesson 6 steps today (today 70 steps across 12 lessons); the `WRITING_LESSONS` table is authoritative.
 - Each step must contain a step badge, a grammar rule, a mistake alert, a
   “Don't confuse it” box and an example block.
-- Each quiz has exactly 10 questions: 120 in total.
+- Each quiz has 10 questions today (today 120 questions across 12 lessons); the `WRITING_LESSONS` rows are authoritative.
 
-### 9.4 Grammar topic (`grammar/topic-XX.json`)
+### 9.4 Grammar topic (`grammar/topic-XX.json`, today topic-01 … topic-04)
 
-One file per topic. Same shape as a Writing lesson (`number`: the topic number,
+One file per topic (today topic-01 … topic-04). Same shape as a Writing lesson (`number`: the topic number,
 `tab`: `"grammar"`), with:
 - `heading`, `title`, `subtitle`, `meta`, `overview`
-- `steps` (8 for every topic): the same `badge` / `badgeClass` / `title` / `html`
+- `steps` (8 steps and 10 questions today): the same `badge` / `badgeClass` / `title` / `html`
   shape
 - `summary` (the quick-summary panel)
-- `quiz` (10 questions for every topic)
+- `quiz` (10 questions today)
 
-The Grammar example-unit totals are 153 for topic 1, 151 for topic 2, 115
+The Grammar example-unit totals today are 153 for topic 1, 151 for topic 2, 115
 for topic 3 and 135 for topic 4, counted as: every `.exline` sentence (sentences separated by `·`
 count separately), plus every `.vs-item .sent`, the 10 summary sentences and
 the overview table examples (5 for topic 1, 9 for topic 2, 8 for topic 3, 10 for topic 4).
-The verified counts per topic (8 steps, 10 questions, and 153, 151, 115 or 135
-example units) live in the `GRAMMAR_TOPICS` table in `validate.py`; each new
-topic is counted from its own source and added to that table, never invented.
+The `GRAMMAR_TOPICS` rows are authoritative (today 8 steps and 10 questions per topic, with 153, 151, 115 and 135
+example units); a future topic may differ and updates this text plus the three static Grammar hero figures.
 
 ### 9.5 Index (`index.json`)
 
 - `tabs`: `{ "reading": { "footer" }, "writing": { "footer" }, "grammar": { "footer" } }`
 - `reading`: `{ "speakingFile", "lessons": [ { "id", "order", "level", "tag", "tagClass", "title", "arTitle", "meta", "file" } ] }` — there is no tab-level lesson file; each entry carries its own `file` (for example `js/data/reading/lesson-01.json`), and `speakingFile` is `js/data/reading/speaking.json`
-- `writing`: `{ "phases": [ { "label", "title", "lessons": [numbers] } ], "lessons": [ { "number", "id", "file", "roadmapTag", "roadmapTagClass", "pickerTag", "pickerTagClass", "ready", "roadmapTitle", "roadmapDescription", "roadmapMeta", "pickerTitle", "pickerDescription", "pickerMeta" } ] }`
+- `writing`: `{ "phases": [ { "label", "title", "lessons": [numbers] } ], "lessons": [ { "number", "id", "file", "roadmapTag", "roadmapTagClass", "ready", "roadmapTitle", "roadmapDescription", "roadmapMeta" } ] }` — display order is the index array order, which must equal the flattened phase order
 - `grammar`: `{ "lessons": [ { "number", "id", "tag", "tagClass", "title", "description", "meta", "ready", "file" } ] }` — there is no tab-level `file`; each entry carries its own `file` (for example `js/data/grammar/topic-01.json`)
 
-The pickers and the Writing roadmap read only from the index, so adding a lesson needs one
+The pickers and the Writing roadmap read only from the index in index/phase order, so adding a lesson needs one
 index entry and never an engine change.
+
+### 9.6 Progress memory (local-only)
+
+- Key: `english-upgrade:progress:v1`; JSON: `{ "version": 1, "last": { "reading", "writing", "grammar" }, "lessons": { "<lesson id>": { "opened", "quiz": { "answers", "total", "updated" } } } }`.
+- `answers.length === total`; `completed` is not stored; `EU.quizDone` derives it (all entries non-null). The lesson id is the stable key; changing an id intentionally loses that lesson's progress.
+- No network, no account, no third-party storage. Private mode or quota gives session-only in-memory progress; the app never shows an error and never blocks.
+- Reset: per-tab `Reset progress` button with native confirm; `EU.progressClearTab` deletes only that tab's records and sets `last[tab] = null`.
 
 ## 10. Validation
 
@@ -250,9 +260,7 @@ Run before every publish:
 python scripts/validate.py
 ```
 
-It must print `PASS` and exit with code 0. It checks required fields, the
-Reading/Writing counts and every Grammar topic's counts (topics 1–4: 8 steps
-and 10 questions each; 153, 151, 115 and 135 example units), every quiz's single correct
+It must print `PASS` and exit with code 0. It checks required fields, derived totals (Reading lessons/words/phrases/questions derived from the data with `READING_VOCAB` authoritative; Writing lessons/steps/questions derived with `WRITING_LESSONS` authoritative, today 12 lessons / 70 steps / 120 questions; Grammar per-topic steps/examples/questions from `GRAMMAR_TOPICS` authoritative, today topics 1–4: 8 steps and 10 questions each with 153, 151, 115 and 135 example units), the nine hero `data-stat` values and exact labels plus the three static Grammar figures (12 `<b>` in `.hero-stats`: 9 with `data-stat` and 3 static), every quiz's single correct
 answer, and that Writing and Grammar contain no Arabic character. It also checks
 that every wired Reading recording (`audioPassage`/`audioDialogue`) exists and
 is a valid non-empty MP3. It also checks
@@ -274,7 +282,7 @@ query to check the file and requires the query on every icon URL. Single-source 
 - `sw.js` precaches the app shell and the speaking data; lesson data is
   network-first with a cache fallback and is cached as it is opened. Navigation
   is network-first so a new deployment appears immediately. Google Fonts are
-  cached separately. `VERSION` in `sw.js` is the single source of truth and is bumped only through `python scripts/bump_version.py` whenever a shell file changes (never hand-edited): UTC date `YYYY-MM-DD` for the first bump of the day, `YYYY-MM-DD.N` one past the highest taken suffix when the current day lineage is taken; rerunning when the files already equal the computed VERSION writes nothing; `--check` verifies without writing. The bump rotates the version-named `AUDIO_CACHE`, so recorded audio (about 16.5 MB total) re-downloads on next play — accepted, not hidden.
+  cached separately. The Stage 8 floating control is gone; the detail-only `#detailBackFloat` (with `#backToPicker` back bars) is current. `VERSION` in `sw.js` is the single source of truth and is bumped only through `python scripts/bump_version.py` whenever a shell file changes (never hand-edited): UTC date `YYYY-MM-DD` for the first bump of the day, `YYYY-MM-DD.N` one past the highest taken suffix when the current day lineage is taken; rerunning when the files already equal the computed VERSION writes nothing; `--check` verifies without writing. The bump rotates the version-named `AUDIO_CACHE`, so recorded audio (about 16.5 MB total) re-downloads on next play — accepted, not hidden.
 - Icon URLs carry a cache-busting `?v=VERSION` query in `manifest.webmanifest`,
   in the `index.html` icon links and in the `sw.js` precache list, so a new icon
   forces Android/Chrome to fetch it and rebuild the installed app icon instead

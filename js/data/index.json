@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "tabs": {
     "reading": {
-      "footer": "English Reading · B1 & B2 lessons: meeting people, travel, daily life & work, job interviews, health & habits, technology & opinions, and the Big Bounce. British English spelling throughout."
+      "footer": "English Reading · B1 & B2 lessons with vocabulary, grammar, phrases and checked practice. British English spelling throughout."
     },
     "writing": {
-      "footer": "English Upgrade · Writing — twelve lessons in three phases, from clear sentences to professional writing. British English spelling throughout."
+      "footer": "English Upgrade · Writing — lessons in phases, from clear sentences to professional writing. British English spelling throughout."
     },
     "grammar": {
       "footer": "English Upgrade · Grammar — only the topics you ask for. British English spelling throughout."
@@ -133,15 +133,10 @@
         "file": "js/data/writing/lesson-01.json",
         "roadmapTag": "Lesson 1",
         "roadmapTagClass": "t1",
-        "pickerTag": "Lesson 1",
-        "pickerTagClass": "t1",
         "ready": true,
         "roadmapTitle": "Clear Sentences — the foundation",
         "roadmapDescription": "Subject + verb + object, English word order, capital letters and full stops.",
-        "roadmapMeta": "4 steps · Writing task · Quiz",
-        "pickerTitle": "Clear Sentences — the foundation",
-        "pickerDescription": "Subject + verb + object, English word order, capital letters and full stops.",
-        "pickerMeta": "4 steps · Writing task · Quiz"
+        "roadmapMeta": "4 steps · Writing task · Quiz"
       },
       {
         "number": 2,
@@ -149,15 +144,10 @@
         "file": "js/data/writing/lesson-02.json",
         "roadmapTag": "Lesson 2",
         "roadmapTagClass": "t2",
-        "pickerTag": "Lesson 2",
-        "pickerTagClass": "t2",
         "ready": true,
         "roadmapTitle": "Punctuation Essentials — every mark, simply explained",
         "roadmapDescription": "Every English punctuation mark — full stops, commas, apostrophes, quotation marks, colons, semicolons, dashes, hyphens and more — each with one clear rule and one clear example.",
-        "roadmapMeta": "6 steps · Writing task · Quiz",
-        "pickerTitle": "Punctuation Essentials — every mark, simply explained",
-        "pickerDescription": "Every English punctuation mark — full stops, commas, apostrophes, quotation marks, colons, semicolons, dashes, hyphens and more — each with one clear rule and one clear example.",
-        "pickerMeta": "6 steps · Writing task · Quiz"
+        "roadmapMeta": "6 steps · Writing task · Quiz"
       },
       {
         "number": 3,
@@ -165,15 +155,10 @@
         "file": "js/data/writing/lesson-03.json",
         "roadmapTag": "Lesson 3",
         "roadmapTagClass": "t3",
-        "pickerTag": "Lesson 3",
-        "pickerTagClass": "t3",
         "ready": true,
         "roadmapTitle": "Connecting Ideas — join sentences smoothly",
         "roadmapDescription": "Join ideas smoothly with and, but, because, so, then, when, while, however and although — so your sentences flow instead of stopping and starting.",
-        "roadmapMeta": "6 steps · Writing task · Quiz",
-        "pickerTitle": "Connecting Ideas — join sentences smoothly",
-        "pickerDescription": "Join ideas smoothly with and, but, because, so, then, when, while, however and although — so your sentences flow instead of stopping and starting.",
-        "pickerMeta": "6 steps · Writing task · Quiz"
+        "roadmapMeta": "6 steps · Writing task · Quiz"
       },
       {
         "number": 4,
@@ -181,15 +166,10 @@
         "file": "js/data/writing/lesson-04.json",
         "roadmapTag": "Lesson 4",
         "roadmapTagClass": "t1",
-        "pickerTag": "Lesson 4",
-        "pickerTagClass": "t1",
         "ready": true,
         "roadmapTitle": "Building Paragraphs",
         "roadmapDescription": "One main idea per paragraph: a topic sentence, supporting sentences and a closing sentence.",
-        "roadmapMeta": "6 steps · Writing task · Quiz",
-        "pickerTitle": "Building Paragraphs",
-        "pickerDescription": "One main idea per paragraph: a topic sentence, supporting sentences and a closing sentence.",
-        "pickerMeta": "6 steps · Writing task · Quiz"
+        "roadmapMeta": "6 steps · Writing task · Quiz"
       },
       {
         "number": 5,
@@ -197,15 +177,10 @@
         "file": "js/data/writing/lesson-05.json",
         "roadmapTag": "Lesson 5",
         "roadmapTagClass": "t2",
-        "pickerTag": "Lesson 5",
-        "pickerTagClass": "t2",
         "ready": true,
         "roadmapTitle": "Describing with Detail",
         "roadmapDescription": "Adjectives, adverbs, precise words, showing not telling, and the five senses — detail that brings your writing to life.",
-        "roadmapMeta": "6 steps · Writing task · Quiz",
-        "pickerTitle": "Describing with Detail",
-        "pickerDescription": "Adjectives, adverbs, precise words, showing not telling, and the five senses — detail that brings your writing to life.",
-        "pickerMeta": "6 steps · Writing task · Quiz"
+        "roadmapMeta": "6 steps · Writing task · Quiz"
       },
       {
         "number": 6,
@@ -213,15 +188,10 @@
         "file": "js/data/writing/lesson-06.json",
         "roadmapTag": "Lesson 6",
         "roadmapTagClass": "t3",
-        "pickerTag": "Lesson 6",
-        "pickerTagClass": "t3",
         "ready": true,
         "roadmapTitle": "Telling Stories",
         "roadmapDescription": "Sequencing, setting, characters, dialogue, and a problem with an ending — how to build a story with a beginning, a middle and an end.",
-        "roadmapMeta": "6 steps · Writing task · Quiz",
-        "pickerTitle": "Telling Stories",
-        "pickerDescription": "Sequencing, setting, characters, dialogue, and a problem with an ending — how to build a story with a beginning, a middle and an end.",
-        "pickerMeta": "6 steps · Writing task · Quiz"
+        "roadmapMeta": "6 steps · Writing task · Quiz"
       },
       {
         "number": 7,
@@ -229,15 +199,10 @@
         "file": "js/data/writing/lesson-07.json",
         "roadmapTag": "Lesson 7",
         "roadmapTagClass": "t1",
-        "pickerTag": "Lesson 7",
-        "pickerTagClass": "t1",
         "ready": true,
         "roadmapTitle": "Expressing Opinions",
         "roadmapDescription": "Give your view clearly, with reasons, examples and polite disagreement.",
-        "roadmapMeta": "6 steps · Writing task · Quiz",
-        "pickerTitle": "Expressing Opinions",
-        "pickerDescription": "Give your view clearly, with reasons, examples and polite disagreement.",
-        "pickerMeta": "6 steps · Writing task · Quiz"
+        "roadmapMeta": "6 steps · Writing task · Quiz"
       },
       {
         "number": 8,
@@ -245,15 +210,10 @@
         "file": "js/data/writing/lesson-08.json",
         "roadmapTag": "Lesson 8",
         "roadmapTagClass": "t2",
-        "pickerTag": "Lesson 8",
-        "pickerTagClass": "t2",
         "ready": true,
         "roadmapTitle": "Writing Clearly and Concisely",
         "roadmapDescription": "Plain English: cut unnecessary words, avoid repetition and say more with less.",
-        "roadmapMeta": "6 steps · Writing task · Quiz",
-        "pickerTitle": "Writing Clearly and Concisely",
-        "pickerDescription": "Plain English: cut unnecessary words, avoid repetition and say more with less.",
-        "pickerMeta": "6 steps · Writing task · Quiz"
+        "roadmapMeta": "6 steps · Writing task · Quiz"
       },
       {
         "number": 9,
@@ -261,15 +221,10 @@
         "file": "js/data/writing/lesson-09.json",
         "roadmapTag": "Lesson 9",
         "roadmapTagClass": "t3",
-        "pickerTag": "Lesson 9",
-        "pickerTagClass": "t3",
         "ready": true,
         "roadmapTitle": "Formal and Professional Writing",
         "roadmapDescription": "Formal words, polite requests, greetings and closings, the formal email and formal letters — the right tone for work and official writing.",
-        "roadmapMeta": "6 steps · Writing task · Quiz",
-        "pickerTitle": "Formal and Professional Writing",
-        "pickerDescription": "Formal words, polite requests, greetings and closings, the formal email and formal letters.",
-        "pickerMeta": "6 steps · Writing task · Quiz"
+        "roadmapMeta": "6 steps · Writing task · Quiz"
       },
       {
         "number": 10,
@@ -277,15 +232,10 @@
         "file": "js/data/writing/lesson-10.json",
         "roadmapTag": "Lesson 10",
         "roadmapTagClass": "t1",
-        "pickerTag": "Lesson 10",
-        "pickerTagClass": "t1",
         "ready": true,
         "roadmapTitle": "Structuring Longer Texts",
         "roadmapDescription": "Introductions, body paragraphs and conclusions, with headings and a clear logical flow.",
-        "roadmapMeta": "6 steps · Writing task · Quiz",
-        "pickerTitle": "Structuring Longer Texts",
-        "pickerDescription": "Introductions, body paragraphs and conclusions, with headings and a clear logical flow.",
-        "pickerMeta": "6 steps · Writing task · Quiz"
+        "roadmapMeta": "6 steps · Writing task · Quiz"
       },
       {
         "number": 11,
@@ -293,15 +243,10 @@
         "file": "js/data/writing/lesson-11.json",
         "roadmapTag": "Lesson 11",
         "roadmapTagClass": "t2",
-        "pickerTag": "Lesson 11",
-        "pickerTagClass": "t2",
         "ready": true,
         "roadmapTitle": "Persuasive Writing",
         "roadmapDescription": "State your opinion clearly, support it with strong reasons and real examples, and answer the other side politely — so your reader agrees with you.",
-        "roadmapMeta": "6 steps · Writing task · Quiz",
-        "pickerTitle": "Persuasive Writing",
-        "pickerDescription": "State your opinion clearly, give strong reasons and real examples, and answer the other side politely to convince your reader.",
-        "pickerMeta": "6 steps · Writing task · Quiz"
+        "roadmapMeta": "6 steps · Writing task · Quiz"
       },
       {
         "number": 12,
@@ -309,15 +254,10 @@
         "file": "js/data/writing/lesson-12.json",
         "roadmapTag": "Lesson 12",
         "roadmapTagClass": "t3",
-        "pickerTag": "Lesson 12",
-        "pickerTagClass": "t3",
         "ready": true,
         "roadmapTitle": "Editing and Polishing",
         "roadmapDescription": "Proofreading, revising and checking — the final steps to a professional finish.",
-        "roadmapMeta": "6 steps · Editing task · Quiz",
-        "pickerTitle": "Editing and Polishing",
-        "pickerDescription": "What editing is, and checking spelling, grammar, punctuation and clarity — with one full edit checklist for any text.",
-        "pickerMeta": "6 steps · Editing task · Quiz"
+        "roadmapMeta": "6 steps · Editing task · Quiz"
       }
     ]
   },

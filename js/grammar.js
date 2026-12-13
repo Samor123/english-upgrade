@@ -10,8 +10,8 @@
   function renderGrammarPicker() {
     var picker = EU.el("grammarPicker");
     if (!picker || !EU.state.index) return;
-    picker.innerHTML = EU.state.index.grammar.lessons.map(function (e, idx) {
-      return '<button type="button" class="lesson-card" aria-pressed="' + (idx === 0 ? "true" : "false") + '" data-glesson="' + e.number + '">' +
+    picker.innerHTML = EU.state.index.grammar.lessons.map(function (e) {
+      return '<button type="button" class="lesson-card" data-glesson="' + e.number + '" data-lesson-id="' + EU.escAttr(e.id) + '">' +
         '<span class="tag ' + e.tagClass + '">' + e.tag + "</span>\n" +
         "<h3>" + e.title + "</h3>\n<p>" + e.description + "</p>\n" +
         '<div class="meta">' + e.meta + "</div>\n</button>";
@@ -23,15 +23,9 @@
     });
   }
 
-  function markGrammarSelection(n) {
-    document.querySelectorAll("#grammarPicker .lesson-card[data-glesson]").forEach(function (b) {
-      b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-glesson"), 10) === n ? "true" : "false");
-    });
-  }
-
   async function selectGrammarLesson(n, scroll) {
     var entry = grammarEntry(n);
-    if (!entry) return;
+    if (!entry) return false;
     EU.stopPlayback();
     var token = ++EU.state.grammarToken;
     var lesson = EU.state.grammar[n];
@@ -39,16 +33,17 @@
       try {
         lesson = await EU.getJSON(entry.file);
       } catch (err) {
+        if (token !== EU.state.grammarToken) return false;
         EU.showError(err, "grammar");
-        return;
+        return false;
       }
       EU.state.grammar[n] = lesson;
     }
-    if (token !== EU.state.grammarToken) return;
+    if (token !== EU.state.grammarToken) return false;
     EU.state.grammarLesson = n;
-    markGrammarSelection(n);
     renderGrammarLesson(lesson);
     if (scroll && EU.state.tab === "grammar") EU.scrollToId("grammar-lesson-" + n);
+    return true;
   }
 
   function renderGrammarLesson(lesson) {
@@ -62,11 +57,11 @@
       EU.renderQuizPanel(lesson.id, lesson.quiz);
     root.innerHTML = html;
     EU.wireQuiz(root, lesson.id, lesson.quiz.questions, lesson.quiz.note);
+    try { if (EU.progressOpen) EU.progressOpen("grammar", lesson.id, "#/grammar/" + lesson.number); } catch (e) {}
   }
 
   EU.grammarEntry = grammarEntry;
   EU.renderGrammarPicker = renderGrammarPicker;
-  EU.markGrammarSelection = markGrammarSelection;
   EU.selectGrammarLesson = selectGrammarLesson;
   EU.renderGrammarLesson = renderGrammarLesson;
 })(window.EU);

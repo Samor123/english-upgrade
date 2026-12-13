@@ -1,19 +1,19 @@
 /* ==========================================================================
    English Upgrade — service worker
    Makes the app installable and usable offline:
-   - the app shell (page, CSS, engine, index and the default Reading data) is
+   - the app shell (page, CSS, engine, index and the speaking data) is
      precached on install;
    - lesson data loads on demand and is cached as it is used;
    - recorded Reading audio loads on demand and is cached after its first play;
    - navigation is network-first, so a new deployment appears immediately;
    - every data file is network-first with an offline cache fallback;
-   - CSS, JS, icons and Google Fonts are stale-while-revalidate.
+   - CSS, JS, icons and local fonts are stale-while-revalidate.
 
    Bump VERSION whenever a shell file changes, so old caches are replaced.
    ========================================================================== */
 "use strict";
 
-var VERSION = "2026-12-13.8";
+var VERSION = "2026-12-13.9";
 var PREFIX = "english-upgrade-";
 var SHELL_CACHE = PREFIX + "shell-" + VERSION;
 var DATA_CACHE = PREFIX + "data-" + VERSION;
@@ -38,13 +38,13 @@ var PRECACHE = [
   "./js/data/index.json",
   "./js/data/reading/speaking.json",
   "./manifest.webmanifest",
-  "./icons/icon-192.png?v=2026-12-13.8",
-  "./icons/icon-512.png?v=2026-12-13.8",
-  "./icons/icon-maskable-192.png?v=2026-12-13.8",
-  "./icons/icon-maskable-512.png?v=2026-12-13.8",
-  "./icons/apple-touch-icon.png?v=2026-12-13.8",
-  "./icons/favicon-32.png?v=2026-12-13.8",
-  "./icons/favicon-16.png?v=2026-12-13.8"
+  "./icons/icon-192.png?v=2026-12-13.9",
+  "./icons/icon-512.png?v=2026-12-13.9",
+  "./icons/icon-maskable-192.png?v=2026-12-13.9",
+  "./icons/icon-maskable-512.png?v=2026-12-13.9",
+  "./icons/apple-touch-icon.png?v=2026-12-13.9",
+  "./icons/favicon-32.png?v=2026-12-13.9",
+  "./icons/favicon-16.png?v=2026-12-13.9"
 ];
 
 self.addEventListener("install", function (event) {

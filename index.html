@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="English Upgrade" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2026-12-13.8" />
-<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=2026-12-13.8" />
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2026-12-13.8" />
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2026-12-13.9" />
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=2026-12-13.9" />
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2026-12-13.9" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -46,12 +46,12 @@
   <section class="hero hero-compact" id="hero" data-level="R">
     <p class="kicker" id="heroKicker">Reading · Levels B1 &amp; B2</p>
     <h1>English you can actually speak.</h1>
-    <p class="lead">Seven lessons across B1 and B2 — real texts with vocabulary, grammar, phrases, dialogues and checked practice.</p>
+    <p class="lead">B1 and B2 lessons — real texts with vocabulary, grammar, phrases, dialogues and checked practice.</p>
     <div class="hero-stats" id="heroStats">
-      <div class="stat"><b>7</b><span>full lessons</span></div>
-      <div class="stat"><b>64</b><span>words in context</span></div>
-      <div class="stat"><b>42</b><span>speaking phrases</span></div>
-      <div class="stat"><b>28</b><span>checked questions</span></div>
+      <div class="stat"><b data-stat="reading.lessons">7</b><span>full lessons</span></div>
+      <div class="stat"><b data-stat="reading.words">64</b><span>words in context</span></div>
+      <div class="stat"><b data-stat="reading.phrases">42</b><span>speaking phrases</span></div>
+      <div class="stat"><b data-stat="reading.questions">28</b><span>checked questions</span></div>
     </div>
   </section>
 
@@ -66,6 +66,7 @@
   <!-- LESSON PICKER -->
   <h2 class="section-title">Choose your lesson</h2>
   <p class="section-sub" lang="ar" dir="rtl">اختر درسًا — كل درس مستقل، ويمكنك التنقّل بينها بحرّية.</p>
+  <div id="readingResume" class="resume-host"></div>
   <div class="lessons" id="lessonPicker" role="group" aria-label="Lessons"></div>
 
   <!-- LESSON CONTENT (rendered by JS) -->
@@ -86,9 +87,9 @@
     <section class="hero hero-compact" data-level="G" style="background:linear-gradient(135deg,#134e4a 0%,#0e7490 55%,#4f46e5 100%)">
       <p class="kicker">Grammar · Your Topics Only</p>
       <h1>Grammar, explained properly.</h1>
-      <p class="lead">Four topics so far — every use from easiest to hardest, with examples to copy and say aloud.</p>
+      <p class="lead">Your topics — every use from easiest to hardest, with examples to copy and say aloud.</p>
       <div class="hero-stats">
-        <div class="stat"><b>4</b><span>topics so far</span></div>
+        <div class="stat"><b data-stat="grammar.topics">4</b><span>topics so far</span></div>
         <div class="stat"><b>8</b><span>steps, easy → hard</span></div>
         <div class="stat"><b>70+</b><span>examples</span></div>
         <div class="stat"><b>10</b><span>practice questions</span></div>
@@ -97,6 +98,7 @@
 
     <h2 class="section-title">Choose your lesson</h2>
     <p class="section-sub">One lesson at a time, exactly like Reading and Writing — pick a lesson and it appears below, from its very beginning. More topics will appear here only when you ask for them.</p>
+    <div id="grammarResume" class="resume-host"></div>
     <div class="lessons" id="grammarPicker" role="group" aria-label="Grammar lessons"></div>
 
     <div id="grammarRoot"></div>
@@ -107,23 +109,25 @@
     <section class="hero hero-compact" data-level="W" style="background:linear-gradient(135deg,#4a044e 0%,#7c3aed 55%,#0e7490 100%)">
       <p class="kicker">Writing · From Basics to Professional</p>
       <h1>Writing, step by step.</h1>
-      <p class="lead">Twelve lessons in three phases — from one clear sentence to professional writing.</p>
+      <p class="lead">A phased course — from one clear sentence to professional writing.</p>
       <div class="hero-stats">
-        <div class="stat"><b>12</b><span>lessons</span></div>
-        <div class="stat"><b>12</b><span>built so far</span></div>
-        <div class="stat"><b>70</b><span>steps in Lessons 1–12</span></div>
-        <div class="stat"><b>120</b><span>questions</span></div>
+        <div class="stat"><b data-stat="writing.lessons">12</b><span>lessons</span></div>
+        <div class="stat"><b data-stat="writing.ready">12</b><span>ready now</span></div>
+        <div class="stat"><b data-stat="writing.steps">70</b><span>steps across the course</span></div>
+        <div class="stat"><b data-stat="writing.questions">120</b><span>questions</span></div>
       </div>
     </section>
 
     <h2 class="section-title">Your writing roadmap</h2>
-    <p class="section-sub">Twelve lessons, in order, in three phases — each one builds on the lesson before it. Work through them in this order: foundations first, professional writing last.</p>
+    <p class="section-sub">Lessons in order, in phases — each one builds on the lesson before it. Work through them in this order: foundations first, professional writing last.</p>
+    <div id="writingResume" class="resume-host"></div>
     <div id="writingRoadmap"></div>
 
     <div id="writingRoot"></div>
   </div>
 
-  <footer id="pageFooter">English Reading · B1 &amp; B2 lessons: meeting people, travel, daily life &amp; work, job interviews, health &amp; habits, and technology &amp; opinions. British English spelling throughout.</footer>
+  <footer id="pageFooter">English Reading · B1 &amp; B2 lessons with vocabulary, grammar, phrases and checked practice. British English spelling throughout.</footer>
 </main>
+<button type="button" id="detailBackFloat" class="detail-back-float hidden" aria-label="Back to lesson list">← Lessons</button>
 </body>
 </html>

@@ -16,7 +16,7 @@
       phase.lessons.forEach(function (n) {
         var e = writingEntry(n);
         if (!e) return;
-        html += '<div class="lesson-card lesson-nav" role="button" tabindex="0" data-target="writing-lesson-' + n + '" aria-pressed="false">' +
+        html += '<div class="lesson-card" role="button" tabindex="0" data-target="writing-lesson-' + n + '" data-lesson-id="' + EU.escAttr(e.id) + '">' +
           '<span class="tag ' + e.roadmapTagClass + '">' + e.roadmapTag + "</span>" + (e.ready ? EU.READY_BADGE : "") + "\n" +
           "<h3>" + e.roadmapTitle + "</h3>\n<p>" + e.roadmapDescription + "</p>\n" +
           '<div class="meta">' + e.roadmapMeta + "</div>\n</div>";
@@ -40,15 +40,9 @@
     });
   }
 
-  function markWritingSelection(n) {
-    document.querySelectorAll("#writingView .lesson-card[data-target]").forEach(function (card) {
-      card.setAttribute("aria-pressed", card.getAttribute("data-target") === "writing-lesson-" + n ? "true" : "false");
-    });
-  }
-
   async function selectWritingLesson(n, scroll) {
     var entry = writingEntry(n);
-    if (!entry) return;
+    if (!entry) return false;
     EU.stopPlayback();
     var token = ++EU.state.writingToken;
     var lesson = EU.state.writing[n];
@@ -56,22 +50,23 @@
       try {
         lesson = await EU.getJSON(entry.file);
       } catch (err) {
+        if (token !== EU.state.writingToken) return false;
         EU.showError(err, "writing");
-        return;
+        return false;
       }
       EU.state.writing[n] = lesson;
     }
-    if (token !== EU.state.writingToken) return;
+    if (token !== EU.state.writingToken) return false;
     EU.state.writingLesson = n;
-    markWritingSelection(n);
     renderWritingLesson(lesson);
     if (scroll && EU.state.tab === "writing") EU.scrollToId("writing-lesson-" + n);
+    return true;
   }
 
   function renderWritingLesson(lesson) {
     var root = EU.el("writingRoot");
     if (!root) return;
-    var html = '<div id="writing-block-' + lesson.number + '">' +
+    var html = '<div id="writing-block-' + lesson.number + '" class="writing-detail">' +
       '<h2 class="section-title lesson-start" id="writing-lesson-' + lesson.number + '" tabindex="-1">' + lesson.heading + "</h2>\n" +
       '<p class="section-sub">' + lesson.subtitle + "</p>\n" +
       '<section class="panel">' + lesson.overview + "</section>\n" +
@@ -83,6 +78,7 @@
     root.innerHTML = html;
     if (lesson.number === 2) stylePunctuation();
     EU.wireQuiz(root, lesson.id, lesson.quiz.questions, lesson.quiz.note);
+    try { if (EU.progressOpen) EU.progressOpen("writing", lesson.id, "#/writing/" + lesson.number); } catch (e) {}
   }
 
   /* Writing Lesson 2 only: wrap a punctuation mark in a .pm span (slightly
@@ -140,7 +136,6 @@
 
   EU.writingEntry = writingEntry;
   EU.renderWritingRoadmap = renderWritingRoadmap;
-  EU.markWritingSelection = markWritingSelection;
   EU.selectWritingLesson = selectWritingLesson;
   EU.renderWritingLesson = renderWritingLesson;
 })(window.EU);

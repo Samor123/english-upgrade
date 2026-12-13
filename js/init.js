@@ -3,6 +3,7 @@
 
   async function init() {
     EU.bindTabs();
+    try { if (EU.progressLoad) EU.progressLoad(); } catch (e) {}
     window.addEventListener("hashchange", function () {
       EU.renderRoute().catch(function (err) {
         EU.showError(err, EU.state.tab || "reading");

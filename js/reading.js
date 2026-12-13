@@ -5,16 +5,16 @@
   function renderReadingPicker() {
     var picker = EU.el("lessonPicker");
     if (!picker || !EU.state.index) return;
-    picker.innerHTML = EU.state.index.reading.lessons.map(function (L, idx) {
-      return '<button type="button" class="lesson-card" aria-pressed="' + (idx === 0 ? "true" : "false") + '">' +
+    picker.innerHTML = EU.state.index.reading.lessons.map(function (L) {
+      return '<button type="button" class="lesson-card" data-lesson-id="' + EU.escAttr(L.id) + '">' +
         '<span class="tag ' + L.tagClass + '">' + L.tag + "</span>" +
         "<h3>" + L.title + ' <span class="lvl-badge">' + L.level + "</span></h3>" +
         '<p lang="ar" dir="rtl" style="text-align:right">' + L.arTitle + "</p>" +
         '<div class="meta">' + L.meta + "</div>" +
         "</button>";
     }).join("");
-    picker.querySelectorAll(".lesson-card").forEach(function (card, idx) {
-      var entry = EU.state.index.reading.lessons[idx];
+    picker.querySelectorAll(".lesson-card").forEach(function (card) {
+      var entry = EU.state.index.reading.lessons.filter(function (e) { return e.id === card.getAttribute("data-lesson-id"); })[0];
       card.addEventListener("click", function () {
         if (entry) window.location.hash = "#/reading/" + entry.id;
       });
@@ -28,30 +28,25 @@
 
   async function selectReadingLesson(idx, scroll) {
     var entry = readingEntry(idx);
-    if (!entry) return;
+    if (!entry) return false;
     EU.stopPlayback();
-    var picker = EU.el("lessonPicker");
-    if (picker) {
-      picker.querySelectorAll(".lesson-card").forEach(function (card, i) {
-        card.setAttribute("aria-pressed", i === idx ? "true" : "false");
-      });
-    }
     var token = ++EU.state.readingToken;
     var lesson = EU.state.readingLessons[idx];
     if (!lesson) {
       try {
         lesson = await EU.getJSON(entry.file);
       } catch (err) {
-        if (token !== EU.state.readingToken) return;
+        if (token !== EU.state.readingToken) return false;
         EU.showError(err, "reading");
-        return;
+        return false;
       }
       EU.state.readingLessons[idx] = lesson;
     }
-    if (token !== EU.state.readingToken) return;
+    if (token !== EU.state.readingToken) return false;
     EU.state.readingLesson = idx;
     renderReadingLesson(lesson);
     if (scroll && EU.state.tab === "reading") EU.scrollToId("lessonRoot");
+    return true;
   }
 
   function renderReadingLesson(L) {
@@ -116,6 +111,7 @@
 
     root.innerHTML = html;
     EU.wireQuiz(root, L.id, L.quiz, null);
+    try { if (EU.progressOpen) EU.progressOpen("reading", L.id, "#/reading/" + L.id); } catch (e) {}
   }
 
   function renderSpeakGrid() {
