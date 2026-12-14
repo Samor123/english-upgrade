@@ -51,6 +51,7 @@ READING_VOCAB = {
     "health": 8,
     "tech": 8,
     "bounce": 16,
+    "renting": 17,
 }
 
 # Verified counts per Writing lesson: steps and quiz questions.
@@ -80,7 +81,7 @@ WRITING_LESSONS = {
 # fails when a file in scope has no row, so a bound is never invented.
 # Initial bounds rule (explicit policy): [floor(0.5 x measured),
 # ceil(2 x measured)]. Scope, exhaustively: every lesson/topic file,
-# speaking.json, index.json and all 14 MP3s. Engine, CSS, HTML and icons are
+# speaking.json, index.json and all 16 MP3s. Engine, CSS, HTML and icons are
 # excluded (review-covered, not byte-budgeted). A lawful larger lesson
 # updates its own row in its own content commit with recount proof in that
 # stage's outcome; budgets never block lawful growth.
@@ -92,6 +93,7 @@ SIZE_BUDGETS = {
     "js/data/reading/lesson-05.json": (4874, 19498),
     "js/data/reading/lesson-06.json": (5061, 20244),
     "js/data/reading/lesson-07.json": (6905, 27620),
+    "js/data/reading/lesson-08.json": (6515, 26060),
     "js/data/reading/speaking.json": (2385, 9540),
     "js/data/writing/lesson-01.json": (11377, 45510),
     "js/data/writing/lesson-02.json": (18402, 73608),
@@ -120,6 +122,8 @@ SIZE_BUDGETS = {
     "js/data/audio/interview-passage.mp3": (867878, 3471514),
     "js/data/audio/meet-dialogue.mp3": (237398, 949594),
     "js/data/audio/meet-passage.mp3": (564518, 2258074),
+    "js/data/audio/renting-dialogue.mp3": (369638, 1478554),
+    "js/data/audio/renting-passage.mp3": (1077878, 4311514),
     "js/data/audio/tech-dialogue.mp3": (373478, 1493914),
     "js/data/audio/tech-passage.mp3": (819638, 3278554),
     "js/data/audio/travel-dialogue.mp3": (269318, 1077274),

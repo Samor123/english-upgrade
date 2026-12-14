@@ -90,6 +90,17 @@
         "arTitle": "الارتداد الكبير: كون بلا مفردة",
         "meta": "Reading · Comparatives & superlatives · 16 words",
         "file": "js/data/reading/lesson-07.json"
+      },
+      {
+        "id": "renting",
+        "order": 8,
+        "level": "B2",
+        "tag": "Home & housing",
+        "tagClass": "t2",
+        "title": "Renting a Home",
+        "arTitle": "استئجار منزل",
+        "meta": "Reading · Will & going to · 17 words",
+        "file": "js/data/reading/lesson-08.json"
       }
     ]
   },

@@ -13,7 +13,7 @@
    ========================================================================== */
 "use strict";
 
-var VERSION = "2026-12-13.10";
+var VERSION = "2026-12-14";
 var PREFIX = "english-upgrade-";
 var SHELL_CACHE = PREFIX + "shell-" + VERSION;
 var DATA_CACHE = PREFIX + "data-" + VERSION;
@@ -51,13 +51,13 @@ var PRECACHE = [
   "./fonts/notosansarabic-latin-ext.woff2",
   "./fonts/notosansarabic-math.woff2",
   "./fonts/notosansarabic-symbols.woff2",
-  "./icons/icon-192.png?v=2026-12-13.10",
-  "./icons/icon-512.png?v=2026-12-13.10",
-  "./icons/icon-maskable-192.png?v=2026-12-13.10",
-  "./icons/icon-maskable-512.png?v=2026-12-13.10",
-  "./icons/apple-touch-icon.png?v=2026-12-13.10",
-  "./icons/favicon-32.png?v=2026-12-13.10",
-  "./icons/favicon-16.png?v=2026-12-13.10"
+  "./icons/icon-192.png?v=2026-12-14",
+  "./icons/icon-512.png?v=2026-12-14",
+  "./icons/icon-maskable-192.png?v=2026-12-14",
+  "./icons/icon-maskable-512.png?v=2026-12-14",
+  "./icons/apple-touch-icon.png?v=2026-12-14",
+  "./icons/favicon-32.png?v=2026-12-14",
+  "./icons/favicon-16.png?v=2026-12-14"
 ];
 
 self.addEventListener("install", function (event) {
