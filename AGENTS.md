@@ -179,6 +179,8 @@ A Reading lesson object has:
   when absent, they fall back to speech synthesis. Every other listen button
   (words, phrases, dialogue lines, toolkit) always uses speech synthesis.
 
+**B2 size standard (Albert, 2026-12-14):** every future B2 Reading lesson is built at full B2 size — a passage of 400–450 words whose ideas develop across paragraphs, and a longer dialogue containing negotiation or a complication, not only quick questions and answers. Vocabulary stays at a maximum of 20 words, chosen by the density of the topic, and the quiz stays at 4 questions. This standard applies to future lessons; it does not require rewriting Lesson 8.
+
 `speaking.json` holds the speaking data with three keys: `schemaVersion`,
 `speakingToolkit` (8 objects) and `challenges` (2 objects).
 
