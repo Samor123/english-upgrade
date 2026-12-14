@@ -46,7 +46,8 @@
 - Stage 18 done (2026-12-13): writing single list — removed the duplicated flat picker, kept the phased roadmap (12 cards); shell VERSION `2026-12-13.8`. Code commit `5b10166`; live at https://samor123.github.io/english-upgrade/.
 - Stage 19 done (2026-12-13): learning flow and growth readiness — detail polish, persistent back, browser progress memory, previous/next navigation, validator growth refactor, hero growth guard, generic Writing CSS and docs. Code commit `c1be52c`; live at https://samor123.github.io/english-upgrade/.
 - Stage 20 done (2026-12-13): self-hosted fonts — 14 unique WOFF2 files (413,776 bytes), 62 `@font-face` blocks and three OFL licences, no Google Fonts runtime; shell VERSION `2026-12-13.10`. Code commit `214d424`; live at https://samor123.github.io/english-upgrade/.
-- Next: none — future stages will be added when Albert asks.
+- Reading Lesson 8 (Renting a Home) APPROVED 2026-12-14: Albert asked for a new Reading lesson and chose the title. Built by the main agent as a certified, trusted English-language curriculum engineer under the amanah principle, hostile-reviewed by two independent agents specialised in educational systems (both returned FAIL on the first draft; every defect and polish note was fixed directly), final-reviewed by the main agent and approved. B2, 17 words, 6 phrases, 4 questions, will & going to, British English. Approved file `reading-lesson-08.json` (13,030 bytes, SHA-256 `98843373da29ba306e8232d1fa631f3171ca49eb7484a71565b7d21f281c867d`), supplied in the repository root with this plan; Stage 21 copies it verbatim into `js/data/reading/lesson-08.json` and deletes the root copy. Passage and dialogue MP3s were generated in the one approved warm British female voice (speed 92, de-click only, 160 kbps — the same voice and method as Lessons 1–7); Albert places `renting-passage.mp3` and `renting-dialogue.mp3` in the repository root before running the stage, because binary files cannot be pushed by the main agent's connector.
+- Next: Stage 21 — Add Reading Lesson 8: Renting a Home. Execute only this stage, then update this plan and STOP.
 
 ## Goal
 Turn the English Upgrade page (currently a single index.html file) into a professional static web project of separate files, without changing the content by a single character. Hosting: GitHub Pages. Source of truth: a public GitHub repository named `english-upgrade`.
@@ -2195,3 +2196,57 @@ changing the design.
 - Lighthouse (in-app): `#/reading` Accessibility 1.0, Best Practices 1.0, SEO 1.0, zero failures (current list baseline 1.0, no new failures). One detail (`#/reading/bounce`) Accessibility 0.96, Best Practices 1.0, SEO 1.0 with `color-contrast` + `label-content-name-mismatch` — accepted/excluded as quiz-related (quiz accessibility explicitly excluded since Stage 19), never suppressed.
 - CI run `49175664017` watched green (`validate data`, `check engine JS`, `check sw.js`). Run URL: https://github.com/Samor123/english-upgrade/actions/runs/49175664017.
 - Live (after Pages deploy): `/sw.js` serves `2026-12-13.10` with 14 `fonts/` precache entries, no `FONT_CACHE`, no Google host; `/` + `/index.html` carry no Google/preconnect links; `css/styles.css` serves the 62 local blocks; `manifest.webmanifest` serves the four `.10` icon sources; all 14 live fonts return 200 with expected bytes; live `#/reading` shows `document.fonts.check` true for all three families with zero console errors and zero Google requests.
+
+## Stage 21 — Add Reading Lesson 8: Renting a Home
+
+Albert ordered this stage on 2026-12-14; the main agent added this section and the approved lesson file to the repository at his order, so Albert's only steps are placing the two MP3 files in the repository root (binary files cannot be pushed by the main agent's connector) and pasting the trigger phrase. This stage runs only while the `Next` pointer in Current status names Stage 21; if it does not, STOP and report instead of guessing. The lesson was built and APPROVED before this stage: written as a certified curriculum engineer under the amanah principle, hostile-reviewed by two separate agents specialised in educational systems (both FAIL on first draft), every defect fixed, then final review and approval by the main agent. The passage and dialogue audio were generated in the one approved warm British female voice, speed 92, de-click only, 160 kbps — the same voice and method as Lessons 1–7, one voice for the dialogue too. This stage only places the approved files. Do not write, reword, reformat, or regenerate anything: a one-character difference from an approved file is a failure. Execute only this stage, then update this plan and STOP.
+
+### 21.1 The approved files
+Three files are supplied in the repository root with this plan. Verify each SHA-256 before touching anything. If any does not match, STOP and report.
+- `reading-lesson-08.json` (13,030 bytes, SHA-256 `98843373da29ba306e8232d1fa631f3171ca49eb7484a71565b7d21f281c867d`) → copy VERBATIM to `js/data/reading/lesson-08.json`. It is the same shape as `lesson-07.json` (`schemaVersion` 1, `id` `renting`, `level` `B2`, 17 vocab items, 6 phrases, 6 dialogue lines, 4 quiz questions, `audioPassage` `js/data/audio/renting-passage.mp3`, `audioDialogue` `js/data/audio/renting-dialogue.mp3`). If the working-tree copy differs only by CRLF line endings, verify the hash from the LF bytes / git blob, as in Stages 9–10; a CRLF-only difference is not a mismatch.
+- `renting-passage.mp3` (2,155,757 bytes, SHA-256 `45293d0fc005787e4c8f8d0e32359e23dbeb073dc358de4bd96999f8e74c0831`) → copy VERBATIM to `js/data/audio/renting-passage.mp3`.
+- `renting-dialogue.mp3` (739,277 bytes, SHA-256 `79bdfbc24bd378311b670c360f55704a5e2a7b5e286bf65b21b8ec9a36ad18e0`) → copy VERBATIM to `js/data/audio/renting-dialogue.mp3`.
+- Verify each copy's SHA-256 equals the value above; if any differs, STOP and report. Delete the three root copies in the same commit, after the verbatim copies are verified.
+
+### 21.2 Index entry
+- In `js/data/index.json`, append this entry to `reading.lessons` (after `bounce`, order 7), by byte-level splice preserving every existing byte — indent the block to match the existing entries (6-space brace, 8-space fields) and add the comma after the `bounce` entry; no other byte changes — do not load and re-serialise the file:
+```json
+{
+  "id": "renting",
+  "order": 8,
+  "level": "B2",
+  "tag": "Home & housing",
+  "tagClass": "t2",
+  "title": "Renting a Home",
+  "arTitle": "استئجار منزل",
+  "meta": "Reading · Will & going to · 17 words",
+  "file": "js/data/reading/lesson-08.json"
+}
+```
+- `tagClass` `t2` already exists in the CSS. Do not change the CSS or the engine. Do not touch the other entries, `speakingFile`, or any other tab. The `tabs.reading.footer` text does not change (it names no lessons).
+
+### 21.3 Validator
+- In `scripts/validate.py`, add `"renting": 17` to `READING_VOCAB`, after `"bounce": 16`. Recount the vocab items from the copied `lesson-08.json` yourself; if your count differs from 17, STOP and report. A count is never invented or forced.
+- Add three rows to `SIZE_BUDGETS`, measured from the approved files with the standing bounds rule [floor(0.5 × measured), ceil(2 × measured)], placed with their groups (reading lessons with reading lessons, audio with audio, alphabetical inside each group as the table already is):
+  - `"js/data/reading/lesson-08.json": (6515, 26060)` (measured 13,030)
+  - `"js/data/audio/renting-dialogue.mp3": (369638, 1478554)` (measured 739,277)
+  - `"js/data/audio/renting-passage.mp3": (1077878, 4311514)` (measured 2,155,757)
+- In the `SIZE_BUDGETS` scope comment, `all 14 MP3s` → `all 16 MP3s`. Confirm the grown `js/data/index.json` still sits inside its existing budget row; if it does not, STOP and report instead of widening the bound silently.
+- Run `python scripts/validate.py`. It must print `PASS` and exit with code 0, with the summary line `Reading: 8 lessons · 81 words · 48 phrases · 32 questions`. Publishing is forbidden if it fails.
+
+### 21.4 Factual count updates (shell and docs)
+- `index.html` (replacement, shell): hero stats only — `data-stat="reading.lessons"` 7 → 8, `data-stat="reading.words"` 64 → 81, `data-stat="reading.phrases"` 42 → 48, `data-stat="reading.questions"` 28 → 32. Nothing else in `index.html` except the `?v=` bump below. (81 = 64 + 17 words, 48 = 42 + 6 phrases, 32 = 28 + 4 questions; recount from the data files and STOP if your recount differs.)
+- `AGENTS.md` and `README.md`: update every factual Reading count mention to the new state — 7 → 8 Reading lessons, 64 → 81 words, 42 → 48 phrases, 28 → 32 questions, `all seven Reading lessons` → `all eight Reading lessons`, 14 → 16 MP3s — wherever each appears, changing nothing else. Search both files for each old number and each old phrase so none is missed; a count that belongs to Writing or Grammar does not change.
+- `sw.js`, `manifest.webmanifest`, `index.html` icon links: the shell changed, so bump `VERSION` only through `scripts/bump_version.py` (the Stage 14 single-source rule) and confirm with its `--check` that every `?v=` equals the new `VERSION`. Icons themselves unchanged. Lesson and audio files are cached as opened, never precached, so the precache list does not change unless `AGENTS.md` says otherwise.
+- No engine change (the Reading engine renders vocab by iteration and plays each lesson's own `audioPassage`/`audioDialogue` files), no CSS change, no other lesson touched.
+- Code commit message: `Stage 21: add Reading Lesson 8 — Renting a Home`. Expected handover entries: `js/data/reading/lesson-08.json`, `js/data/audio/renting-passage.mp3`, `js/data/audio/renting-dialogue.mp3` (all new), `js/data/index.json`, `index.html`, `scripts/validate.py`, `sw.js`, `manifest.webmanifest`, `AGENTS.md`, `README.md` (all replacements), `reading-lesson-08.json`, `renting-passage.mp3`, `renting-dialogue.mp3` (deleted from root), then the plan commit on its own.
+
+### 21.5 Verify, publish, verify live
+- SHA-256 of each supplied file matches this plan before copying; each copy matches after copying; the diff of `js/data/index.json` shows insertions only (the comma after `bounce` and the new entry) — no modified or deleted lines anywhere else.
+- `python scripts/validate.py` prints PASS with Reading 8 lessons / 81 words / 48 phrases / 32 questions; Writing and Grammar counts unchanged.
+- Local HTTP, lesson by lesson as the contract requires: the page serves hero stats 8 / 81 / 48 / 32; the Reading picker shows 8 lessons; Lesson 8 opens and renders passage, 17 words, grammar, phrases, dialogue and quiz; the passage and dialogue play buttons play the recorded MP3 files (not device text-to-speech) and stop on second press; an existing lesson (for example `bounce`) still opens and renders unchanged; the Writing and Grammar tabs still open. `lesson-08.json` parses with `id` `renting` and 17 vocab items; `index.json` has 8 reading entries; `sw.js` serves the new `VERSION` and every `?v=` value matches it.
+- Push to `main` and watch the CI run green (branch protection requires `validate`; no red main — if it goes red, fix within this stage's scope and re-push). Then verify live (allowing for the Pages propagation delay): `/` serves stats 8 / 81 / 48 / 32; `js/data/reading/lesson-08.json` returns HTTP 200 with the approved SHA-256; `js/data/audio/renting-passage.mp3` and `js/data/audio/renting-dialogue.mp3` return HTTP 200 with the approved sizes; `js/data/index.json` serves 8 reading entries; `sw.js` serves the new `VERSION`; the three supplied root files return 404.
+- Then update this plan as every completed stage does: rename the heading to `## Stage 21 — Add Reading Lesson 8: Renting a Home (done DATE)`, add a `### 21.7 Outcome (DATE)` subsection at the end of the Stage 21 section, after §21.6, recording the code commit SHA, the verification results and the live link, and in Current status replace the `Next: Stage 21` pointer with a Stage 21 done line (date, what changed, code SHA, live link) followed by `Next: none — future stages will be added when Albert asks (see "Future stages").` Commit the plan on its own (message like `Update PLAN.md: mark Stage 21 done`), push, and STOP.
+
+### 21.6 Report
+- Report in Arabic: what was done, the code commit SHA, the plan commit SHA, the live link, and an exact handover list naming every file and whether it is new, a replacement, or deleted.
