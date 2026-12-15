@@ -99,8 +99,30 @@
         "tagClass": "t2",
         "title": "Renting a Home",
         "arTitle": "استئجار منزل",
-        "meta": "Reading · Will & going to · 17 words",
+        "meta": "Reading · Will & going to · 20 words",
         "file": "js/data/reading/lesson-08.json"
+      },
+      {
+        "id": "money",
+        "order": 9,
+        "level": "B2",
+        "tag": "Money & saving",
+        "tagClass": "t3",
+        "title": "Money and Saving",
+        "arTitle": "المال والادخار",
+        "meta": "Reading · First conditional · 20 words",
+        "file": "js/data/reading/lesson-09.json"
+      },
+      {
+        "id": "problems",
+        "order": 10,
+        "level": "B2",
+        "tag": "Everyday problems",
+        "tagClass": "t1",
+        "title": "Complaining and Solving Problems",
+        "arTitle": "الشكوى وحل المشكلات",
+        "meta": "Reading · Present perfect continuous · 20 words",
+        "file": "js/data/reading/lesson-10.json"
       }
     ]
   },

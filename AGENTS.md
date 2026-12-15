@@ -61,7 +61,7 @@ english-upgrade/
   css/styles.css             All styling, moved verbatim from the original page
   js/core.js … js/init.js    Modular engine (9 files): rendering, quizzes, speech, progress
   js/data/index.json         Index of lessons/topics, roadmap, stats helpers
-  js/data/reading/           One file per Reading lesson (today lesson-01 … lesson-08) plus speaking.json
+  js/data/reading/           One file per Reading lesson (today lesson-01 … lesson-10) plus speaking.json
   js/data/audio/             Recorded Reading audio: one passage + one dialogue MP3 per lesson
   js/data/grammar/           One file per Grammar topic (today topic-01 … topic-04)
   js/data/writing/           One file per Writing lesson (today lesson-01 … lesson-12)
@@ -154,9 +154,9 @@ A quiz object is:
 `note` is the small instruction used by Writing and Grammar questions that do
 not carry their own `qar`.
 
-### 9.2 Reading lesson (one file per lesson in `js/data/reading/`, today lesson-01 … lesson-08)
+### 9.2 Reading lesson (one file per lesson in `js/data/reading/`, today lesson-01 … lesson-10)
 
-Each `lesson-*.json` file (today lesson-01 … lesson-08) holds one lesson object with
+Each `lesson-*.json` file (today lesson-01 … lesson-10) holds one lesson object with
 `schemaVersion` as its first key, followed by:
 
 A Reading lesson object has:

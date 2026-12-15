@@ -36,7 +36,7 @@ fonts/                  Self-hosted fonts: 14 WOFF2 + 3 OFL licences (Lexend, Ma
 css/styles.css          All styling
 js/core.js … js/init.js   Modular engine: rendering, quizzes, speech, progress
 js/data/index.json      Index of lessons, roadmap and tab footers
-js/data/reading/        lesson-01.json … lesson-08.json today + speaking.json
+js/data/reading/        lesson-01.json … lesson-10.json today + speaking.json
 js/data/audio/          Recorded Reading audio: passage + dialogue MP3 per lesson
 js/data/grammar/        topic-01.json … topic-04.json today
 js/data/writing/        lesson-01.json … lesson-12.json today
@@ -81,7 +81,7 @@ python scripts/validate.py
 ```
 
 The script must print `PASS`. It verifies the schema, the quiz answer keys,
-today's content totals (Reading 8 lessons / 81 words / 48 phrases / 32 questions today;
+today's content totals (Reading 10 lessons / 124 words / 60 phrases / 40 questions today;
 Writing 12 lessons / 70 steps / 120 questions today; Grammar topics 1–4 today:
 8 steps and 10 questions each with 153 example units in topic 1, 151 in topic 2, 115 in topic 3, 135 in topic 4), the nine hero `data-stat` values and labels plus the three static Grammar figures, the rule that
 Writing and Grammar contain no Arabic characters, the wired Reading audio

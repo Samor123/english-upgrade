@@ -8,16 +8,17 @@
   "tagClass": "t2",
   "title": "Renting a Home",
   "arTitle": "استئجار منزل",
-  "meta": "Reading · Will & going to · 17 words",
+  "meta": "Reading · Will & going to · 20 words",
   "passageTitle": "A Flat of Our Own",
-  "passageSub": "A reading about a couple looking for a flat to rent — the choices, the costs, and a promise kept.",
+  "passageSub": "A reading about a couple looking for a flat to rent — the choices, the negotiation, and a promise kept.",
   "passage": [
-    "Sara and Adam are going to move house. Their old flat is small and cold, and the <span class='hl'>rent</span> has just gone up again. On Saturday morning, they have a <span class='hl'>viewing</span> with an <span class='hl'>estate agent</span>. Although the first flat is cheaper, it is dark, and the kitchen, which has no window, is tiny. “We can't cook in here,” says Adam. “And look — there is no <span class='hl'>central heating</span>.”",
-    "The second flat costs more, but it is bright and <span class='hl'>spacious</span>, with a small garden. It is <span class='hl'>furnished</span>, so they will not need to buy a sofa or a bed. The <span class='hl'>neighbourhood</span> is quiet, and there is a park at the end of the street. “How much is it?” asks Sara. “£950 a month,” says the agent. “The <span class='hl'>bills</span> are not <span class='hl'>included</span>, so you will pay for gas, electricity, water and <span class='hl'>council tax</span> yourselves.” Sara and Adam look at each other. “We'll take it,” says Adam, “even though it costs more.”",
-    "Before they can <span class='hl'>move in</span>, they must sign a <span class='hl'>contract</span> and pay a <span class='hl'>deposit</span> — one month's rent, which they will get back when they leave if the flat is in good condition. As <span class='hl'>tenants</span>, they must keep the flat clean and tell the <span class='hl'>landlord</span> — the owner — about any problems. Two weeks after moving in, the <span class='hl'>boiler</span> stops working, and there is no hot water. Sara phones the landlord. “I'm very sorry,” he says. “I'll send an engineer tomorrow to <span class='hl'>repair</span> it.” The next day, the engineer comes, and by the evening the flat is warm again. “A good landlord,” says Adam. “We're going to be happy here.”"
+    "Sara and Adam are going to move house. Their old flat is small and cold, the windows do not close properly, and the <span class='hl'>rent</span> has just gone up again. “We pay more every year for less,” says Sara. They need two bedrooms, a kitchen they can cook in together, and a street that is quiet at night. Their <span class='hl'>budget</span> is £900 a month, so on Saturday morning they have a <span class='hl'>viewing</span> with an <span class='hl'>estate agent</span>, who is going to show them two flats near the park.",
+    "Although the first flat is cheaper, it is dark, and the kitchen, which has no window, is tiny. There is a smell of <span class='hl'>damp</span> in the bedroom, and there is no <span class='hl'>central heating</span>, only an old electric fire. “We can't cook in here,” says Adam, “and we're going to be cold all winter.” The agent smiles. “It's a bargain,” he says, but Sara shakes her head. The second flat costs more, but it is bright and <span class='hl'>spacious</span>, with two bedrooms, a small garden and trees at the end of the street. It is <span class='hl'>furnished</span>, so they will not need to buy a sofa or a bed, and the <span class='hl'>neighbourhood</span> is quiet. “How much is it?” asks Sara. “£950 a month,” says the agent. “The <span class='hl'>bills</span> are not <span class='hl'>included</span>, so you will pay for gas, electricity, water and <span class='hl'>council tax</span> yourselves.”",
+    "Sara and Adam look at each other. The flat is perfect, but £950 is over their budget. “We love it,” says Sara, “but we were hoping for £900. Is there any room to <span class='hl'>negotiate</span>?” The agent phones the landlord, and he comes back smiling. “He'll accept £925 if you sign for twelve months.” “We'll take it,” says Adam. Before they can <span class='hl'>move in</span>, they must sign a <span class='hl'>contract</span> and pay a <span class='hl'>deposit</span> — one month's rent, protected by law, which they will get back when they leave if the flat is in good condition. As <span class='hl'>tenants</span>, they must keep the flat clean, tell the <span class='hl'>landlord</span> — the owner — about any problems, and check how much notice the contract asks for if they want to leave.",
+    "Two weeks after moving in, the <span class='hl'>boiler</span> stops working, and there is no hot water. Sara phones the landlord. “I'm sorry,” he says. “I'll send someone next week.” “Next week?” says Sara. “It's January, and we have no heating. Could you send an engineer today?” There is a short silence. “You're right,” he says. “I'll send an engineer tomorrow to <span class='hl'>repair</span> it, and I'll pay for the repair myself.” The next day, the engineer comes, and by the evening the flat is warm again. “A fair price and a good landlord,” says Adam. “We're going to be happy here.”"
   ],
-  "checkQ": "Why did Sara and Adam choose the second flat?",
-  "checkA": "Because it is bright and spacious, with a small garden, it is furnished, and the neighbourhood is quiet — even though it costs more and the bills are not included.",
+  "checkQ": "How did Sara and Adam get the flat for less than £950 a month?",
+  "checkA": "They told the agent £950 was over their budget and asked to negotiate. The landlord accepted £925 because they agreed to sign the contract for twelve months.",
   "vocab": [
     {
       "w": "rent",
@@ -25,6 +26,13 @@
       "def": "The money you pay every month to live in a house or flat.",
       "ar": "الإيجار",
       "ex": "The <b>rent</b> is £950 a month."
+    },
+    {
+      "w": "budget",
+      "pos": "noun",
+      "def": "The amount of money you plan to spend on something.",
+      "ar": "الميزانية",
+      "ex": "Our <b>budget</b> for the flat is £900 a month."
     },
     {
       "w": "viewing",
@@ -39,6 +47,13 @@
       "def": "A person whose job is to help people buy, sell or rent houses and flats.",
       "ar": "وكيل عقارات",
       "ex": "The <b>estate agent</b> showed us two flats."
+    },
+    {
+      "w": "damp",
+      "pos": "noun",
+      "def": "Water in the walls of a building, which makes it cold and unhealthy.",
+      "ar": "الرطوبة",
+      "ex": "There is <b>damp</b> on the bedroom wall."
     },
     {
       "w": "central heating",
@@ -90,6 +105,13 @@
       "ex": "<b>Council tax</b> is one of the biggest bills when you rent a home."
     },
     {
+      "w": "negotiate",
+      "pos": "verb",
+      "def": "To talk with someone to agree a price or a deal.",
+      "ar": "يتفاوض",
+      "ex": "We tried to <b>negotiate</b> a lower rent."
+    },
+    {
       "w": "move in",
       "pos": "phrasal verb",
       "def": "To start living in a new home.",
@@ -111,18 +133,18 @@
       "ex": "We paid a <b>deposit</b> of one month's rent."
     },
     {
-      "w": "landlord",
-      "pos": "noun",
-      "def": "The person who owns a house or flat and rents it to other people.",
-      "ar": "مالك العقار",
-      "ex": "Our <b>landlord</b> lives in the same street."
-    },
-    {
       "w": "tenant",
       "pos": "noun",
       "def": "A person who rents a house or flat from a landlord.",
       "ar": "المستأجر",
       "ex": "The <b>tenants</b> must keep the flat clean."
+    },
+    {
+      "w": "landlord",
+      "pos": "noun",
+      "def": "The person who owns a house or flat and rents it to other people.",
+      "ar": "مالك العقار",
+      "ex": "Our <b>landlord</b> lives in the same street."
     },
     {
       "w": "boiler",
@@ -160,7 +182,7 @@
     },
     {
       "h": "The difference — and the traps",
-      "p": "Planned before now → usually going to. Decided now, promised, offered, or a simple future fact → will. For a general opinion about the future, will is natural too: I think you'll love it. One more form exists for fixed arrangements: the present continuous — “We're viewing the flat on Saturday.” Questions and negatives follow the same pattern: Will you…? / Are you going to…?; won't / aren't going to. Never say 'will to' and never say 'going to will'.",
+      "p": "Planned before now → usually going to. Decided now, promised, offered, or a simple future fact → will. For a general opinion about the future, will is natural too: I think you'll love it. One more form exists for fixed arrangements: the present continuous — “We're viewing the flat on Saturday.” Questions and negatives follow the same pattern: Will you…? / Are you going to…?; won't / isn't or aren't going to. In if-sentences, will goes in the main clause: “If you sign, he'll accept £925.” Never say 'will to' and never say 'going to will'.",
       "ex": [
         "We're <b>going to sign</b> the contract on Monday. <span>(already planned)</span>",
         "I think the rent <b>will go up</b> next year. <span>(an opinion about the future)</span>"
@@ -190,30 +212,30 @@
   "phrases": [
     {
       "en": "How much is the rent, and are bills included?",
-      "ar": "كم الإيجار، وهل الفواتير مشمولة؟"
+      "ar": "كم الإيجار؟ وهل الفواتير مشمولة؟"
+    },
+    {
+      "en": "That's a little over our budget. Could you do £900?",
+      "ar": "هذا فوق ميزانيتنا قليلًا. هل يمكنك قبول 900 جنيه؟"
     },
     {
       "en": "When can we move in?",
-      "ar": "متى يمكننا الانتقال للسكن؟"
+      "ar": "متى يمكننا الانتقال إلى السكن؟"
     },
     {
-      "en": "Is the flat furnished?",
-      "ar": "هل الشقة مفروشة؟"
+      "en": "How much notice do we have to give if we leave?",
+      "ar": "كم مهلة الإشعار التي يجب أن نعطيها إذا غادرنا؟"
     },
     {
-      "en": "The boiler isn't working — could you send someone to repair it?",
-      "ar": "السخّان لا يعمل، هل يمكنك إرسال من يصلحه؟"
+      "en": "The boiler isn't working — could you send someone to repair it today?",
+      "ar": "سخّان الماء والتدفئة لا يعمل — هل يمكنك إرسال من يصلحه اليوم؟"
     },
     {
       "en": "We'd like to take it. What happens next?",
-      "ar": "نودّ أخذها. ما الخطوة التالية؟"
-    },
-    {
-      "en": "I'll think about it and let you know tomorrow.",
-      "ar": "سأفكّر في الأمر وأخبرك غدًا."
+      "ar": "نود أن نأخذها. ما الخطوة التالية؟"
     }
   ],
-  "dialogueTitle": "The viewing — listen, then play Sara",
+  "dialogueTitle": "The viewing and the negotiation — listen, then play Sara",
   "dialogue": [
     {
       "who": "Agent",
@@ -237,70 +259,94 @@
       "who": "Sara",
       "cls": "av-a",
       "init": "S",
-      "text": "When can we move in? We're going to need somewhere by the end of the month."
+      "text": "Hmm. That's a little over our budget. Could you do £900? Is there any room to negotiate?"
     },
     {
       "who": "Agent",
       "cls": "av-b",
       "init": "A",
-      "text": "It's available from Monday. If you sign the contract this week, I'll give you the keys on Monday."
+      "text": "I'll phone the landlord now and ask."
     },
     {
       "who": "Sara",
       "cls": "av-a",
       "init": "S",
-      "text": "Perfect. We'd like to take it. What happens next?"
+      "text": "Thank you. £925 would work for us, if the deposit is protected and we can move in next week."
+    },
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "He'll accept £925 if you sign for twelve months. The deposit is one month's rent, protected by law, and you get it back when you leave if the flat is in good condition. It's available from Monday."
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "Perfect. When can we move in? We're going to need the keys by Friday at the latest."
+    },
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "If you sign the contract this week, I'll give you the keys on Monday."
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "We'd like to take it. What happens next?"
     }
   ],
   "quiz": [
     {
-      "q": "Why are Sara and Adam moving?",
-      "qar": "لماذا ينتقلان؟",
+      "q": "Why did Sara and Adam refuse the first flat?",
+      "qar": "لماذا رفضا الشقة الأولى؟",
       "opts": [
-        "They want to live near the park.",
-        "Their old flat is small and cold, and the rent has gone up.",
-        "Their landlord asked them to leave.",
-        "Their boiler stopped working."
+        "It was over their budget.",
+        "It was too far from the park.",
+        "It was dark and damp, with a tiny kitchen and no central heating.",
+        "The landlord wanted a twelve-month contract."
       ],
-      "a": 1,
-      "why": "Their old flat is small and cold, and the rent has just gone up again."
+      "a": 2,
+      "why": "The first flat was cheaper, but dark and damp, with a tiny kitchen and no central heating."
     },
     {
-      "q": "A deposit is…",
-      "qar": "ما معنى كلمة deposit؟",
+      "q": "In the passage, a deposit is…",
+      "qar": "ما معنى كلمة deposit في النص؟",
       "opts": [
+        "money you get back when you leave, if the home is in good condition",
         "the money you pay every month",
         "a paper you sign before you move in",
-        "the cost of gas and electricity",
-        "money you get back when you leave, if the home is in good condition"
+        "the cost of gas and electricity"
       ],
-      "a": 3,
+      "a": 0,
       "why": "The deposit is one month's rent; you get it back when you leave if the home is in good condition."
     },
     {
-      "q": "We ___ view the flat on Saturday — we have already booked it.",
-      "qar": "اختر الإجابة الصحيحة",
+      "q": "We ___ view the flat on Saturday — it's already booked.",
+      "qar": "اختر الصيغة الصحيحة.",
       "opts": [
-        "are going to",
         "will to",
+        "going to will",
         "goes to",
-        "going to will"
+        "are going to"
       ],
-      "a": 0,
-      "why": "A plan already decided: be going to + verb."
+      "a": 3,
+      "why": "A plan made before now: are going to. 'Will to' and 'going to will' are never correct."
     },
     {
-      "q": "“I'll send an engineer tomorrow,” said the landlord. His words are…",
-      "qar": "كلمات المالك هنا هي...",
+      "q": "The landlord says: “I'll send an engineer tomorrow.” His words are…",
+      "qar": "كلمات المالك هنا تعبّر عن…",
       "opts": [
-        "a plan made long ago",
         "an order",
         "a promise",
+        "a plan made long ago",
         "a prediction from evidence"
       ],
-      "a": 2,
-      "why": "Will is the form for promises: I'll send an engineer tomorrow."
+      "a": 1,
+      "why": "“I'll send an engineer tomorrow” is a promise — a decision and commitment made at this moment, so will is natural."
     }
   ],
-  "speakPrompt": "Describe the home you would like to rent: where it is, what it is like, and what you are going to do first when you move in. Use 'We're going to…', 'I'll…' and 'The rent is…'."
+  "speakPrompt": "Describe the home you would like to rent: the rooms, the street and your budget. Then practise negotiating: “That's a little over my budget. Could you do…?” Use “I'm going to…” for your plans and “I'll…” for decisions and promises."
 }
