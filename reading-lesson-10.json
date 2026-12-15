@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "id": "problems",
+  "audioPassage": "js/data/audio/problems-passage.mp3",
+  "audioDialogue": "js/data/audio/problems-dialogue.mp3",
+  "level": "B2",
+  "tag": "Everyday problems",
+  "tagClass": "t1",
+  "title": "Complaining and Solving Problems",
+  "arTitle": "الشكوى وحل المشكلات",
+  "meta": "Reading · Present perfect continuous · 20 words",
+  "passageTitle": "Don't Give Up",
+  "passageSub": "A reading about a faulty washing machine, three weeks of waiting, and a polite complaint that works.",
+  "passage": [
+    "When Sara and Adam's savings reached £900, they decided to buy a washing machine. The old one had come with the flat, and it shook the whole kitchen every time it worked. The landlord agreed that they could replace it with their own. They chose a new machine online, paid £420, and booked <span class='hl'>delivery</span> for Saturday morning. “We'll be home all day,” said Adam. But Saturday came and went, and nobody arrived. Adam phoned the company at four o'clock. “I've been waiting since nine o'clock this morning,” he said. “Nobody has phoned me, and nobody has come.” The woman apologised and promised delivery on Monday instead.",
+    "The machine arrived on Monday, but on its first wash it was <span class='hl'>faulty</span>: it <span class='hl'>leaked</span> water all over the kitchen floor. The machine had a two-year <span class='hl'>guarantee</span>, so Sara phoned <span class='hl'>customer service</span>. “I'd like an <span class='hl'>engineer</span>, please,” she said. An <span class='hl'>appointment</span> was booked for Thursday, then <span class='hl'>cancelled</span> by text message on Thursday morning. A week passed. Then another. Sara and Adam carried their washing to the <span class='hl'>launderette</span> once a week and paid £12 every time. Every trip took an hour, and the bags were heavy in the rain. “We've been waiting for three weeks,” Sara told the company. “We've been paying for the launderette, and nobody has fixed our machine.” She kept a <span class='hl'>record</span> of every call: the date, the time, and the name of every person she spoke to.",
+    "At the end of the third week, Sara asked to speak to a <span class='hl'>manager</span>. She stayed <span class='hl'>polite</span>, but she was <span class='hl'>firm</span>. “I'd like to make a <span class='hl'>complaint</span>,” she said. “I've been calling since the first Saturday, and I have the dates and names from every call. The machine was faulty when it arrived, so we can ask you to <span class='hl'>replace</span> it or give the money back. I don't want another appointment. I'd like a <span class='hl'>replacement</span> or a <span class='hl'>refund</span>, please.” The manager was quiet for a moment. Then she said, “You're right, and I'm sorry. We'll deliver a new machine on Friday and take the old one away. And we'll pay you £50 <span class='hl'>compensation</span> for the launderette.”",
+    "On Friday, the new machine arrived, and this time it worked perfectly. The £50 arrived in their account the same day. “We didn't shout,” said Adam. “We just didn't <span class='hl'>give up</span>.” Sara put the record of calls in a drawer. “If we have a problem again,” she said, “we'll do the same: stay polite, keep a record, and ask for a <span class='hl'>solution</span>.” That evening, Sara washed their clothes in their own kitchen, and the machine was so quiet that Adam checked it twice. The kitchen was calm at last, and the washing was clean."
+  ],
+  "checkQ": "What did Sara do that helped her win?",
+  "checkA": "She stayed polite but firm, kept a record of every call, and asked clearly for a replacement or a refund instead of another appointment.",
+  "vocab": [
+    {
+      "w": "delivery",
+      "pos": "noun",
+      "def": "Bringing something you bought to you.",
+      "ar": "التوصيل",
+      "ex": "We booked <b>delivery</b> for Saturday morning."
+    },
+    {
+      "w": "faulty",
+      "pos": "adjective",
+      "def": "Not working correctly because something is wrong with it.",
+      "ar": "معيب / به عطل",
+      "ex": "The machine was <b>faulty</b> when it arrived."
+    },
+    {
+      "w": "leak",
+      "pos": "verb",
+      "def": "To let water or gas escape through a hole.",
+      "ar": "يتسرّب منه الماء",
+      "ex": "The pipe <b>leaks</b> water onto the floor."
+    },
+    {
+      "w": "guarantee",
+      "pos": "noun",
+      "def": "A company's promise to repair or replace something free if it develops a fault, under the guarantee's conditions.",
+      "ar": "ضمان",
+      "ex": "The machine had a two-year <b>guarantee</b>."
+    },
+    {
+      "w": "customer service",
+      "pos": "noun phrase",
+      "def": "The part of a company that helps customers with problems.",
+      "ar": "خدمة العملاء",
+      "ex": "Sara phoned <b>customer service</b> again."
+    },
+    {
+      "w": "engineer",
+      "pos": "noun",
+      "def": "Here, a person who repairs machines like boilers and washing machines.",
+      "ar": "مهندس صيانة",
+      "ex": "The <b>engineer</b> fixed the boiler."
+    },
+    {
+      "w": "appointment",
+      "pos": "noun",
+      "def": "An arrangement to meet someone or receive a service at a particular time.",
+      "ar": "موعد",
+      "ex": "An <b>appointment</b> was booked for Thursday."
+    },
+    {
+      "w": "cancel",
+      "pos": "verb",
+      "def": "To decide that something planned will not happen.",
+      "ar": "يُلغي",
+      "ex": "They <b>cancelled</b> the appointment by text message."
+    },
+    {
+      "w": "launderette",
+      "pos": "noun",
+      "def": "A shop where you pay to wash your clothes in machines.",
+      "ar": "مغسلة ملابس ذاتية الخدمة",
+      "ex": "They carried their washing to the <b>launderette</b>."
+    },
+    {
+      "w": "record",
+      "pos": "noun",
+      "def": "Written information about something that happened.",
+      "ar": "سجلّ",
+      "ex": "Keep a <b>record</b> of every call."
+    },
+    {
+      "w": "manager",
+      "pos": "noun",
+      "def": "The person in charge of a shop, office or team.",
+      "ar": "المدير / المديرة",
+      "ex": "Could I speak to your <b>manager</b>?"
+    },
+    {
+      "w": "polite",
+      "pos": "adjective",
+      "def": "Speaking and behaving in a kind, respectful way.",
+      "ar": "مهذّب",
+      "ex": "She stayed <b>polite</b>, but she was firm."
+    },
+    {
+      "w": "firm",
+      "pos": "adjective",
+      "def": "Strong and clear about what you want; not easily changed.",
+      "ar": "حازم",
+      "ex": "Be <b>firm</b> about the refund."
+    },
+    {
+      "w": "complaint",
+      "pos": "noun",
+      "def": "A statement that you are not happy about something.",
+      "ar": "شكوى",
+      "ex": "I'd like to make a <b>complaint</b>."
+    },
+    {
+      "w": "replace",
+      "pos": "verb",
+      "def": "To give a new thing instead of a broken or old one.",
+      "ar": "يستبدل",
+      "ex": "Please <b>replace</b> the faulty machine."
+    },
+    {
+      "w": "replacement",
+      "pos": "noun",
+      "def": "A new thing given instead of a broken or old one.",
+      "ar": "بديل / استبدال",
+      "ex": "I'd like a <b>replacement</b>, please."
+    },
+    {
+      "w": "refund",
+      "pos": "noun",
+      "def": "Money given back to you when something is wrong with what you bought.",
+      "ar": "استرداد المال",
+      "ex": "She asked for a <b>refund</b>."
+    },
+    {
+      "w": "compensation",
+      "pos": "noun",
+      "def": "Money paid to someone because of a problem or loss.",
+      "ar": "تعويض",
+      "ex": "They paid £50 <b>compensation</b> for the launderette."
+    },
+    {
+      "w": "give up",
+      "pos": "phrasal verb",
+      "def": "To stop trying to do something.",
+      "ar": "يستسلم / يتوقف عن المحاولة",
+      "ex": "We didn't <b>give up</b>."
+    },
+    {
+      "w": "solution",
+      "pos": "noun",
+      "def": "A way to solve a problem.",
+      "ar": "حلّ",
+      "ex": "Ask for a <b>solution</b>, not just an apology."
+    }
+  ],
+  "grammarTitle": "Present perfect continuous — how long up to now",
+  "grammarIntro": "Waiting, calling, paying: problems stretch from the past into the present. The present perfect continuous shows an activity that started in the past and continues now, happens again and again, or has only just stopped.",
+  "grammar": [
+    {
+      "h": "The form: have/has been + verb-ing",
+      "p": "Use have/has been + verb-ing with for + a period of time, or since + a point in time. The short forms are 've been and 's been.",
+      "ex": [
+        "I'<b>ve been waiting</b> since nine o'clock this morning.",
+        "We <b>haven't been waiting</b> long. <span>(negative form)</span>",
+        "How long <b>have</b> you <b>been waiting</b>? <span>(question)</span>"
+      ]
+    },
+    {
+      "h": "Activity up to now",
+      "p": "The activity continues now, happens repeatedly over the period, or has just stopped with results you can see. State verbs like know usually do not use the continuous form.",
+      "ex": [
+        "I'<b>ve been calling</b> since the first Saturday. <span>(still calling)</span>",
+        "She'<b>s been working</b> all day — she's tired. <span>(just stopped)</span>",
+        "<span>Never:</span> I've been knowing her for years. ✗ <span>(say: I've known her)</span>"
+      ]
+    },
+    {
+      "h": "Continuous or simple?",
+      "p": "The continuous form emphasises the activity and its duration. The simple form emphasises the result or the number — how many times, or whether something has happened.",
+      "ex": [
+        "I'<b>ve been calling</b> the company all week. <span>(activity)</span>",
+        "I'<b>ve called</b> them five times. <span>(number / result)</span>",
+        "Nobody <b>has fixed</b> our machine. <span>(result: still broken)</span>"
+      ]
+    }
+  ],
+  "compare": {
+    "head": [
+      "Present perfect continuous (activity)",
+      "Present perfect simple (result)"
+    ],
+    "rows": [
+      [
+        "I've been waiting since nine o'clock.",
+        "Nobody has phoned me."
+      ],
+      [
+        "We've been paying for the launderette for three weeks.",
+        "We've paid £36 so far."
+      ],
+      [
+        "I've been calling since the first Saturday.",
+        "I've kept a record of every call."
+      ]
+    ]
+  },
+  "phrases": [
+    {
+      "en": "I've been waiting since nine o'clock.",
+      "ar": "أنتظر منذ الساعة التاسعة."
+    },
+    {
+      "en": "I'd like to make a complaint.",
+      "ar": "أود أن أقدّم شكوى."
+    },
+    {
+      "en": "It still doesn't work. This is the third time I've called.",
+      "ar": "ما يزال لا يعمل. هذه ثالث مرة أتصل فيها."
+    },
+    {
+      "en": "I'd like a replacement or a refund, please.",
+      "ar": "أود بديلًا أو استردادًا للمال، من فضلك."
+    },
+    {
+      "en": "Could I speak to your manager?",
+      "ar": "هل يمكنني التحدث إلى مديرك؟"
+    },
+    {
+      "en": "Thank you for sorting it out.",
+      "ar": "شكرًا لك على حل المشكلة."
+    }
+  ],
+  "dialogueTitle": "The complaint call — listen, then play Sara",
+  "dialogue": [
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "Hello, you're through to HomePlus. How can I help?"
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "Hello. I'd like to make a complaint. I've been waiting for three weeks for a machine that works."
+    },
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "I'm sorry to hear that. Can I take your order number?"
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "Yes, it's 4815. The machine was faulty when it arrived, and it still doesn't work. This is the third time I've called."
+    },
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "I can book an engineer for next Thursday."
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "No, thank you. We've been paying for the launderette for three weeks, and I have the dates and names from every call. I'd like a replacement or a refund, please. Could I speak to your manager?"
+    },
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "Of course. One moment, please… My manager agrees: we'll deliver a new machine on Friday and take the old one away."
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "Thank you. And the launderette money?"
+    },
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "We'll pay you £50 compensation for that. I'm sorry for the trouble."
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "Thank you for sorting it out."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Why did Sara refuse another engineer appointment?",
+      "qar": "لماذا رفضت سارة موعد مهندس آخر؟",
+      "opts": [
+        "The engineer was too expensive.",
+        "She had waited three weeks, an appointment was cancelled, and they were paying for the launderette.",
+        "The machine was working again.",
+        "The manager offered her a refund first."
+      ],
+      "a": 1,
+      "why": "Three weeks of waiting, a cancelled appointment and launderette costs: she wanted a replacement or a refund."
+    },
+    {
+      "q": "A faulty machine is a machine that…",
+      "qar": "ما معنى faulty؟",
+      "opts": [
+        "is very expensive",
+        "is new and modern",
+        "uses very little water",
+        "does not work correctly"
+      ],
+      "a": 3,
+      "why": "Faulty means not working correctly because something is wrong with it."
+    },
+    {
+      "q": "How long ___ for the delivery?",
+      "qar": "اختر الصيغة الصحيحة.",
+      "opts": [
+        "are you waiting",
+        "have you been waiting",
+        "have you waited",
+        "did you wait"
+      ],
+      "a": 1,
+      "why": "For an activity continuing up to now: How long have you been waiting? — have + subject + been + verb-ing."
+    },
+    {
+      "q": "We've been paying for the launderette ___ three weeks.",
+      "qar": "اختر الكلمة الصحيحة: for أم since؟",
+      "opts": [
+        "since",
+        "from",
+        "for",
+        "at"
+      ],
+      "a": 2,
+      "why": "For + a period of time (for three weeks); since + a point in time (since Saturday)."
+    }
+  ],
+  "speakPrompt": "Describe a problem with something you bought: what happened, how long you waited, and what you asked for. Use “I've been waiting/calling since… / for…” and “I'd like a replacement or a refund, please.”"
+}

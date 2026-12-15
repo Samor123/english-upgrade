@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "id": "money",
+  "audioPassage": "js/data/audio/money-passage.mp3",
+  "audioDialogue": "js/data/audio/money-dialogue.mp3",
+  "level": "B2",
+  "tag": "Money & saving",
+  "tagClass": "t3",
+  "title": "Money and Saving",
+  "arTitle": "المال والادخار",
+  "meta": "Reading · First conditional · 20 words",
+  "passageTitle": "Small Amounts Add Up",
+  "passageSub": "A reading about a couple who earn enough but save nothing — and the plan that changes it.",
+  "passage": [
+    "A month after moving into their new flat, Sara and Adam sat at the kitchen table and looked at their bank <span class='hl'>account</span>. The rent was £925, and with bills and council tax, almost £1,200 left their account every month before they bought any food. “We both work,” said Adam. “Where does the money go?” They were not poor, and they never bought expensive things, but at the end of every month their account was almost empty. The week before, their car had needed a repair, and the £300 bill had frightened them: they had no <span class='hl'>savings</span> at all. “If something bigger breaks,” said Sara, “we'll have to <span class='hl'>borrow</span> money. I don't want to <span class='hl'>owe</span> money to anyone.”",
+    "That evening, they wrote down their <span class='hl'>income</span> and every <span class='hl'>expense</span>. Their <span class='hl'>salaries</span> were not bad, but small things were eating the money: two phone contracts, three <span class='hl'>subscriptions</span> they had forgotten, coffee on the way to work, and food they threw away. “We <span class='hl'>waste</span> at least £150 a month,” said Sara. They made a plan with a clear <span class='hl'>target</span>: <span class='hl'>save</span> £200 every month, on the day their salaries arrived, before they could <span class='hl'>spend</span> it. The waste, the subscriptions and a cheaper internet contract would almost cover it. “If we save £200 a month,” said Adam, “we'll save £2,400 in a year. And if we cook at home more, we'll waste less food.”",
+    "The next day, Sara opened a savings account at their bank. “I'd like to open a savings account,” she told the woman at the desk. “What <span class='hl'>interest</span> <span class='hl'>rate</span> will I <span class='hl'>earn</span>?” The interest was small, but the account was separate: if the money is not in their <span class='hl'>current account</span>, they will be less likely to spend it by accident. Then Sara phoned the internet company. Her contract had ended, and £45 a month was more than they could <span class='hl'>afford</span>. “Can you offer me a better <span class='hl'>deal</span>?” she asked. The first <span class='hl'>discount</span> was small, so she told them another company offered £25. “If you stay with us,” said the man, “I'll do it for £28 and give you faster internet.” Sara agreed, saving £17 a month with one phone call.",
+    "Three months later, their savings account held £600, plus a little interest. Then the car needed two new tyres, and the bill was £180. This time, there was no panic and no borrowing: they paid from their savings and kept their plan. “If we keep saving,” said Sara, “we'll be able to afford a real holiday next summer — and if an <span class='hl'>emergency</span> comes, we'll be ready.” For the first time since they moved, money felt calm instead of frightening. Adam smiled. “Small amounts,” he said. “They add up.”"
+  ],
+  "checkQ": "How much will Sara and Adam have saved in total after a year if they keep their plan?",
+  "checkA": "£2,400 in deposits — £200 every month — plus a little interest, even after paying for emergencies like the tyres.",
+  "vocab": [
+    {
+      "w": "account",
+      "pos": "noun",
+      "def": "An arrangement with a bank where you keep your money.",
+      "ar": "حساب بنكي",
+      "ex": "The rent leaves our <b>account</b> on the first of the month."
+    },
+    {
+      "w": "savings",
+      "pos": "noun",
+      "def": "Money you have saved, not spent.",
+      "ar": "المدخرات",
+      "ex": "Their <b>savings</b> paid for the car repair."
+    },
+    {
+      "w": "borrow",
+      "pos": "verb",
+      "def": "To take money from someone and give it back later.",
+      "ar": "يقترض",
+      "ex": "I don't want to <b>borrow</b> money from the bank."
+    },
+    {
+      "w": "owe",
+      "pos": "verb",
+      "def": "To need to pay money back to someone.",
+      "ar": "يدين بـ",
+      "ex": "We <b>owe</b> the bank £500."
+    },
+    {
+      "w": "income",
+      "pos": "noun",
+      "def": "All the money you receive, for example from work.",
+      "ar": "الدخل",
+      "ex": "Their <b>income</b> is enough, but their spending is high."
+    },
+    {
+      "w": "expense",
+      "pos": "noun",
+      "def": "Something you spend money on; a cost.",
+      "ar": "مصروف / نفقة",
+      "ex": "Rent is our biggest <b>expense</b>."
+    },
+    {
+      "w": "salary",
+      "pos": "noun",
+      "def": "Regular money you are paid for your job, usually every month.",
+      "ar": "الراتب",
+      "ex": "Her <b>salary</b> arrives on the last day of the month."
+    },
+    {
+      "w": "subscription",
+      "pos": "noun",
+      "def": "Money you pay regularly for a service, like music or films.",
+      "ar": "اشتراك",
+      "ex": "We cancelled two <b>subscriptions</b> we never used."
+    },
+    {
+      "w": "waste",
+      "pos": "verb",
+      "def": "To use money, food or time badly, with no benefit.",
+      "ar": "يُهدر",
+      "ex": "Don't <b>waste</b> money on things you don't need."
+    },
+    {
+      "w": "target",
+      "pos": "noun",
+      "def": "A result you want to reach.",
+      "ar": "هدف",
+      "ex": "Our <b>target</b> is £200 a month."
+    },
+    {
+      "w": "save",
+      "pos": "verb",
+      "def": "To keep money for the future instead of spending it.",
+      "ar": "يدّخر",
+      "ex": "If we <b>save</b> a little every month, it will add up."
+    },
+    {
+      "w": "spend",
+      "pos": "verb",
+      "def": "To use money to buy things.",
+      "ar": "ينفق",
+      "ex": "They <b>spend</b> too much on coffee."
+    },
+    {
+      "w": "interest",
+      "pos": "noun",
+      "def": "Extra money paid for saving money, or charged for borrowing it.",
+      "ar": "فائدة بنكية",
+      "ex": "The bank pays <b>interest</b> on our savings."
+    },
+    {
+      "w": "rate",
+      "pos": "noun",
+      "def": "How much interest is paid, shown as a percentage.",
+      "ar": "سعر الفائدة",
+      "ex": "The savings account pays a good <b>rate</b> of interest."
+    },
+    {
+      "w": "earn",
+      "pos": "verb",
+      "def": "To receive money for work, or as interest.",
+      "ar": "يكسب",
+      "ex": "How much interest will I <b>earn</b>?"
+    },
+    {
+      "w": "current account",
+      "pos": "noun phrase",
+      "def": "The bank account you use every day for spending and bills.",
+      "ar": "الحساب الجاري",
+      "ex": "Our salaries go into our <b>current account</b>."
+    },
+    {
+      "w": "afford",
+      "pos": "verb",
+      "def": "To have enough money to pay for something.",
+      "ar": "يستطيع تحمّل التكلفة",
+      "ex": "We can't <b>afford</b> a new car this year."
+    },
+    {
+      "w": "deal",
+      "pos": "noun",
+      "def": "An agreement about a price; an offer.",
+      "ar": "صفقة / عرض",
+      "ex": "The company offered us a better <b>deal</b>."
+    },
+    {
+      "w": "discount",
+      "pos": "noun",
+      "def": "A lower price than usual.",
+      "ar": "خصم",
+      "ex": "They gave us a <b>discount</b> of £17 a month."
+    },
+    {
+      "w": "emergency",
+      "pos": "noun",
+      "def": "A sudden serious problem that needs quick action.",
+      "ar": "حالة طارئة",
+      "ex": "Keep some savings for an <b>emergency</b>."
+    }
+  ],
+  "grammarTitle": "First conditional — real future possibilities",
+  "grammarIntro": "Money plans are full of conditions: if this happens, that will follow. English uses the first conditional for a real future possibility and its result — and the two parts use different verb forms.",
+  "grammar": [
+    {
+      "h": "The form: If + present tense, will + verb",
+      "p": "The if-part normally uses a present tense — usually present simple, not will — for a future condition. The result usually uses will + verb. The two parts can change places; with if first, use a comma.",
+      "ex": [
+        "If we <b>save</b> £200 a month, we'<b>ll save</b> £2,400 in a year.",
+        "If we <b>keep saving</b>, we'<b>ll be able to afford</b> a holiday. <span>(present continuous is also possible)</span>",
+        "<span>Never:</span> If we will save £200… ✗"
+      ]
+    },
+    {
+      "h": "Plans, warnings and promises",
+      "p": "Use the first conditional for things that can really happen: a plan you control, a warning, or a promise. The speaker believes it is possible — it is not a dream.",
+      "ex": [
+        "If you <b>stay</b> with us, I'<b>ll do</b> it for £28. <span>(promise)</span>",
+        "If something bigger <b>breaks</b>, we'<b>ll have</b> to borrow money. <span>(warning)</span>",
+        "If we <b>keep</b> saving, we'<b>ll be able to afford</b> a real holiday. <span>(plan)</span>"
+      ]
+    },
+    {
+      "h": "If or when? And unless",
+      "p": "Use if for a possibility and when for something expected. Unless means if not. Questions and negatives follow the same pattern: Will you save if prices rise? / If we don't save, we won't be ready.",
+      "ex": [
+        "If an emergency <b>comes</b>, we'<b>ll be</b> ready. <span>(possible)</span>",
+        "When the rent <b>goes</b> up, we'<b>ll look</b> for a cheaper flat. <span>(expected)</span>",
+        "Unless we <b>save</b>, we'<b>ll have</b> nothing for emergencies. <span>(= if we don't save)</span>"
+      ]
+    }
+  ],
+  "compare": {
+    "head": [
+      "If (possible)",
+      "When (expected)"
+    ],
+    "rows": [
+      [
+        "If we save £200 a month, we'll save £2,400 in a year.",
+        "When our salaries arrive, we'll move £200 to savings."
+      ],
+      [
+        "If an emergency comes, we'll be ready.",
+        "When the contract ends, we'll ask for a better deal."
+      ],
+      [
+        "If prices rise, we'll write to you first.",
+        "When winter comes, the heating bill will rise."
+      ]
+    ]
+  },
+  "phrases": [
+    {
+      "en": "I'd like to open a savings account.",
+      "ar": "أود فتح حساب ادخار."
+    },
+    {
+      "en": "What interest rate will I earn?",
+      "ar": "ما سعر الفائدة الذي سأكسبه؟"
+    },
+    {
+      "en": "My contract has ended. Can you offer me a better deal?",
+      "ar": "انتهى عقدي. هل يمكنك أن تعرض عليّ صفقة أفضل؟"
+    },
+    {
+      "en": "That's still too expensive. Another company offers £25 a month.",
+      "ar": "هذا ما يزال غاليًا جدًا. شركة أخرى تعرض 25 جنيهًا في الشهر."
+    },
+    {
+      "en": "We can't afford that this month.",
+      "ar": "لا نستطيع تحمّل تكلفة ذلك هذا الشهر."
+    },
+    {
+      "en": "If we save a little every month, it will add up.",
+      "ar": "إذا ادّخرنا قليلًا كل شهر، فسيتراكم المبلغ."
+    }
+  ],
+  "dialogueTitle": "The phone call — listen, then play Sara",
+  "dialogue": [
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "Hello, you're through to FastNet. How can I help?"
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "Hello. My contract has ended, and £45 a month is too much. We can't afford that. Can you offer me a better deal?"
+    },
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "I can offer you a discount — £40 a month for the same speed."
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "That's still too expensive. Another company offers £25 a month."
+    },
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "If you stay with us, I'll do it for £28 and give you faster internet."
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "£28 works for me. Will the price stay the same for twelve months?"
+    },
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "Yes — £28 is fixed for twelve months. If prices rise after that, we'll write to you first."
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "Good. And if I want to leave early?"
+    },
+    {
+      "who": "Agent",
+      "cls": "av-b",
+      "init": "A",
+      "text": "Then you may have to pay an early-leaving charge. Shall I send the new contract?"
+    },
+    {
+      "who": "Sara",
+      "cls": "av-a",
+      "init": "S",
+      "text": "Yes, please. That will save us £17 a month — if we save a little every month, it will add up."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Why did Sara and Adam decide to start saving?",
+      "qar": "لماذا قررت سارة وآدم أن يبدآ الادخار؟",
+      "opts": [
+        "Their salaries were too low.",
+        "A £300 car repair frightened them because they had no savings.",
+        "The bank offered them high interest.",
+        "Their landlord raised the rent again."
+      ],
+      "a": 1,
+      "why": "The £300 repair bill frightened them: they had no savings at all, and did not want to borrow."
+    },
+    {
+      "q": "“We can't afford that this month” means…",
+      "qar": "ما معنى هذه الجملة؟",
+      "opts": [
+        "We don't have enough money for it this month.",
+        "We don't like it this month.",
+        "We will buy it next month for certain.",
+        "It is free this month."
+      ],
+      "a": 0,
+      "why": "Afford means to have enough money to pay for something."
+    },
+    {
+      "q": "If we ___ £200 a month, we'll save £2,400 in a year.",
+      "qar": "اختر الصيغة الصحيحة.",
+      "opts": [
+        "will save",
+        "saves",
+        "save",
+        "saved"
+      ],
+      "a": 2,
+      "why": "In this pattern the if-part uses the present simple, not will: If we save…"
+    },
+    {
+      "q": "___ we save, we'll have nothing for emergencies.",
+      "qar": "اختر الكلمة الصحيحة.",
+      "opts": [
+        "Because",
+        "Unless",
+        "When",
+        "If"
+      ],
+      "a": 1,
+      "why": "Unless means if not: Unless we save = If we don't save, we'll have nothing for emergencies."
+    }
+  ],
+  "speakPrompt": "Talk about your money: your income, your biggest expenses, and a saving target. Use the first conditional: “If I save… every month, I'll…” and “If prices rise, I'll…”."
+}
