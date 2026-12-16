@@ -123,6 +123,17 @@
         "arTitle": "الشكوى وحل المشكلات",
         "meta": "Reading · Present perfect continuous · 20 words",
         "file": "js/data/reading/lesson-10.json"
+      },
+      {
+        "id": "vision",
+        "order": 11,
+        "level": "B2",
+        "tag": "Work & community",
+        "tagClass": "t2",
+        "title": "My Vision for PNN's Future",
+        "arTitle": "رؤيتي لمستقبل PNN",
+        "meta": "Reading · Rather than · 20 words",
+        "file": "js/data/reading/lesson-11.json"
       }
     ]
   },

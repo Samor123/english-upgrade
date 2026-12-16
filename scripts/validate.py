@@ -54,6 +54,7 @@ READING_VOCAB = {
     "renting": 20,
     "money": 20,
     "problems": 20,
+    "vision": 20,
 }
 
 # Verified counts per Writing lesson: steps and quiz questions.
@@ -83,7 +84,7 @@ WRITING_LESSONS = {
 # fails when a file in scope has no row, so a bound is never invented.
 # Initial bounds rule (explicit policy): [floor(0.5 x measured),
 # ceil(2 x measured)]. Scope, exhaustively: every lesson/topic file,
-# speaking.json, index.json and all 20 MP3s. Engine, CSS, HTML and icons are
+# speaking.json, index.json and all 22 MP3s. Engine, CSS, HTML and icons are
 # excluded (review-covered, not byte-budgeted). A lawful larger lesson
 # updates its own row in its own content commit with recount proof in that
 # stage's outcome; budgets never block lawful growth.
@@ -98,6 +99,7 @@ SIZE_BUDGETS = {
     "js/data/reading/lesson-08.json": (8046, 32186),
     "js/data/reading/lesson-09.json": (7525, 30102),
     "js/data/reading/lesson-10.json": (7523, 30094),
+    "js/data/reading/lesson-11.json": (10184, 40738),
     "js/data/reading/speaking.json": (2385, 9540),
     "js/data/writing/lesson-01.json": (11377, 45510),
     "js/data/writing/lesson-02.json": (18402, 73608),
@@ -136,6 +138,8 @@ SIZE_BUDGETS = {
     "js/data/audio/tech-passage.mp3": (819638, 3278554),
     "js/data/audio/travel-dialogue.mp3": (269318, 1077274),
     "js/data/audio/travel-passage.mp3": (621398, 2485594),
+    "js/data/audio/vision-dialogue.mp3": (727497, 2909990),
+    "js/data/audio/vision-passage.mp3": (4516617, 18066470),
 }
 
 # Total byte budget for self-hosted fonts (WOFF2 sum): [floor(0.5 x measured),
