@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "id": "vision",
+  "audioPassage": "js/data/audio/vision-passage.mp3",
+  "audioDialogue": "js/data/audio/vision-dialogue.mp3",
+  "level": "B2",
+  "tag": "Work & community",
+  "tagClass": "t2",
+  "title": "My Vision for PNN's Future",
+  "arTitle": "رؤيتي لمستقبل PNN",
+  "meta": "Reading · Rather than · 20 words",
+  "passageTitle": "My Vision for PNN's Future – March 2029",
+  "passageSub": "A real vision statement for a local organisation serving refugees, asylum seekers and homeless people: sustainable funding, free and open services, and support guided by genuine needs.",
+  "passage": [
+    "<b>1. Where should PNN be by March 2029?</b>",
+    "By March 2029, I would like PNN to be a <span class='hl'>sustainable</span> organisation, able to maintain its essential services and respond consistently to the needs of the community — refugees, <span class='hl'>asylum seekers</span> and homeless people. Financial sustainability is not an end in itself; it is the means by which we protect the services people depend on, maintain their quality, and respond to people's needs over the long term.",
+    "A reliable and diverse funding base is <span class='hl'>fundamental</span> to achieving this. Building longer-term partnerships and reducing <span class='hl'>reliance</span> on short-term or uncertain grants should therefore be important priorities. If funding simply continues as it is, our services will continue as they are — and that in itself is vital. But developing our funding and securing additional sources could bring a new <span class='hl'>vitality</span> to the organisation, alongside our essential services, not as a replacement for them: regular outings, practical training, awareness sessions on British laws and systems, sporting activities, a shared monthly or seasonal meal, inclusive community celebrations, and <span class='hl'>in-kind</span> assistance given fairly and with <span class='hl'>dignity</span> according to priority and need. These are not optional extras; they are <span class='hl'>integration</span> in practice, not just in words — and making them possible depends on strengthening our funding.",
+    "I would also like to see closer <span class='hl'>collaboration</span> with other charities similar to ours — opening channels of communication, sharing knowledge and experience, learning from one another, and developing partnerships and referral pathways that benefit people, rather than each charity working in <span class='hl'>isolation</span>.",
+    "Our support should be guided by people's genuine needs, not solely by their current <span class='hl'>immigration status</span>. Gaining British <span class='hl'>citizenship</span>, for example, does not necessarily mean that someone has overcome language barriers or can <span class='hl'>navigate</span> British systems independently. Where our charitable objectives, funding conditions and capacity allow, genuine need should remain an important consideration.",
+    "Our services should develop gradually, as community needs <span class='hl'>evolve</span> and within available resources, without making expansion or higher numbers an objective in itself. Throughout any development, PNN must preserve its open, accessible and completely free services, without requiring appointments, and any development should build on that strength rather than <span class='hl'>undermine</span> it.",
+    "<b>2. What must not change?</b>",
+    "• <b>Free services:</b> All support must remain completely free of charge, so no one faces added financial strain while already navigating difficult circumstances.",
+    "• <b>Open access:</b> People should be able to visit without an appointment. Our advisory services operate from 10am to 1pm, followed by the internet café from 1pm to 4pm, offering ten computers, free internet access, tea, coffee and biscuits. This genuinely open door is our welcome in action, not merely a slogan.",
+    "• <b>Dignity and respect:</b> Everyone should feel welcome and be treated with kindness, dignity and respect, regardless of their background or circumstances.",
+    "• <b>A human-centred approach:</b> People must remain at the heart of our work. Procedures, reports and performance figures are necessary for <span class='hl'>accountability</span>, but should support our mission rather than overshadow it. We should retain reasonable flexibility and avoid unnecessary <span class='hl'>bureaucracy</span> or a mechanical approach.",
+    "• <b>Our <span class='hl'>premises</span>:</b> The current office is well suited to our work and our visitors' needs. There should be no move simply for the sake of change, unless a genuinely better and more suitable opportunity arises.",
+    "• <b>Experience and continuity:</b> The accumulated knowledge of staff and the contribution of volunteers, particularly the English-teaching team, are valuable assets. We should preserve this experience while remaining open to learning from mistakes and improving.",
+    "• <b>Support based on need:</b> A change in immigration status, including gaining British citizenship, should not automatically mean that someone no longer needs appropriate support, subject to our <span class='hl'>remit</span>, funding conditions and capacity.",
+    "<b>3. What is the biggest threat?</b>",
+    "The biggest threat is financial uncertainty and the possible loss of important funding sources. Losing a major grant could put essential services at risk, reduce the organisation's capacity and result in the loss of valuable experience and institutional knowledge.",
+    "Ultimately, the people who depend on PNN would be most affected, potentially losing a familiar and trusted place to seek help and guidance. Maintaining diverse funding sources and developing longer-term partnerships are therefore essential to protecting the continuity of services and the support available to the community.",
+    "<b>4. What would success look like for beneficiaries?</b>",
+    "Success means helping people become more confident and independent. I would like beneficiaries to take initiative, ask questions, understand the advice they receive, <span class='hl'>persevere</span> even when a first attempt does not succeed, and actively participate in solving their problems, rather than becoming entirely dependent on staff.",
+    "Our role is to guide and support people, not to take away their opportunity to learn and build their own confidence and ability to deal with future challenges.",
+    "Above all, my personal measure of success is simple: I would like every person to leave our office feeling happy and satisfied with the treatment and help they received. Even if their problem has not been completely resolved, they should feel that someone listened, treated them with dignity and genuinely tried to help.",
+    "Ultimately, success is measured not only by what we achieve for people, but also by how they feel while they are with us and when they leave."
+  ],
+  "checkQ": "What is the biggest threat to PNN, and what must not change?",
+  "checkA": "The biggest threat is financial uncertainty — losing important funding could put essential services at risk, lose valuable experience and institutional knowledge, and leave people without a familiar and trusted place. What must not change: free services, open access without an appointment, dignity and respect, the human-centred approach, the current premises, experience and continuity, and support based on need, subject to our remit, funding conditions and capacity.",
+  "vocab": [
+    {
+      "w": "sustainable",
+      "pos": "adjective",
+      "def": "Able to continue for a long time without running out or failing.",
+      "ar": "مستدام",
+      "ex": "PNN should be a <b>sustainable</b> organisation."
+    },
+    {
+      "w": "asylum seekers",
+      "pos": "noun phrase",
+      "def": "People who have left their country, asked another country for protection, and are waiting for a decision.",
+      "ar": "طالبو اللجوء",
+      "ex": "We serve refugees, <b>asylum seekers</b> and homeless people."
+    },
+    {
+      "w": "fundamental",
+      "pos": "adjective",
+      "def": "Basic and essential; forming the foundation of something.",
+      "ar": "أساسي / جوهري",
+      "ex": "A diverse funding base is <b>fundamental</b> to achieving this."
+    },
+    {
+      "w": "reliance",
+      "pos": "noun",
+      "def": "The state of depending on someone or something.",
+      "ar": "الاعتماد",
+      "ex": "PNN should reduce its <b>reliance</b> on uncertain grants."
+    },
+    {
+      "w": "vitality",
+      "pos": "noun",
+      "def": "Energy, life and enthusiasm.",
+      "ar": "الحيوية",
+      "ex": "New funding could bring a new <b>vitality</b> to the organisation."
+    },
+    {
+      "w": "in-kind",
+      "pos": "adjective",
+      "def": "Given as goods or services instead of money.",
+      "ar": "عيني (غير نقدي)",
+      "ex": "<b>In-kind</b> assistance is given fairly and with dignity."
+    },
+    {
+      "w": "dignity",
+      "pos": "noun",
+      "def": "Being treated with respect and as a person of value.",
+      "ar": "الكرامة",
+      "ex": "In-kind assistance is given fairly and with <b>dignity</b>."
+    },
+    {
+      "w": "integration",
+      "pos": "noun",
+      "def": "The process of becoming part of a community and taking part in its life.",
+      "ar": "الاندماج",
+      "ex": "These activities are <b>integration</b> in practice, not just in words."
+    },
+    {
+      "w": "collaboration",
+      "pos": "noun",
+      "def": "The act of working together with others to achieve something.",
+      "ar": "التعاون",
+      "ex": "We want closer <b>collaboration</b> with other charities."
+    },
+    {
+      "w": "isolation",
+      "pos": "noun",
+      "def": "Being alone and separate from others.",
+      "ar": "العزلة",
+      "ex": "Charities should not work in <b>isolation</b>."
+    },
+    {
+      "w": "immigration status",
+      "pos": "noun phrase",
+      "def": "A person's legal position in a country they have moved to.",
+      "ar": "وضع الهجرة القانوني",
+      "ex": "Support should be guided by genuine needs, not solely by <b>immigration status</b>."
+    },
+    {
+      "w": "citizenship",
+      "pos": "noun",
+      "def": "Being a legal citizen of a country.",
+      "ar": "الجنسية / المواطنة",
+      "ex": "Gaining British <b>citizenship</b> does not remove every barrier."
+    },
+    {
+      "w": "navigate",
+      "pos": "verb",
+      "def": "Here, to find your way through a system or process successfully.",
+      "ar": "يتدبّر طريقه في / يتعامل مع",
+      "ex": "Someone may not yet be able to <b>navigate</b> British systems independently."
+    },
+    {
+      "w": "evolve",
+      "pos": "verb",
+      "def": "To develop and change gradually over time.",
+      "ar": "يتطوّر تدريجيًا",
+      "ex": "Services should develop as community needs <b>evolve</b>."
+    },
+    {
+      "w": "undermine",
+      "pos": "verb",
+      "def": "To weaken something gradually or make it less effective.",
+      "ar": "يُضعف / يقوّض",
+      "ex": "Development should build on that strength, not <b>undermine</b> it."
+    },
+    {
+      "w": "accountability",
+      "pos": "noun",
+      "def": "Being responsible for your actions and able to explain them.",
+      "ar": "المساءلة / تحمل المسؤولية",
+      "ex": "Reports are necessary for <b>accountability</b>."
+    },
+    {
+      "w": "bureaucracy",
+      "pos": "noun",
+      "def": "Official rules and procedures, especially when there are too many.",
+      "ar": "البيروقراطية",
+      "ex": "Avoid unnecessary <b>bureaucracy</b> or a mechanical approach."
+    },
+    {
+      "w": "premises",
+      "pos": "noun (plural)",
+      "def": "The building and land that an organisation uses.",
+      "ar": "المقر / المبنى",
+      "ex": "Our current <b>premises</b> are well suited to our work."
+    },
+    {
+      "w": "remit",
+      "pos": "noun",
+      "def": "The area of responsibility or activity that an organisation officially has.",
+      "ar": "نطاق الاختصاص / الصلاحية",
+      "ex": "Support is subject to our <b>remit</b>, funding conditions and capacity."
+    },
+    {
+      "w": "persevere",
+      "pos": "verb",
+      "def": "To keep trying even when something is difficult.",
+      "ar": "يُثابر / لا يستسلم",
+      "ex": "<b>Persevere</b> even when a first attempt does not succeed."
+    }
+  ],
+  "grammarTitle": "Rather than — choosing one thing, not another",
+  "grammarIntro": "A vision is a series of choices: this, rather than that. Rather than contrasts what you choose with what you reject, and this writer uses it at every key choice.",
+  "grammar": [
+    {
+      "h": "Rather than + verb-ing — and parallelism",
+      "p": "Rather than is often followed by verb-ing. But when the first verb follows a modal like should, the verb after rather than matches it and takes the base form. This matching is called parallelism.",
+      "ex": [
+        "We develop partnerships and referral pathways that benefit people, <b>rather than each charity working</b> in isolation. <span>(here rather than has its own subject: each charity)</span>",
+        "Beneficiaries actively participate in solving their problems, <b>rather than becoming</b> entirely dependent on staff.",
+        "Any development should build on that strength <b>rather than undermine</b> it. <span>(undermine is parallel to build after should)</span>"
+      ]
+    },
+    {
+      "h": "Rather than and similar contrasts",
+      "p": "Instead of means almost the same, but its grammar is stricter: it is followed only by a noun or verb-ing — instead of working in isolation ✓, instead of undermine it ✗. Rather than is more flexible. The writer also makes the same kind of contrast in other ways:",
+      "ex": [
+        "Our support should be guided by people's genuine needs, <b>not solely</b> by their current immigration status. <span>(the same contrast, without rather than)</span>",
+        "Procedures should support our mission <b>rather than overshadow</b> it.",
+        "Success is measured <b>not only</b> by what we achieve, <b>but also</b> by how they feel."
+      ]
+    },
+    {
+      "h": "Not an end in itself",
+      "p": "An end in itself is a goal for its own sake. The writer uses the idea twice to reject false goals: money and expansion are means, not the purpose.",
+      "ex": [
+        "Financial sustainability is <b>not an end in itself</b>; it is the means by which we protect the services people depend on.",
+        "Without making expansion or higher numbers an <b>objective in itself</b>.",
+        "If funding simply continues as it is, our services will continue as they are — and that <b>in itself</b> is vital."
+      ]
+    }
+  ],
+  "compare": {
+    "head": [
+      "Chosen",
+      "Rejected (rather than…)"
+    ],
+    "rows": [
+      [
+        "We develop partnerships and referral pathways.",
+        "rather than each charity working in isolation"
+      ],
+      [
+        "Development should build on that strength.",
+        "rather than undermine it"
+      ],
+      [
+        "Beneficiaries actively participate in solving their problems.",
+        "rather than becoming entirely dependent on staff"
+      ]
+    ]
+  },
+  "phrases": [
+    {
+      "en": "completely free of charge",
+      "ar": "مجانًا تمامًا"
+    },
+    {
+      "en": "without an appointment",
+      "ar": "دون موعد مسبق"
+    },
+    {
+      "en": "at the heart of our work",
+      "ar": "في قلب عملنا"
+    },
+    {
+      "en": "guided by people's genuine needs",
+      "ar": "موجّه باحتياجات الناس الحقيقية"
+    },
+    {
+      "en": "integration in practice, not just in words",
+      "ar": "اندماج في الممارسة، لا في الكلمات فقط"
+    },
+    {
+      "en": "a familiar and trusted place",
+      "ar": "مكان مألوف وموثوق"
+    }
+  ],
+  "dialogueTitle": "Explaining the vision — listen, then take the 'You' role",
+  "dialogue": [
+    {
+      "who": "Colleague",
+      "cls": "av-b",
+      "init": "C",
+      "text": "I've read your vision for 2029. What comes first?"
+    },
+    {
+      "who": "You",
+      "cls": "av-a",
+      "init": "Y",
+      "text": "A sustainable organisation. Financial sustainability is not an end in itself; it protects the services people depend on."
+    },
+    {
+      "who": "Colleague",
+      "cls": "av-b",
+      "init": "C",
+      "text": "And what must not change?"
+    },
+    {
+      "who": "You",
+      "cls": "av-a",
+      "init": "Y",
+      "text": "Services must remain completely free of charge, access should stay open without an appointment, and people must remain at the heart of our work."
+    },
+    {
+      "who": "Colleague",
+      "cls": "av-b",
+      "init": "C",
+      "text": "What would new funding add?"
+    },
+    {
+      "who": "You",
+      "cls": "av-a",
+      "init": "Y",
+      "text": "New funding could bring a new vitality — outings, training, a shared meal and celebrations. That is integration in practice, not just in words."
+    },
+    {
+      "who": "Colleague",
+      "cls": "av-b",
+      "init": "C",
+      "text": "What about someone who has just received British citizenship?"
+    },
+    {
+      "who": "You",
+      "cls": "av-a",
+      "init": "Y",
+      "text": "Citizenship does not remove every barrier. Where our remit, funding and capacity allow, support should be guided by people's genuine needs."
+    },
+    {
+      "who": "Colleague",
+      "cls": "av-b",
+      "init": "C",
+      "text": "And the biggest threat?"
+    },
+    {
+      "who": "You",
+      "cls": "av-a",
+      "init": "Y",
+      "text": "Financial uncertainty. People could lose a familiar and trusted place to seek help and guidance."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What is the biggest threat to PNN?",
+      "qar": "ما أكبر تهديد يواجه المنظمة؟",
+      "opts": [
+        "Working with other charities",
+        "Financial uncertainty and losing important funding",
+        "The current premises",
+        "Too many appointments"
+      ],
+      "a": 1,
+      "why": "Section 3: the biggest threat is financial uncertainty and the possible loss of important funding sources."
+    },
+    {
+      "q": "In-kind assistance is help given…",
+      "qar": "ما معنى in-kind assistance؟",
+      "opts": [
+        "as goods or services, not money",
+        "only to people with citizenship",
+        "by volunteers, not staff",
+        "once a year"
+      ],
+      "a": 0,
+      "why": "In-kind means given as goods or services instead of money — here, fairly and with dignity, according to priority and need."
+    },
+    {
+      "q": "Instead of ___ in isolation, charities should collaborate.",
+      "qar": "اختر الصيغة الصحيحة.",
+      "opts": [
+        "work",
+        "working",
+        "works",
+        "worked"
+      ],
+      "a": 1,
+      "why": "Instead of is followed only by a noun or verb-ing: instead of working in isolation."
+    },
+    {
+      "q": "Financial sustainability is not an end in itself, ___ it is the means by which we protect our services.",
+      "qar": "اختر الكلمة الصحيحة.",
+      "opts": [
+        "because",
+        "although",
+        "unless",
+        "but"
+      ],
+      "a": 3,
+      "why": "The pattern is not X, but Y: not an end in itself, but the means by which we protect our services."
+    }
+  ],
+  "speakPrompt": "Describe your vision for your workplace or community. Make three choices with “rather than”: what you choose, and what you reject. For example: “We should work with others, rather than each charity working in isolation.”"
+}
