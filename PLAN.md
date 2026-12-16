@@ -2389,7 +2389,7 @@ Albert ordered this stage on 2026-12-16. After Stage 23 added Lesson 11, he fina
 ### 24.1 The approved files
 Three files are supplied in the repository root with this plan: the lesson JSON file (pushed by the main agent) and the two MP3 files (placed by Albert). Verify each SHA-256 before touching anything. If any does not match, STOP and report. If the working-tree copy of the JSON file differs only by CRLF line endings, verify the hash from the LF bytes / git blob, as in Stages 9–10; a CRLF-only difference is not a mismatch.
 - `reading-lesson-11.json` (19,952 bytes, SHA-256 `3f82605be1b9708acc77bce174f4aec792417c0d04ef27b74fd4eaa92543edf1`) → copy VERBATIM over `js/data/reading/lesson-11.json` (replacement). `id` `vision`, `level` `B2`, `tagClass` `t2`, 20 vocab items, 10 dialogue lines, `meta` `Reading · Rather than · 20 words`, audio paths unchanged.
-- `vision-passage.mp3` (8,853,235 bytes, SHA-256 `ca27ea344935e429f7775957c33ef2fdff66c781a945b2a116ba81a7495fc128`) → copy VERBATIM over `js/data/audio/vision-passage.mp3` (replacement).
+- `vision-passage.mp3` (8,707,245 bytes, SHA-256 `c080b2af62b1e7e5e53608941bd5052e1303d2c34564b3a12521f9f791c608bb`) → copy VERBATIM over `js/data/audio/vision-passage.mp3` (replacement).
 - `vision-dialogue.mp3` (1,328,275 bytes, SHA-256 `074fb4c75f09064a6cb64e8e346a90a1fd035280410742b9306a671b3c8df711`) → copy VERBATIM over `js/data/audio/vision-dialogue.mp3` (replacement).
 - Verify each copy's SHA-256 equals the value above; if any differs, STOP and report. Delete the three root copies in the same commit, after the verbatim copies are verified.
 - `js/data/index.json` does not change: the `vision` entry, its meta and every other entry stay exactly as they are.
@@ -2398,7 +2398,7 @@ Three files are supplied in the repository root with this plan: the lesson JSON 
 - In `scripts/validate.py`, update exactly three `SIZE_BUDGETS` rows to the standing bounds rule [floor(0.5 × measured), ceil(2 × measured)]:
   - `"js/data/reading/lesson-11.json": (10184, 40738)` → `(9976, 39904)` (measured 19,952)
   - `"js/data/audio/vision-dialogue.mp3": (727497, 2909990)` → `(664137, 2656550)` (measured 1,328,275)
-  - `"js/data/audio/vision-passage.mp3": (4516617, 18066470)` → `(4426617, 17706470)` (measured 8,853,235)
+  - `"js/data/audio/vision-passage.mp3": (4516617, 18066470)` → `(4353622, 17414490)` (measured 8,707,245)
 - `READING_VOCAB` does not change (`"vision": 20` stands; recount the vocab items from the copied lesson file yourself and STOP if your count differs from 20). The MP3 count comment does not change (still 22 MP3s). No other validator change.
 - Run `python scripts/validate.py`. It must print `PASS` and exit with code 0, with the summary line `Reading: 11 lessons · 144 words · 66 phrases · 44 questions`. Publishing is forbidden if it fails.
 
